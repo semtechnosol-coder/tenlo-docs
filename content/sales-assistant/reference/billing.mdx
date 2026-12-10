@@ -1,6 +1,6 @@
 ---
 title: Pricing & billing
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,7 +11,7 @@ Everything about what you pay, how you pay it and how to stop lives in **Setting
 
 ## What it costs
 
-The Sales Assistant is **$100/month CAD**, flat. It's also included in both bundles — the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD** — which add the other three Tenlo products. The two bundles differ only in which [Reputation AI tier](/reputation-ai/reference/billing) comes with them.
+The Sales Assistant is **$100/month CAD**, flat, before tax (see [Sales tax](/billing#sales-tax)). It's also included in both bundles — the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD** — which add the other three Tenlo products. The two bundles differ only in which [Reputation AI tier](/reputation-ai/reference/billing) comes with them.
 
 | Item | Value |
 |---|---|
@@ -20,22 +20,25 @@ The Sales Assistant is **$100/month CAD**, flat. It's also included in both bund
 | Leads | Unlimited |
 | Bookings | Unlimited (via your Calendly account's own limits) |
 | KB entries (typed) | Unlimited |
+| Text messages (optional, Canada only) | 300 outgoing texts a month included, at most 100 a day. A text over either limit is held and sent once the limit resets (the next day, or the 1st of the month) — never dropped. Email support@tenloai.com if you need a higher monthly allowance |
 | Abuse safeguards | Per-visitor rate limits (about 30 messages and 20 new chats per minute from one IP address) stop bots and scripted abuse. Real visitors never hit them. |
-| KB documents (URL/PDF/Word/MD) | Up to 100 documents per business at any one time — **shared across Support Chatbot (P01) and Sales Assistant (P05)**; deleting a document frees a slot · 25 MB per file · 20 ingests/hour |
+| KB documents (URL/PDF/Word/MD) | Up to 250 documents per business at any one time — **shared across Support Chatbot (P01) and Sales Assistant (P05)**; deleting a document frees a slot · 25 MB per file · 20 ingests/hour |
 | Trial | 7 days |
 | Bundle | Included in the Growth Bundle ($325/mo) and the Pro Bundle ($375/mo) with the other three Tenlo products |
 
-There are **no per-message charges, no per-lead fees, no per-booking commissions**. The only metering is on document ingestion — see [Knowledge base & document ingestion](/sales-assistant/using-the-product/knowledge-base).
+There are **no per-message charges, no per-lead fees, no per-booking commissions**. The only metering is the text-message allowance above and document ingestion — see [Knowledge base & document ingestion](/sales-assistant/using-the-product/knowledge-base).
 
 ## Free trial
 
 New accounts start on a **7-day free trial**. A credit card is required to begin.
 
-Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription. If you decide Tenlo isn't right for you, cancel before the trial ends from the Billing page and you will not be charged.
+Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription, plus any sales tax for your billing address. If you decide Tenlo isn't right for you, cancel before the trial ends from the Billing page and you will not be charged.
 
 ## Updating your card
 
-Go to the Billing page and click **Update payment method**. This opens a Stripe-hosted portal where you enter your new card details. Tenlo never sees or stores your card number.
+Go to the Billing page and click **Manage Billing →**. This opens the Stripe-hosted portal, where you can update your card. Tenlo never sees or stores your card number.
+
+If a payment fails, you get an email and the Billing page marks your plan **Payment Past Due**. Stripe retries the card automatically; updating it in the portal settles the invoice.
 
 ## Invoices and receipts
 
@@ -56,8 +59,8 @@ Click **Manage Billing →** on the Billing page and follow the cancellation ste
 | When does cancellation take effect? | Your subscription runs to the end of the current billing period |
 | Are there refunds? | No refunds for remaining days in a billing period |
 | What stops when the period ends? | The widget stops loading on your site, AI scoring stops, CRM syncs stop, notifications stop |
-| What can I still do after cancellation? | Your account switches to read-only — you can view leads, transcripts and bookings, and disconnect platforms. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
-| Can I reactivate? | Yes — visit tenloai.com/pricing at any time. Your KB entries, ICP, qualifying questions and settings will still be there. |
+| What can I still do after cancellation? | The Sales Assistant's screens are hidden once the period ends. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
+| Can I reactivate? | Yes — visit tenloai.com/pricing. Within 90 days of cancelling, your KB entries, ICP, qualifying questions and settings are still there. |
 
 <Callout type="note" title="Data after cancellation">
 When you disconnect an integration (HubSpot, Pipedrive, Calendly), Tenlo wipes the tokens and stops future syncs; records already created in the third-party system are not touched, and your Tenlo-side history (leads, bookings, transcripts) is preserved. If you cancel your subscription, your data is automatically deleted 90 days after cancellation — including conversation transcripts, leads, and your knowledge-base index. Export is available on request before then. For an export or an immediate deletion request, email support@tenloai.com.

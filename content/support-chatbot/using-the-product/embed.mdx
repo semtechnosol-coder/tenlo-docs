@@ -1,6 +1,6 @@
 ---
 title: Embedding the widget
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -8,7 +8,7 @@ import { Callout } from '../../../components/Callout'
 
 # Embedding the widget.
 
-The widget is a small JavaScript snippet that adds a 56px chat bubble to the bottom-right of your page.
+The widget is a small JavaScript snippet that adds a 56px chat bubble to the bottom-right of your page (or bottom-left, if you prefer).
 
 ## Install from your dashboard
 
@@ -17,9 +17,9 @@ The dashboard builds your snippet with the right `data-chatbot-id` already baked
 </Callout>
 
 <Steps>
-<Step n={1} title="Open the install panel." path="Dashboard → Support Chatbot → Overview → Widget Installation">
+<Step n={1} title="Open the install panel." path="Dashboard → Support Chatbot → Overview → Install and share → Widget installation">
 
-The **Widget Installation** card holds everything you need — your snippet, per-platform steps, and a test button.
+The **Widget installation** block holds everything you need — your snippet, per-platform steps, and a test button.
 </Step>
 
 <Step n={2} title="Pick your platform.">
@@ -29,7 +29,7 @@ Choose your website builder from the tabs: **WordPress, Shopify, Webflow, Square
 
 <Step n={3} title="Paste, publish, then Test installation.">
 
-Paste the snippet where the tab tells you and publish your site. Then click **Test installation** — Tenlo pings your domain and confirms the bubble is live. (Open your site in another tab first, then test.)
+Paste the snippet where the tab tells you and publish your site. Then open your site in another tab so the widget loads, come back and click **Test installation**. It shows *Live on your site* once Tenlo has seen the widget load on your domain, or *No pings yet — try again*.
 </Step>
 </Steps>
 
@@ -47,7 +47,7 @@ Prefer to copy-paste by hand? Here's the raw snippet and where it goes on each p
 ></script>
 ```
 
-Your `data-chatbot-id` is unique to your account — copy the ready-made snippet from the **Widget Installation** card on the [chatbot dashboard](/support-chatbot/using-the-product/dashboard).
+Your `data-chatbot-id` is unique to your account — copy the ready-made snippet from the **Widget installation** block on the [chatbot dashboard](/support-chatbot/using-the-product/dashboard).
 
 ### Where to paste it
 
@@ -69,12 +69,27 @@ Drop it before the closing `</body>` tag on any page where the bubble should app
 
 ## What the bubble looks like
 
-- **56px round button** in the bottom-right corner
-- 💬 icon when closed; ✕ when open (you can set a **Chat avatar** under Settings → Support Chatbot → widget appearance)
-- Default colour `#1B3A5C` (deep navy) — see [Theming & branding](/support-chatbot/using-the-product/theming) to override
-- Click expands a **380×580px** chat window
+- **56px round button** in the bottom-right corner; add `data-position="left"` to the snippet for bottom-left
+- 💬 icon when closed; ✕ when open. Change the icon, colour, avatar and subtitle under **Settings → Support Chatbot → Appearance**
+- Default colour `#0D2D6B` (deep navy) — see [Theming & branding](/support-chatbot/using-the-product/theming)
+- Click expands a **380×580px** chat window, which shrinks to fit a shorter browser window so its header and close button stay on screen
 - On mobile (under 440px wide), the chat fills nearly the full screen
+- <kbd>Esc</kbd> closes the chat
 - `z-index` is high enough to sit above almost any site chrome
+
+## Opening the chat from your own button
+
+Add `data-launcher="none"` to the snippet to hide the bubble, then open the chat from your own link or button:
+
+```html
+<button onclick="TenloWidget.open()">Chat with us</button>
+```
+
+`TenloWidget.open()`, `.close()`, `.toggle()` and `.isOpen()` are available once the script has loaded. The widget also fires `tenlo:widget-open` and `tenlo:widget-close` events on `window`, so your button can show whether the chat is open. Without the bubble, close the chat with its own close button or <kbd>Esc</kbd>.
+
+<Callout type="note" title="Signed-in visitors">
+If your site has logins, the widget can be told who the visitor is with a signed token from your server. That lets the chatbot greet them by name, tell them the status of their support requests, and lets [Outcomes](/support-chatbot/using-the-product/outcomes) recognise them when they come back. It needs a key set up with Tenlo: email [support@tenloai.com](mailto:support@tenloai.com).
+</Callout>
 
 ## Lazy loading
 

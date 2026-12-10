@@ -1,6 +1,6 @@
 ---
 title: Follow-ups
-lastUpdated: 2026-11-06
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -18,7 +18,7 @@ Some qualified visitors leave without booking. Follow-ups keep the conversation 
 
 ## Turning it on
 
-Follow-ups are **off by default** for every business. Turn them on in the follow-up card at **Settings → Sales Assistant**, set how long after the conversation the first draft should be prepared (the delay), and pick a sequence.
+Follow-ups are **off by default** for every business. Turn them on in the **Follow-up emails** card at **Settings → Sales Assistant**: tick **Draft follow-up emails**, set how many hours after the conversation the first draft should be prepared (1 to 336, default 24), pick a sequence and click **Save follow-up settings**.
 
 ## Sequences
 
@@ -41,15 +41,25 @@ Texts follow the same approval as emails, and each one counts toward your monthl
 
 ## Approving drafts
 
-Open the **Follow-ups** tab on the Sales Assistant dashboard. Each draft under **Needs approval** shows the lead and what the AI wrote. You can edit it before you approve. Drafts you don't approve never go out.
+Open the **Follow-ups** tab on the Sales Assistant dashboard (or the **✉ Sales** filter in your Inbox). Each draft under **Needs approval** shows the lead, what the AI wrote, and whether it includes your booking link (*"No booking link — the email asks them to reply"* when you have none). Edit it and **Save edits**, then **Approve & send**, or **Reject** it. Drafts you don't approve never go out.
 
-Approved messages send between 9am and 8pm in your time zone. Texts also wait out quiet hours in the lead's time. **Sequences in progress** shows leads between steps, where you can stop a sequence or mark that the lead replied.
+If the lead asked something your content doesn't answer, the draft lists those questions. Answer them in the email or remove them before you send.
+
+<Callout type="note" title="Confirming the lead hasn't booked">
+Unless Calendly or the booking webhook is on (see [Booking updates](/sales-assistant/using-the-product/booking-updates)), Tenlo can't be sure a lead hasn't booked somewhere else. You then tick **I've confirmed this person hasn't booked** before approving.
+</Callout>
+
+Approved messages send between 9am and 8pm in your time zone. Texts also wait out quiet hours in the lead's time. The tab's other sections:
+
+- **Scheduled & paused** — approved messages waiting for the send window, and any that paused or failed. **Review again** sends a paused one back for approval; **Stop** cancels it.
+- **Sequences in progress** — leads between steps. If a lead answered some other way (a call, a text), **Lead replied** ends the sequence; **Stop sequence** ends it for any other reason.
+- **History** — sent and stopped follow-ups, each with a **Timeline** of every approval, send and stop. On a sent email, **Mark replied** and **Mark booked** record what happened outside Tenlo, and **Close** records that it's finished.
 
 ### Sending clean drafts automatically
 
 Tick **Send clean drafts automatically** to skip approval when the AI is confident. A draft sends on its own only when it passes every check and answers everything from your content. Anything else still waits for you.
 
-Follow-up messages send on their own only if a booking calendar is connected, so Tenlo can tell the lead hasn't booked.
+Follow-up messages send on their own only if Calendly or the booking webhook is on, so Tenlo learns of every booking. A connected Google or Microsoft calendar isn't enough. Answers to replies can send on their own either way.
 
 ## When a lead replies
 
@@ -74,6 +84,14 @@ Any of these ends the follow-ups for a lead, and each is re-checked right before
 - Six months pass since the lead's enquiry.
 
 If Tenlo can't tell whether a lead has replied or booked, the message pauses rather than sends. The timeline on each follow-up shows every approval, send and stop reason.
+
+## Handing leads to Sales Outreach
+
+If your plan includes [Sales Outreach](/sales-outreach), the **Send to Sales Outreach** card at **Settings → Sales Assistant** can add qualified leads who didn't book to a Sales Outreach sequence. It's off by default.
+
+- Tick **Add qualified leads to Sales Outreach**, pick a **Sequence template** (default: AI-written for each lead), and set how many days to wait after the conversation and after any follow-up email (1 to 30, default 3).
+- A lead still in a follow-up sequence isn't handed over until that sequence ends.
+- Nothing is sent until you approve the sequence in Sales Outreach. Your do-not-contact list, unsubscribes and Sales Outreach's monthly limit all apply.
 
 <Callout type="note" title="Leads who came to you">
 Follow-ups only go to people who contacted you through the assistant. For outreach to people who haven't visited your site, see [Sales Outreach AI](/sales-outreach).

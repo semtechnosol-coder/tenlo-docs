@@ -1,6 +1,6 @@
 ---
 title: Frequently asked questions
-lastUpdated: 2026-10-14
+lastUpdated: 2026-12-10
 ---
 
 # Frequently asked questions.
@@ -9,11 +9,11 @@ The questions the support inbox sees most often, with the answers we'd give over
 
 ### Can the bot make up information about my business?
 
-No. The bot grounds answers in your KB and your **Products & services** field. There's an explicit rule against inventing trial terms, pricing, refund policies, or onboarding details — when something isn't in your KB, the bot says it'll have your team confirm rather than guess.
+No. The bot grounds answers in your KB and your **Products & services** field. There's an explicit rule against inventing trial terms, pricing, refund policies, or onboarding details — when something isn't in your KB, the bot says it doesn't have that detail rather than guess. If you've turned on **Pass on unanswered questions**, those questions go to your team. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs).
 
 ### How long after a lead is captured before they appear in my CRM?
 
-Within ~1–2 seconds. Capture → CRM sync → score → CRM stage advance → notification all happen in the same beat.
+The contact appears within seconds of the visitor giving an email or phone number. The score, reasoning and conversation summary follow once the chat has been quiet for 15 minutes (so 15–30 minutes after the visitor's last message), along with the stage change and your lead alert. See [Lead scoring & lifecycle](/sales-assistant/using-the-product/lead-scoring).
 
 ### Will the bot handle multiple visitors at the same time?
 
@@ -41,7 +41,7 @@ Yes — they're separate widgets with separate scripts and separate bubbles. Cus
 
 ### Does the bot work without Calendly?
 
-Yes. Without Calendly, the bot still qualifies and captures leads. Instead of offering to book a meeting, it points qualified visitors to whatever next step you've described in your **Products & services** field (trial signup, contact form, quote request, etc.). If no concrete next step is described there, the bot tells the visitor someone from the team will follow up by email shortly. See [Greeting, tone & qualifying questions](/sales-assistant/using-the-product/greeting-and-tone).
+Yes. Without Calendly, the bot still qualifies and captures leads. Instead of offering to book a meeting, it points qualified visitors to whatever next step you've described in your **Products & services** field (trial signup, contact form, quote request, etc.). If no concrete next step is described there, the bot tells the visitor it will pass their details to your team, without promising when. See [Greeting, tone & qualifying questions](/sales-assistant/using-the-product/greeting-and-tone).
 
 ### How accurate is the lead scoring?
 
@@ -67,13 +67,13 @@ If you cancel your subscription, your data is automatically deleted 90 days afte
 
 ### How much does this cost beyond $100/mo?
 
-Nothing. AI inference, Calendly integration, CRM sync, document ingestion — all included.
+Nothing. AI inference, Calendly integration, CRM sync, document ingestion — all included. [Text messages](/sales-assistant/using-the-product/text-messages) are included up to 300 a month.
 
 ### What happens if a visitor asks to talk to a person?
 
 The assistant honours the request straight away, even before it has asked its qualifying questions. If it doesn't have an email or phone number yet, it asks for one. Then it tells the visitor it has passed their request and contact details to your team so you can follow up. It never promises a response time, and never says a person is joining the chat.
 
-You get **one alert per conversation**, by email (and in Slack or Teams if you've connected them), with what the visitor asked, the page they were on, the full transcript and the contact details they gave. Reply to the email and it goes straight to the visitor. If they didn't leave contact details, the alert says so. To change where these alerts go, open **Settings → Notifications** and look for *P05 visitor asked to talk to a person*.
+You get **one alert per conversation**, by email (and in Slack or Teams if you've connected them), with what the visitor asked, the page they were on, the full transcript and the contact details they gave. Reply to the email and it goes straight to the visitor. The request also gets its own page and sits in your **Inbox** until someone marks it done, so you can see who picked it up. To change where these alerts go, open **Settings → Notifications** and look for *Sales Assistant: visitor needs a person*. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs).
 
 This is not a live chat transfer: the visitor is waiting for your team to get back to them.
 

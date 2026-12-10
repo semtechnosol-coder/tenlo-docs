@@ -1,6 +1,6 @@
 ---
 title: Knowledge base & document ingestion
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -36,7 +36,7 @@ The category is for your own organisation — the bot doesn't filter by category
 
 ## Bulk import (CSV / XLS / XLSX)
 
-**Knowledge Base tab → Bulk Import**. Upload a spreadsheet with columns:
+**Knowledge Base tab → Import CSV / XLSX** (older `.xls` files work too). Upload a spreadsheet with columns (**↓ Download template** gives you a starter file):
 
 | title | content | category |
 |---|---|---|
@@ -109,7 +109,9 @@ pending → Processing… → Ready (success) or failed (with an error message)
 
 Scanned PDFs show **Processing (OCR)…** mid-flight to flag the longer wait.
 
-Behind the scenes Tenlo fetches, parses, chunks into ~500-token blocks, embeds each chunk, and adds to your search index. Typical end-to-end time: 30 seconds to 2 minutes per document.
+If a document fails, its row shows the error with **Re-run** to try again and, for files, **Replace file** to upload a corrected copy.
+
+Behind the scenes Tenlo fetches, parses, splits the text into sections (at headings where the document has them, around 500 tokens each), embeds each chunk, and adds to your search index. Typical end-to-end time: 30 seconds to 2 minutes per document.
 
 ## Sitemap crawl (multi-page URL ingest)
 
@@ -117,7 +119,7 @@ You no longer have to ingest help-centre pages one at a time. Paste a site URL a
 
 ## Limits
 
-- **100 documents per business** at any one time — deleting a document frees a slot. This cap is shared with the [Support Chatbot (P01)](/support-chatbot).
+- **250 documents per business** at any one time — deleting a document frees a slot. This cap is shared with the [Support Chatbot (P01)](/support-chatbot).
 - **25 MB max per file**
 - **20 ingests per hour** (a sitemap crawl = 1 ingest)
 
@@ -136,14 +138,16 @@ The Imported documents list has a **Delete** button per row. Clicking it removes
 
 You can mix both freely. The bot searches everything together.
 
-## Daily website snapshot
+## Live website (daily snapshot)
 
-Separately from the documents you ingest, the assistant re-scans your business website (the website URL on your account) once a day and uses what it finds — current listings, offerings and other page content — when answering visitors. You don't need to re-ingest your site by hand to keep that current.
+Separately from the documents you ingest, the **Live website** card points the assistant at one page of your site, for example your listings. Enter the URL and click **Save & scan now**. Tenlo re-scans that page once a day and the assistant uses what it finds — current listings, offerings and other page content — when answering visitors. The card shows when it was last updated, and **Preview what the assistant sees** shows the text it took from the page.
+
+Real estate businesses also get a **Current Listings** box at the top of the tab (up to 4000 characters, **Save listings**) for listings that aren't on a page Tenlo can read.
 
 ## What's not yet supported
 
 - **JavaScript-rendered single-page apps** — save the page as a PDF and upload that instead
-- **Scheduled re-ingestion of uploaded documents** — today, you re-ingest a document manually after its content changes
+- **Scheduled re-ingestion of uploaded documents** — today, you delete and re-add a document after its content changes (only the Live website page refreshes daily)
 - **Multi-file batch upload** — ingest documents one at a time
 
 These are roadmap items. (Sitemap crawl and scanned-PDF OCR — previously listed here — are now live.)

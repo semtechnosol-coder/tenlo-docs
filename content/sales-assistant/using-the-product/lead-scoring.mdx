@@ -1,13 +1,13 @@
 ---
 title: Lead scoring & lifecycle
-lastUpdated: 2026-05-29
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Lead scoring & lifecycle.
 
-Every captured lead gets a 0–100 score within seconds of contact capture, and a lifecycle status that tracks where it is in your sales process.
+Every captured lead gets a 0–100 score once the chat goes quiet, and a lifecycle status that tracks where it is in your sales process.
 
 ## What the AI evaluates
 
@@ -26,7 +26,7 @@ The AI reads the full conversation transcript and judges fit against these input
 | 60–79 | Good fit (`good_fit`) | Solid prospect. Worth a sales conversation. Booking offer recommended. |
 | 80–100 | Hot lead (`hot`) | Clearly qualified. High-intent. Top of inbox priority. |
 
-Two other lifecycle states exist that aren't score buckets — `new` (briefly, in the seconds between contact capture and scoring completion) and `booked` (once a Calendly meeting has been confirmed; the score-derived bucket is preserved underneath but the displayed status sticks at `booked`).
+Two other lifecycle states exist that aren't score buckets — `new` (between contact capture and scoring, usually 15–30 minutes) and `booked` (once a booking has been recorded; the score-derived bucket is preserved underneath but the displayed status sticks at `booked`).
 
 ## What you see per lead
 
@@ -35,17 +35,19 @@ Every lead in Recent Leads shows:
 - **Score** with emoji badge — 🔥 ≥80 / ✅ ≥60 / 📋 under 60
 - **Reasoning** — 2–3 sentences explaining the score
 
-Clicking a lead opens a transcript modal with the full conversation. The AI also produces structured **met-criteria** and **missed-criteria** lists per lead — these are stored on the lead record but aren't surfaced in the dashboard yet (on the roadmap). For now, the reasoning sentence is the most actionable thing the AI tells you about each lead.
+Clicking **View conversation →** opens the transcript with the score, the reasoning, and two lists: **Met criteria** (what the visitor matched) and **Missed criteria** (what they didn't, or never said). A lead that hasn't been scored yet shows **Scored when chat ends**.
+
+Scoring also writes a short summary of the conversation, which goes to your CRM with the score. See [CRM integration](/sales-assistant/using-the-product/crm).
 
 <Callout type="tip" title="Why this matters more than just a number">
 The reasoning sentence is the actual deliverable. A score of "78" alone means nothing — but a sentence saying *"matched your 20–200-employee B2B SaaS target, owns marketing, did not state timeline"* gives your sales team a real lead-in and the words to open the next conversation.
 </Callout>
 
-## Scoring is automatic and immediate
+## Scoring waits until the chat goes quiet
 
-You don't trigger scoring. It happens in the seconds after contact capture. By the time the lead lands in your CRM, it has a score, reasoning, and CRM deal stage already attached.
+You don't trigger scoring. The lead is saved, and sent to your CRM, the moment the visitor gives an email or phone number. Scoring waits until the visitor has sent nothing for **15 minutes**, so it reads the whole conversation rather than the first few messages. Tenlo checks every 15 minutes, so a lead is scored, and you're alerted, 15 to 30 minutes after the visitor's last message.
 
-The system does **not** currently re-score on subsequent messages — the score reflects the conversation state at contact-capture time. This is on the roadmap.
+If the visitor comes back to the same chat later, the lead is scored again once they go quiet. You only hear about a rescore when it moves the lead up into good fit or hot (the alert says **Lead update**). A booked lead stays booked.
 
 ---
 
@@ -57,30 +59,30 @@ Each lead has a status that tracks where it is in your sales process. In Recent 
 
 | Status | When |
 |---|---|
-| `new` | Lead just captured; scoring hasn't completed yet (lasts ~1–2 seconds) |
+| `new` | Lead captured; waiting for the chat to go quiet before scoring (usually 15–30 minutes) |
 | `low_fit` | Scored under 60 |
 | `good_fit` | Scored 60–79 |
 | `hot` | Scored 80+ |
-| `booked` | Visitor actually booked a meeting via your Calendly link |
+| `booked` | A booking was recorded — through Calendly, the booking webhook, a connected calendar, or **Mark booked**. See [Booking updates](/sales-assistant/using-the-product/booking-updates). |
 
 ## Transitions
 
 ```
 new ──> low_fit / good_fit / hot      (scoring completes)
                  │
-               booked                  (Calendly invitee.created)
+               booked                  (a booking is recorded)
                  │
-         low_fit / good_fit / hot      (Calendly invitee.canceled — reverts to score bucket)
+         low_fit / good_fit / hot      (the booking is canceled — reverts to score bucket)
 ```
 
-`booked` is **sticky** — once a lead has booked, late re-scoring won't revert their status. Only an explicit Calendly cancellation reverts.
+`booked` is **sticky** — once a lead has booked, re-scoring won't revert their status. Only a cancellation reverts it (from Calendly or the booking webhook), or disconnecting the calendar a booking was found on.
 
 ## What this means in practice
 
 - **Your CRM deal stage advances as the status changes** — see [CRM integration](/sales-assistant/using-the-product/crm).
-- **Notifications fire on every scored lead** (event `p05.high_score_lead`), regardless of score — the subject line shows the score and a 🔥/✅/📋 badge so you can triage at a glance. A separate notification fires on every Calendly booking (event `p05.hot_lead_booked`). Each event is subscribed independently per channel, so you can keep booking alerts on and turn lead alerts off if your widget has high traffic.
+- **A New lead alert goes out on the first score** (*Sales Assistant: high-score lead detected* in Settings → Notifications). The subject line shows the score and a 🔥/✅/📋 badge so you can triage at a glance. A separate alert goes out when a lead books through Calendly or the booking webhook (*Sales Assistant: hot lead booked a meeting*). Each is subscribed per channel, so you can keep booking alerts on and turn lead alerts off if your widget has high traffic.
 - **Monthly ROI reports** break down leads by status — see [Monthly ROI reports](/sales-assistant/using-the-product/reports).
 
-<Callout type="tip" title="Filtering to hot-only at the email level">
-Until the system adds a per-channel score threshold, a one-line Gmail / Outlook filter on the subject line is the cleanest workaround: skip anything whose subject contains 📋 (low fit) and ✅ (good fit). Anything left — 🔥 hot leads and all booking confirmations — lands in your inbox.
+<Callout type="tip" title="Only hear about the best leads">
+The lead alert row in **Settings → Notifications** has a score setting per channel: **All leads**, **Good fit (≥60)** or **Hot only (≥80)**. For example, send every lead to Slack but only hot leads to email. See [Notifications](/sales-assistant/using-the-product/notifications).
 </Callout>

@@ -1,6 +1,6 @@
 ---
 title: CRM integration
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -14,43 +14,55 @@ Two CRMs are supported: **HubSpot** and **Pipedrive**.
 | Trigger | HubSpot action | Pipedrive action |
 |---|---|---|
 | Prospect imported | Upsert Contact + Company. Stored IDs back on prospect for future updates. | Upsert Person + Organization (linked). |
-| Positive reply received | Create Deal at stage `qualifiedtobuy`, linked to Contact + Company. | Create Deal linked to Person (no org link — minor inconsistency). |
+| Positive reply received | Create Deal at stage `qualifiedtobuy`, linked to the Contact. | Create Deal linked to the Person. |
+| Unsubscribe reply | Opt-out written back to the Contact (if **Push unsubscribes back** is on) | Opt-out written back to the Person (if **Push unsubscribes back** is on) |
 
 ## Connecting HubSpot
 
 1. Settings → Integrations → HubSpot.
-2. Click **Connect** to authorize via OAuth, or paste a private app access token.
-3. *(Optional)* Enter your Portal ID for cleaner deal URLs in future.
+2. Paste a **Private App access token** (create a Private App in HubSpot → Settings → Integrations → Private Apps).
+3. *(Optional)* Enter your Portal ID, then click **Connect HubSpot**.
 
 ## Connecting Pipedrive
 
 1. Settings → Integrations → Pipedrive.
 2. Paste your **personal API token** (Pipedrive → Personal Preferences → API).
-3. *(Optional)* Enter your company domain (e.g. `acmecorp` for `acmecorp.pipedrive.com`).
+3. *(Optional)* Enter your company domain (e.g. `acmecorp` for `acmecorp.pipedrive.com`), then click **Connect Pipedrive**.
 
 <Callout type="warn" title="Pipedrive tokens are personal">
-Pipedrive uses API tokens, not OAuth. Token scope = the user who created it. If that user leaves the company, generate a new token from someone with permanent access.
+Pipedrive uses personal API tokens. Token scope = the user who created it. If that user leaves the company, generate a new token from someone with permanent access.
 </Callout>
+
+## Sync switches
+
+Once a CRM is connected, its card in **Settings → Integrations** has two checkboxes:
+
+| Switch | What it controls |
+|---|---|
+| **Send leads and prospects to HubSpot / Pipedrive** | On: contacts and deals are written to the CRM as described above. Off: Tenlo writes nothing to that CRM except unsubscribes. You can still import from it. |
+| **Push unsubscribes back to HubSpot / Pipedrive** | Writes an opt-out to the CRM contact when someone unsubscribes, so your other tools respect it too |
+
+The card also shows how many leads and prospects have been synced.
 
 ## Deal stages
 
 - **HubSpot** — Deals created at stage `qualifiedtobuy` in the default pipeline.
 - **Pipedrive** — Deals created at the default stage of the default pipeline.
 
-Custom pipelines / custom stages aren't yet selectable — coming in a future release. Once a deal is created, you take over in the CRM.
+Custom pipelines / custom stages aren't yet selectable. Once a deal is created, you take over in the CRM.
 
 ## Known gaps
 
 These are intentional limitations today:
 
-- **No reply-text in CRM.** Only the *fact* of a positive reply creates a deal — the actual reply body isn't logged as a CRM note. Read replies in the Tenlo dashboard drawer.
-- **No sequence-status sync.** Pausing or archiving a sequence doesn't update the CRM deal.
+- **No reply-text in CRM.** Only the *fact* of a positive reply creates a deal — the actual reply body isn't logged as a CRM note. Read replies in the Tenlo sequence drawer.
+- **No sequence-status sync.** Pausing or archiving a sequence doesn't update the CRM deal, and nor does [changing a reply's label](/sales-outreach/using-the-product/replies#changing-a-label) after the deal was created.
 - **No incremental import.** Re-importing the same Pipedrive filter pulls everyone again (Tenlo dedups on its side, you don't get duplicates in the CRM).
 
 ## Disconnecting
 
-**Settings → Integrations → Disconnect.** Tokens are wiped and outbound CRM sync stops; existing CRM contacts/deals **in the CRM itself** are not touched.
+**Settings → Integrations → Disconnect**, then confirm. Tokens are wiped and CRM sync stops. As the confirmation says, existing contacts and deals **in the CRM itself** are not touched.
 
-<Callout type="legal" title="2026-05 change — best-effort deletion on disconnect">
-Disconnecting HubSpot or Pipedrive now also triggers a best-effort deletion of prospects that were imported *from that platform* into Tenlo, so you don't have stale outbound continuing against contacts you no longer own. Sequences mid-flight against those prospects are stopped. The deletion is logged to your account's audit trail (`data_deletion_log`). See [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-disconnect-a-single-integration).
+<Callout type="legal" title="Prospects imported from that CRM are deleted">
+Disconnecting HubSpot or Pipedrive also deletes the prospects that were imported *from that CRM* into Tenlo, so you don't have outbound continuing against contacts you no longer have access to. Their sequences go with them. The deletion is recorded in your account's audit trail. See [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-disconnect-a-single-integration).
 </Callout>

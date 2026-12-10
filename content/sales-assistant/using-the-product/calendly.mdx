@@ -1,6 +1,6 @@
 ---
 title: Connecting Calendly
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -30,7 +30,7 @@ When you connect Calendly, Tenlo automatically creates a webhook subscription so
 - A visitor **books a call** (`invitee.created`) → your CRM deal advances
 - A visitor **cancels** (`invitee.canceled`) → the booking is marked unconfirmed in Tenlo and the lead's status is recalculated. Your CRM deal isn't changed — see [CRM integration](/sales-assistant/using-the-product/crm)
 
-No manual webhook setup needed on your end.
+No manual webhook setup needed on your end. If your Calendly plan doesn't allow webhooks, you'll see *"Calendly connected, but bookings won't sync"*: the booking link still works, but Tenlo won't hear about bookings. See [Booking updates](/sales-assistant/using-the-product/booking-updates) for other ways to tell Tenlo.
 </Step>
 </Steps>
 
@@ -42,9 +42,9 @@ When Calendly says you have open slots in the next 7 days:
 
 When you have no slots:
 
-> "Looks like our calendar's pretty packed at the moment. Let me have someone from the team reach out personally to find a time that works."
+> "Looks like our calendar's full for the next few days. If you share your email, I'll pass it to the team so they can arrange a time."
 
-The bot does NOT push the link when availability is empty.
+The bot does NOT push the link when availability is empty, and it doesn't promise when your team will be in touch. These are examples; the AI words each reply itself.
 
 ## What the bot says when Calendly is NOT connected
 
@@ -52,7 +52,7 @@ The bot still qualifies leads, but it won't offer a booking link. For qualified 
 
 ## Disconnecting
 
-Same card → **Disconnect Calendly**. Tokens are wiped, the webhook subscription is deleted, the booking link is cleared. Booked meetings remain in your Calendly account.
+Same card → **Disconnect**. Tokens are wiped, the webhook subscription is deleted, the booking link is cleared. Booked meetings remain in your Calendly account.
 
 <Callout type="warn" title="If your Calendly account expires">
 The bot will still offer the (now-dead) booking link because the URL is stored locally — but the availability check fails silently behind the scenes and a visitor clicking the link won't reach a working Calendly page. Reconnect Calendly to restore.

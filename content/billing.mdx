@@ -1,6 +1,6 @@
 ---
 title: Billing & plans
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../components/Callout'
@@ -11,16 +11,16 @@ Everything billing — what you pay, how you pay it, and how to stop — is mana
 
 ## What each product costs
 
-All prices are in CAD per month. No setup fees. Month-to-month — cancel any time.
+All prices are in CAD per month, before tax (see [Sales tax](#sales-tax)). No setup fees. Month-to-month — cancel any time.
 
-| Product | Price |
-|---|---|
-| Reputation AI | from $30/mo — Essentials $30, Growth $50, Pro $99 |
-| AI Support Chatbot | $125/mo |
-| AI Sales Assistant | $100/mo |
-| Sales Outreach AI | $125/mo — 500 prospects/mo, sends from your own Gmail/M365 mailbox |
-| **Growth Bundle** | **$325/mo — all four products, Reputation AI at Growth, saves $75/mo** |
-| **Pro Bundle** | **$375/mo — all four products, Reputation AI at Pro, saves $74/mo** |
+| Product | Price | Free trial |
+|---|---|---|
+| Reputation AI | from $30/mo — Essentials $30, Growth $50, Pro $99 | 14 days |
+| AI Support Chatbot | $125/mo | 7 days |
+| Conversational Sales Assistant | $100/mo | 7 days |
+| Sales Outreach AI | $125/mo — 500 prospects/mo, sends from your own Gmail/M365 mailbox | 7 days |
+| **Growth Bundle** | **$325/mo — all four products, Reputation AI at Growth, saves $75/mo** | 7 days |
+| **Pro Bundle** | **$375/mo — all four products, Reputation AI at Pro, saves $74/mo** | 7 days |
 
 Both bundles carry all four products and differ only in which Reputation AI tier comes with them:
 
@@ -35,24 +35,46 @@ Sales Outreach in either bundle includes the same 500-prospect/month cap as stan
 
 ## Free trial
 
-New subscriptions start with a free trial. A credit card is required to begin, held securely by Stripe — Tenlo never stores your card number. Cancel before the trial ends and you won't be charged. Trial length varies by product; see each product's billing page below.
+New subscriptions start with a free trial: **14 days** for a standalone Reputation AI plan, **7 days** for everything else, bundles included. A credit card is required to begin, held securely by Stripe — Tenlo never stores your card number. Cancel before the trial ends and you won't be charged. While you're on a trial, the Billing page shows how many days are left and the date it ends.
+
+If you have a promotion code, enter it on the checkout page.
+
+## Sales tax
+
+Prices are listed **before tax**. Tax is worked out at checkout from the **billing address** you enter there (an address is required), and it's added on top of the listed price. A Canadian customer pays the GST/HST (or GST) that applies to their province — for example, an Ontario customer on the $125 plan pays $125 plus 13% HST. Customers outside Canada are not charged tax.
+
+Tax applies to every invoice on the subscription, including renewals and the prorated charges from a plan change. Each invoice in the Stripe portal shows the tax as its own line.
+
+<Callout type="note" title="Business tax numbers">
+Checkout doesn't have a field for your GST/HST registration number. If you need it on your invoices, email support@tenloai.com.
+</Callout>
 
 ## Paying, cards & invoices
 
-Payment, cards, and invoices are all handled through the Stripe-hosted portal. From the [Billing page](https://app.tenloai.com/dashboard/settings/billing), click **Manage Billing →** to update your payment method or download past invoices as PDFs. Tenlo never sees or stores your card number, and the Stripe portal is the single source for billing history.
+Payment, cards, and invoices are all handled through the Stripe-hosted portal. From the [Billing page](https://app.tenloai.com/dashboard/settings/billing), click **Manage Billing →** to update your payment method, see past invoices and download them as PDFs, or cancel. Tenlo never sees or stores your card number, and the Stripe portal is the single source for billing history.
+
+The Billing page itself shows your current products, the monthly total, and the date of your **next invoice**.
+
+### If a payment fails
+
+You get an email saying the payment didn't go through, and the Billing page marks your plan **Payment Past Due**. Stripe retries the card automatically over the following days; if it keeps failing you get a reminder. Update your card under **Manage Billing →** to settle it.
+
+### Plans billed by agreement
+
+If your plan was set up by agreement with Tenlo and is invoiced separately, the Billing page says **Billed by agreement** and there's no card or portal to manage. Questions about those invoices go to support@tenloai.com.
 
 ## Changing plans
 
-In-app plan switching covers two things only: **Reputation AI tiers** (Essentials, Growth, Pro) and moving between the **Growth Bundle and Pro Bundle**. Both happen in **Settings → Billing**. Upgrades take effect immediately and invoice the prorated difference straight away; downgrades also take effect immediately and credit the unused part against your next invoice. The Stripe portal deliberately does not offer plan switching — it handles your card, invoices and cancellation.
+In-app plan switching covers two things only: **Reputation AI tiers** (Essentials, Growth, Pro) and moving between the **Growth Bundle and Pro Bundle**. Both happen in **Settings → Billing**, and only the account owner can make the change. Upgrades take effect immediately and invoice the prorated difference straight away; downgrades also take effect immediately and credit the unused part against your next invoice. Essentials isn't available inside a bundle. The Stripe portal deliberately does not offer plan switching — it handles your card, invoices and cancellation.
 
-Anything else needs an email. To add a product or move onto a bundle, email **hello@tenloai.com**. To remove a product or make any other change to your existing subscription, email **support@tenloai.com**.
+Anything else needs an email. To add a product or move onto a bundle, email **hello@tenloai.com** (the **View upgrade options** link on the Billing page opens the pricing page). To remove a product or make any other change to your existing subscription, email **support@tenloai.com**.
 
 ## Cancelling
 
-Cancel from the Billing page (**Manage Billing → Cancel plan**). Your subscription runs to the end of the current billing period — there are no refunds for remaining days. When the period ends, the product's features stop and its dashboard sections are hidden.
+Cancel from the Billing page (**Manage Billing → Cancel plan**). Your subscription runs to the end of the current billing period — there are no refunds for remaining days. When the period ends, the product's features stop, its screens are hidden from your dashboard, and you get an email confirming the cancellation. A connected Gmail or Microsoft 365 mailbox and any connected Facebook page are disconnected at the same time, Sales Outreach sequences still running are archived, and queued review-request sends are cancelled.
 
 <Callout type="note" title="Data after cancellation">
-Your data is retained while your account is open. After cancellation it is **deleted 90 days later** — including FAQs, conversation transcripts, leads, and your KB index. Resubscribe within that window and everything is still there. Export is available on request before then. Reputation AI has its own export window — see [its billing page](/reputation-ai/reference/billing#cancelling). For an export or an immediate deletion request, email support@tenloai.com.
+Your data is retained while your account is open. After cancellation it is **deleted 90 days later** — including FAQs, conversation transcripts, leads, prospects, sequences and your KB index. Resubscribe within that window and everything is still there. There's no self-serve export after cancelling; email support@tenloai.com for an export before the 90 days are up, or for an immediate deletion. Reputation AI has its own export window — see [its billing page](/reputation-ai/reference/billing#cancelling).
 </Callout>
 
 ## Product-specific details

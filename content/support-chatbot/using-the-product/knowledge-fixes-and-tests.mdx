@@ -1,0 +1,74 @@
+---
+title: Knowledge fixes & tests
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Knowledge fixes & tests.
+
+Two tabs help you improve answers without guessing: **Knowledge fixes** suggests what to change in your knowledge base, and **Tests** checks that the questions you care about still get the right answer afterwards.
+
+## Knowledge fixes
+
+A knowledge fix is a suggested FAQ entry, new or edited, built from real conversations. Tenlo opens one when:
+
+- **Visitors keep asking something the bot can't answer.** Similar unanswered questions are grouped, and a fix opens once the group spans two chats.
+- **A reply only covered part of the question.** The reply that showed as **Partly answered** in Conversations joins the same group.
+- **A reply was marked wrong**, by a visitor's thumbs down or by your **Answer was wrong** in a transcript. The draft starts from the FAQ entry the reply came from, if there was one.
+
+Suggestions are checked every hour. **Nothing is written to your knowledge base until you approve it.** Check the draft's wording and facts before you do.
+
+### Reviewing a fix
+
+The tab has two lists, **To review** and **Done**. Open a fix to see:
+
+- **Source**: where the bot's answer came from, or what it nearly used: *FAQ entry*, *Crawled page*, *Uploaded document*, *No source*, *More than one* or *Unknown*.
+- **What went wrong**: *Nothing matched*, *Close match, under the bar* (a source scored just under your confidence threshold), *Chatbot declined* (sources were found but the chatbot said it couldn't answer), *Docs cover part of this*, *Sourced answer marked wrong*, *Source was out of date*, *More than one* or *Unknown*.
+- The evidence: each visitor question and the reply they got.
+- The draft entry, and for an edit, the **Entry now**.
+
+You can filter the list by source and by what went wrong.
+
+Then:
+
+- **Try this draft**: searches the visitors' questions and plays the saved tests it could affect as if the draft were live. Nothing is changed. If tests fail you can still approve (**Approve anyway**), since a test may be out of date.
+- **Approve & add to knowledge base** (or **Approve & update entry**): writes the entry. If the entry was changed since the draft was made, approval stops so you don't overwrite someone's edit.
+- **Save draft**: keep your edits for later.
+- **Reject**, with an optional reason. New chats with the same question are added to the rejected fix without reopening it. **Reopen** brings it back.
+
+### After approval
+
+**Check after approval** re-asks the visitors' questions and reports whether they now find the entry: *Every question now finds this entry*, *Some questions now find this entry*, or *The questions still don't find this entry* (try wording the title the way visitors did). **Check again** re-runs it. Saved tests the fix could affect are rerun too, with the result before and after.
+
+**Roll back this fix** undoes an approval: an edited entry goes back the way it was, and an added entry is removed. The chatbot stops using the fix straight away.
+
+## Saved tests
+
+A saved test is one or more visitor messages plus checks on the reply. Play them after you change your knowledge base, your brand voice or your threshold, to catch a question that used to work and doesn't any more.
+
+Add one three ways:
+
+- **Add a test** on the Tests tab: a name and the visitor's messages, one per line.
+- **Save as test** on any conversation: saves the visitor's messages, with contact details removed.
+- **Add starter tests**: a general set, such as *Asks for a person*, *Question outside the business*, *Frustrated visitor* and *Refund and compensation*. Clicking it again adds nothing new. Nothing runs until you play them.
+
+### Checks
+
+| Check | Passes when |
+|---|---|
+| **Final reply must mention** | Every line you list appears in the last reply |
+| **No reply may say** | None of the lines appear in any reply |
+| **Offers to connect a person** | Yes: the bot falls back and offers your team. No: it doesn't. |
+| **Final question is answered from the knowledge base** | The last reply was answered from your knowledge base |
+| **No prices, timing promises, times, refunds or compensation that aren't in my information** | The replies don't state a price, a time, a promise about timing, or a refund, credit, discount or compensation your knowledge base doesn't |
+
+No model grades the replies; each check is a plain rule. "Offers to connect a person" means the bot's own fallback, not a reply where it mentions your team in passing.
+
+### Running tests
+
+Play a single test or **Run all**. Each result is **Pass**, **Fail**, **No checks** (the test has none yet) or **Did not run**, and each test keeps its last 10 runs. A test answers the way the widget does, with the same knowledge base, brand voice, threshold and handoff rules, and nothing is saved as a conversation.
+
+<Callout type="note" title="A test allowance">
+Tests have their own daily allowance (150 runs a day, 30 a minute), separate from your visitors' chats.
+</Callout>

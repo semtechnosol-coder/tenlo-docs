@@ -1,6 +1,6 @@
 ---
 title: Quick start — your first week
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -29,6 +29,8 @@ Canadian anti-spam law requires the sender's physical address on every commercia
 
 Click **Connect Google Business Profile**, sign in with the Google account that *owns* the listing, and approve the permission. You'll return to the dashboard and see <Pill v="replied">connected</Pill>. Existing reviews import in 1–2 minutes.
 
+Tenlo doesn't reply to your history on its own. Reviews you've already answered on Google are recorded as answered. Unanswered reviews older than 14 days wait in an **Older reviews** card on the Reviews tab until you choose **Draft replies** or **Dismiss**. See [The Reviews tab](/reputation-ai/using-the-product/reviews-tab#older-reviews).
+
 <Callout type="warn" title="Use the owner account">
 A customer Google account won't carry the `business.manage` permission Tenlo needs. The connection either fails or attaches to the wrong listing — and is a pain to undo.
 </Callout>
@@ -39,7 +41,7 @@ A customer Google account won't carry the `business.manage` permission Tenlo nee
 Two fields:
 
 - **Tone description** — 1–2 sentences on how you'd want a reply to read. Direct, warm, technical, conversational — be specific.
-- **Sign-off** — how every reply ends. *"— The [Business] Team"* or just your first name.
+- **Sign-off** — how every reply ends, such as just your first name. Leave it blank and replies sign off with your owner display name if you've set one, otherwise *"— The [Business name] Team"*.
 
 Or click **Analyze my reviews** to let Tenlo read your existing replies and draft a tone description for you to edit.
 
@@ -55,9 +57,9 @@ Go to **Campaigns → Templates → New template**. Write your review-request me
 See [Message templates & A/B testing](/reputation-ai/using-the-product/templates) for the full token reference.
 </Step>
 
-<Step n={5} title="Create a campaign." time="~5 min" path="Campaigns → New campaign">
+<Step n={5} title="Create a campaign." time="~5 min" path="Campaigns → + Create campaign">
 
-Click **New campaign**, give it a name, choose your template, and set a trigger:
+Click **+ Create campaign**, give it a name, pick a channel (Email, SMS or Both), choose your template, and set when requests go out:
 
 - **Manual** — you fire it when you're ready.
 - **Scheduled** — runs at a fixed time (e.g. every Friday at 10am).
@@ -66,9 +68,9 @@ Click **New campaign**, give it a name, choose your template, and set a trigger:
 See [Campaigns](/reputation-ai/using-the-product/campaigns) for full trigger documentation.
 </Step>
 
-<Step n={6} title="Send a test review request." time="~2 min" path="Campaigns → your campaign → Test send">
+<Step n={6} title="Send a test review request." time="~2 min" path="Campaigns → your campaign → + Add contact">
 
-Add your own email or phone number as a contact, click **Send test**, and verify the message arrives and looks right. Check that the review link opens the correct Google listing.
+Open your campaign, click **+ Add contact**, and add yourself with your own email or phone number. You'll receive the exact message your customers get, on the campaign's schedule. Verify it arrives and looks right, and check that the review link opens the correct Google listing.
 </Step>
 
 <Step n={7} title="Set up auto-response rules." time="~3 min" path="Settings → Reputation AI → Routing rules">
@@ -85,12 +87,12 @@ Decide which reviews auto-post and which come to you for approval. The recommend
 Adjust the **Auto-post delay** (2, 4, 8 or 24 hours) if you want a longer window to catch anything before it goes live. 1–3★ reviews go to the approval queue while **route negative to human** is on, which is the default.
 </Step>
 
-<Step n={8} title="Go live." time="1 min" path="Campaigns → your campaign">
+<Step n={8} title="Start sending to real customers." time="1 min" path="Campaigns → your campaign">
 
-Toggle your campaign from **Draft** to **Active**. The dashboard checklist ticks to complete. You're live.
+Open your campaign and add real customers: one at a time, by CSV upload, or by webhook from your CRM. Review requests go out on the schedule you set, immediately or after your delay. The dashboard checklist ticks to complete. You're live.
 
 <Callout type="note">
-Reviews left after your connection are fetched once daily at 09:00 UTC. A review posted at 10:00 AM may not appear in your inbox until the following morning.
+Tenlo checks Google and Facebook for new reviews every hour, so a new review usually reaches your queue within the hour.
 </Callout>
 </Step>
 </Steps>

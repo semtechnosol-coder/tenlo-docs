@@ -1,12 +1,45 @@
 ---
 title: Changelog
 description: What changed and when in the Sales Outreach manual
-lastUpdated: 2026-09-11
+lastUpdated: 2026-12-10
 ---
 
 # Changelog.
 
 Manual changes by section, newest first.
+
+---
+
+## 2026-12-10 — Manual brought up to date
+
+Product changes since September, now reflected throughout the manual:
+
+- **Approve in bulk** — tick pending rows and click **Approve selected**. It warns you when a batch won't fit in today's ~50 sends and stops cleanly at your cap. **Reassign to template…** moves pending drafts onto a template. See [Approving & sending](/sales-outreach/using-the-product/approving-sequences#approving-in-bulk).
+- **Held sends are visible** — a step held by the daily limit says so in the **Next** column, with the time it goes out: 9:00 the next morning in your business's time zone. A send that fails no longer uses up one of the day's ~50.
+- **Reset date on the page** — the Approvals and Imports bars at the top of Sales Outreach show when your counters reset.
+- **Step delays shown as waits** — each step's delay counts from the previous email, and the sequence drawer shows each step's planned day (by default about day 0, 4, 12 and 26).
+- **Follow-ups thread as replies** — Steps 2–4 go out in the same thread as Step 1, with *Re:* in the subject.
+- **Safer Resume and approval** — Resume never re-sends a step that already went out. Your mailing address is checked when you approve, before any cap is used.
+- **Replies the AI isn't sure about are held for review** instead of guessed, and you can change any reply's label in the sequence drawer. New **declined** label adds the address to your do-not-contact list.
+- **Bounces handled** — a hard bounce archives the sequence and adds the address to your do-not-contact list. Gmail's Spam folder is now checked for replies and bounce notices.
+- **Replies in your Inbox** — positive replies, objections and replies that need review show in the dashboard Inbox under **Sales**.
+- **Do-not-contact list** — self-serve under Settings → Account, with domains, reasons, notes, CSV upload and export. See [Compliance](/sales-outreach/compliance#the-do-not-contact-list).
+- **Address check at import** — malformed addresses, throwaway domains and domains that can't receive mail are kept out and added to your do-not-contact list; shared inboxes are flagged. Free.
+- **Variant and tier columns** — label prospects in your import file and compare reply rates in the new **Results by variant / tier** table. Extra columns in your file are kept, and `custom_hook` / `custom_subject` columns feed template tokens.
+- **Sales Assistant leads into Sales Outreach** — optional hand-off of qualified, unbooked leads after a wait you choose; they still need your approval. See [Importing prospects](/sales-outreach/using-the-product/importing-prospects#leads-from-the-sales-assistant).
+- **CRM sync switch** — turn writing to HubSpot or Pipedrive off per CRM in Settings → Integrations. See [CRM integration](/sales-outreach/using-the-product/crm#sync-switches).
+- **Sales tax at checkout** — GST/HST is now added for Canadian billing addresses. See [Sales tax](/billing#sales-tax).
+
+**Corrections to earlier versions of this manual:**
+
+- Template-mode imports skip AI research entirely, so research tokens (`contact.industry`, `contact.personalization_hook`) come out empty in templates.
+- **Regenerate** is only for template-based drafts (**Regenerate from template**); AI-written drafts are edited or reset, not regenerated.
+- Gmail replies are found by a check about every 10 minutes, not instantly.
+- There's no 100% cap notification — only the 80% and 95% warnings. Approval is simply refused at the cap.
+- Bounces go on your own do-not-contact list, not Tenlo's global abuse list (that list holds spam complaints).
+- After cancellation the product screens are hidden rather than read-only; only the Gmail / Microsoft 365 connection is removed at cancellation. Monthly reports and your do-not-contact list are deleted with everything else at the 90-day purge.
+- HubSpot connects with a Private App access token (there's no OAuth button). Approving or editing sequences doesn't train your brand voice.
+- The import drawer has three sources — Pipedrive, HubSpot and CSV/XLSX upload. There's no manual entry.
 
 ---
 
@@ -30,7 +63,7 @@ Initial web publication. Content migrated from `P02-USER-MANUAL.md` (source last
 **Recent product changes already reflected in this initial publication:**
 
 - **CASL §6(2) — business mailing address now required** before any P02 send works (auto-injected into every email's footer; placeholder addresses rejected). See [Quick start Step 1](/sales-outreach/getting-started/quick-start) and [Compliance](/sales-outreach/compliance#whats-in-every-outreach-email).
-- **Two-phase import flow** with preview → consent basis → attestation → commit. See [Importing prospects](/sales-outreach/using-the-product/importing-prospects#the-two-phase-import-flow-applies-to-every-source).
+- **Two-phase import flow** with preview → consent basis → attestation → commit. See [Importing prospects](/sales-outreach/using-the-product/importing-prospects#opening-the-import-drawer).
 - **Onboarding checklist** (8 steps) that auto-completes as you go. See [Quick start](/sales-outreach/getting-started/quick-start#the-8-step-onboarding-checklist).
 - **90-day data retention after cancellation** with token-nulling on cancel and best-effort prospect deletion on HubSpot/Pipedrive disconnect. See [Compliance](/sales-outreach/compliance#what-happens-when-you-cancel-your-subscription).
 - **Single-plan pricing** at $249/mo CAD (Growth and Scale tiers retired May 2026 — dedicated mailbox available case-by-case). See [Pricing, caps & billing](/sales-outreach/reference/billing).

@@ -1,41 +1,45 @@
 ---
 title: AI-written vs template-driven
-lastUpdated: 2026-09-11
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # AI-written vs template-driven.
 
-This is the most important decision in the product. Pick the mode at import time via the **Message style** dropdown.
+This is the most important decision in the product. Pick the mode at import time with the **Message style** dropdown at the top of the **+ Import contacts** drawer.
 
 ## AI-written mode *(default)*
 
-**How it works.** Every email of every step is freshly written by Claude Sonnet, anchored on the prospect's research profile and your brand voice.
+**How it works.** Each prospect is [researched](/sales-outreach/using-the-product/ai-research) first, then every email of every step is freshly written by Claude Sonnet, anchored on that research profile and your brand voice.
 
 | Pros | Cons |
 |---|---|
-| High personalisation per prospect | Costs about $0.04 per prospect (included in your $125/mo) |
-| Each email genuinely different (no two-sentence boilerplate) | You can't predict the wording in advance |
-| Adapts to industry, role, company stage automatically | Less control over compliance language |
+| High personalisation per prospect | You can't predict the wording in advance |
+| Each email genuinely different (no two-sentence boilerplate) | Less control over compliance language |
+| Adapts to industry, role, company stage automatically | Takes a minute or two per prospect |
+
+All AI usage is included in your $125/mo — there's no per-prospect charge.
 
 **When to use.** Smaller volumes, high-trust accounts, tight ICPs where every prospect is worth bespoke copy.
 
 ## Template-driven mode
 
-**How it works.** You pre-author a 4-step sequence with variables. Every prospect that imports under that template gets the same skeleton, with `contact.first_name`, `contact.industry`, `contact.personalization_hook` etc. filled in from their research profile. See [Sequence templates](/sales-outreach/using-the-product/sequence-templates) for the full token reference.
+**How it works.** You pre-author a 4-step sequence with variables. Every prospect imported under that template gets the same skeleton, with tokens like `contact.first_name`, `contact.company` and `contact.custom_hook` filled in from your import file. **No web research and no AI writing happen in this mode** — nothing in the email is model-generated. See [Sequence templates](/sales-outreach/using-the-product/sequence-templates) for the full token reference.
 
 | Pros | Cons |
 |---|---|
-| **Zero AI cost per prospect** for sequence generation (research still runs) | Less per-prospect variation than AI mode |
-| You see exactly what every prospect will receive | You write the templates yourself (one-time effort) |
-| Easier compliance review (one template approved = all prospects approved) | If a research field is empty, conditional blocks need to handle it |
-| Faster — sequence generation is instant, no Sonnet call | |
+| You see exactly what every prospect will receive | Less per-prospect variation than AI mode |
+| Easier compliance review (one template approved = all prospects approved) | You write the templates yourself (one-time effort) |
+| Nothing in the email is AI-generated, so it can't state anything you didn't supply | Research tokens (`contact.industry`, `contact.personalization_hook`) come out empty — personalise with your own `custom_hook` column instead |
+| Fast — drafts are ready almost as soon as the import finishes | |
 
-**When to use.** Volume outreach, regulated industries, mature ICPs where you've already iterated copy, or when you want to A/B test wording.
+**When to use.** Volume outreach, regulated industries, mature ICPs where you've already iterated copy, or when you want to A/B test wording (add a `variant` column to your file and compare reply rates on the dashboard).
 
-## Mixing modes
+## Mixing and switching
 
 <Callout type="tip">
 You can mix freely. Different imports can use different message styles. Some teams keep one template for warm leads (fast, predictable) and use AI mode for cold lists (more personalisation needed).
 </Callout>
+
+Imported a batch under the wrong style? Tick the pending sequences in the Sequences table, pick a template from **Reassign to template…** and click **Reassign & regenerate**. Their drafts are re-rendered from that template (any edits you made to them are discarded). This works for AI-written drafts too, as long as nothing has been approved or sent.

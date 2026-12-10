@@ -1,21 +1,26 @@
 ---
 title: Notifications
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Notifications.
 
-The system fires alerts when you approach your monthly approval cap. You decide where they land. (Replies don't trigger notifications — see [Replies & classification](/sales-outreach/using-the-product/replies).)
+The system sends an alert when you approach your monthly approval cap. You decide where it lands. (Replies don't trigger notifications — they show in your dashboard Inbox. See [Replies & classification](/sales-outreach/using-the-product/replies#where-youll-see-replies).)
 
-## The events
+## The event
 
-| Event | Fires when |
-|---|---|
-| `p02.usage_warning` (80%) | You hit 80% of your monthly approval cap |
-| `p02.usage_warning` (95%) | You hit 95% — *"almost at cap"* |
-| `p02.cap_reached` | You're at 100% — approval blocked until rollover |
+In the notification settings it's called **Sales Outreach: prospect cap warning (80% / 95%)**.
+
+| Fires when |
+|---|
+| You pass 80% of your monthly approval cap |
+| You pass 95% — *almost at cap* |
+
+The email version shows how much of the cap you've used and how to ask hello@tenloai.com about dedicated mailboxes if you need more.
+
+Each threshold fires once per billing period. If a single big approval takes you past both at once, you get just the 95% alert. There's no separate alert at 100%: when the cap is reached, approving is refused with a *quota reached* message until the reset date shown on the dashboard.
 
 ## Adding a channel
 

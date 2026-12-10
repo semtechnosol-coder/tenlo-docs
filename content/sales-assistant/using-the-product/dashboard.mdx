@@ -1,79 +1,84 @@
 ---
 title: Dashboard at a glance
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Dashboard at a glance.
 
-Your dashboard lives at [app.tenloai.com/dashboard/assistant](https://app.tenloai.com/dashboard/assistant). The left rail has five tabs — **Overview**, **Recent Leads**, **Meetings Booked**, **Knowledge Base**, and **Follow-ups** (see [Follow-ups](/sales-assistant/using-the-product/follow-ups)) — plus a **Settings** shortcut that opens the consolidated Settings hub at **Settings → Sales Assistant**. Each section below maps to one of those surfaces.
+Your dashboard lives at [app.tenloai.com/dashboard/assistant](https://app.tenloai.com/dashboard/assistant). The left rail has seven tabs — **Overview**, **Recent Leads**, **Follow-ups**, **Meetings Booked**, **Knowledge Base**, **Knowledge Fixes** and **Test chat** — plus a **Settings** shortcut that opens **Settings → Sales Assistant**, and a **Reports** heading with the **Handoffs** report. The Follow-ups and Knowledge Fixes tabs show a count of items waiting for you.
+
+Work that needs a person, such as follow-ups to approve and visitors who asked for a person, also lands in the **Inbox** under **✉ Sales**. When you sign in, Tenlo opens the Inbox first.
 
 ## KPI tiles (top of Overview)
 
 | Tile | What it shows |
 |---|---|
-| Leads captured | Total contact captures |
-| Avg. lead score | Mean score across all leads |
-| Meetings booked | Calendly bookings linked to leads |
+| Leads captured | Leads in the Recent Leads list |
+| Avg. lead score | Mean score of the scored leads in that list |
+| Meetings booked | Bookings in the Meetings Booked list, from any [booking source](/sales-assistant/using-the-product/booking-updates) |
+
+The tiles count what the two lists show, which is your 20 most recent leads and bookings. For totals by month, see [Monthly ROI reports](/sales-assistant/using-the-product/reports).
 
 ## Recent Leads tab
 
 The most recent 20 leads. Each row shows:
 
 - **Name and email**
-- **Score** (X/100) plus an emoji badge — 🔥 Hot ≥ 80, ✅ Good fit ≥ 60, 📋 Low fit otherwise
-- **AI's free-text scoring reasoning** — the 2–3 sentence explanation behind the score
-- **Timestamp**
-- **Click-through** to read the full conversation transcript
+- **Score** (X/100) plus an emoji badge — 🔥 Hot ≥ 80, ✅ Good fit ≥ 60, 📋 Low fit otherwise. A lead that hasn't been scored yet shows **Scored when chat ends**: scoring waits until the visitor has been quiet for about 15 minutes.
+- **AI's scoring reasoning** — the 2–3 sentence explanation behind the score
+- **Timestamp** and **View conversation →**, which opens the transcript
 
-See [Lead scoring & lifecycle](/sales-assistant/using-the-product/lead-scoring) for what each badge means and [Reading conversation transcripts](/sales-assistant/using-the-product/transcripts) for the modal.
+See [Lead scoring & lifecycle](/sales-assistant/using-the-product/lead-scoring) for what each badge means and [Reading conversation transcripts](/sales-assistant/using-the-product/transcripts) for the transcript.
+
+## Follow-ups tab
+
+Follow-up emails and texts waiting for approval, replies from leads with the AI's drafted answer, and sequences in progress. See [Follow-ups](/sales-assistant/using-the-product/follow-ups) and [Text messages](/sales-assistant/using-the-product/text-messages).
 
 ## Meetings Booked tab
 
-Every Calendly meeting booked through your widget. Each row shows the attendee's name and email, the event type (e.g. "30-min Discovery Call"), the scheduled date and time, and a status pill — ✅ Confirmed or ⊘ Canceled.
-
-Bookings arrive via the Calendly webhook set up during [Step 3 of Quick start](/sales-assistant/getting-started/quick-start).
+The 20 most recent bookings, from Calendly, the booking webhook, a connected calendar or **Mark booked**. Each row shows the lead's name and email, the meeting name (e.g. "30-min Discovery Call"), the scheduled date and time, and a status — ✅ Confirmed or ⊘ Canceled. See [Booking updates](/sales-assistant/using-the-product/booking-updates).
 
 ## Knowledge Base tab
 
-Four input methods on one card:
-
-| Method | What it's for |
+| Section | What it's for |
 |---|---|
-| **Sitemap crawl** | Point Tenlo at your site (or its sitemap URL) and it discovers and ingests multiple pages in one go. Best for help-centre or product-doc content. |
-| **Add a manual entry** | Manual title + content + category (product, company, pricing, process, objection, or other). |
-| **Bulk Import (CSV / XLS / XLSX)** | Typed entries in spreadsheet form. Max 200 rows; columns must include `title` and `content`; `category` is optional. A downloadable template is linked next to the import button. |
-| **Add a Source** | Paste a single webpage URL or upload a PDF, Word doc (.docx only — not legacy .doc), or Markdown (.md) file. Max 25 MB per file. |
+| **Products and services** or **Current Listings** | Shown here only when your Products & services text is built from a Tenlo-managed website, or for real estate businesses, which get a Current Listings box to keep up to date. |
+| **Sitemap crawl** | Point Tenlo at your site (or its sitemap URL) and it discovers and ingests multiple pages in one go. |
+| **Live website** | One page of your site (e.g. your listings) that Tenlo re-scans daily. **Save & scan now** scans it straight away. |
+| **Add a source** | Import a single webpage URL, or upload a PDF, Word doc (.docx only — not legacy .doc), or Markdown (.md) file. Max 25 MB per file. |
+| **Imported documents** | Each document with its status, chunk count and **Delete**. A failed one has **Re-run** and, for files, **Replace file**. |
+| **Retrieval Inspector** | Enter a sample question and see which knowledge base chunks the AI would retrieve, with their similarity scores. |
+| **Add a manual entry** | Title + content + category (product, company, pricing, process, objection, or other). **Import CSV / XLSX** loads up to 200 rows at once; a template is linked under the form. |
 
-Plus the **entries list** (with edit/delete) and the **imported-documents list** (with status pill and delete).
+Plus the **entries list**, with edit and delete. See [Knowledge base & document ingestion](/sales-assistant/using-the-product/knowledge-base).
 
-<Callout type="tip" title="Retrieval Inspector">
-A Retrieval Inspector panel sits inside this card: enter any sample question and it shows which KB chunks the AI would retrieve and their similarity scores — handy for diagnosing why the bot is or isn't picking up a particular answer.
-</Callout>
+## Knowledge Fixes and Test chat tabs
 
-See [Knowledge base & document ingestion](/sales-assistant/using-the-product/knowledge-base).
+**Knowledge Fixes** collects questions the assistant kept missing and replies you marked wrong, for you to fix. **Test chat** lets you talk to the assistant as a visitor, see what each reply was built from, and save tests to replay later. See [Knowledge fixes & test chat](/sales-assistant/using-the-product/knowledge-fixes).
+
+## Handoffs report
+
+Under **Reports → Handoffs**: what happened to the handoffs and knowledge fixes opened in the last 7, 30 or 90 days. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs#handoff-report).
 
 ## Settings *(Settings → Sales Assistant)*
 
-The dashboard's **Settings** tab is now a shortcut into the consolidated Settings hub. Its two cards live at **Settings → Sales Assistant**.
+The dashboard's **Settings** tab opens the Sales Assistant section of the Settings hub. Its cards, in order:
 
-**Embed your widget** — generates the `<script>` snippet with your `data-business-id`, plus a Widget color picker that auto-emits a `data-primary-color` attribute when changed from the default. Full embed mechanics in [Embedding the widget](/sales-assistant/using-the-product/embed); colour-picker behaviour in [Theming & branding](/sales-assistant/using-the-product/theming).
-
-**Widget configuration** — where you author your assistant's brain. The card scrolls; the fields, in dashboard order:
-
-| Field | Purpose |
+| Card | What it holds |
 |---|---|
-| Company name | Interpolated into the bot's prompt so it introduces your business by name |
-| Bubble icon / Chat avatar | Glyphs for the floating bubble (default 💬) and chat-window header (default 🤖) |
-| Opening greeting | The first message visitors see when they open the chat |
-| Tone description | One sentence describing how the bot should sound; the AI uses it verbatim as a style guide |
-| Calendly booking link | Connect button that runs OAuth, then an event-type dropdown |
-| Ideal Customer Profile | Free-form description, 2000-char soft cap. Drives both lead scoring and graceful exits from bad-fit conversations |
-| Products & services | What you sell, with pricing and any trial / bundle details (4000-char soft cap). The bot quotes from this verbatim |
-| Qualifying questions | One per line. The AI weaves these into conversation naturally, not as a form |
-| Booking score threshold | Slider (30–90, default 60). Leads scoring at or above the threshold are offered the Calendly link |
-| Log retrievals for diagnostics | Checkbox (on by default). Feeds the Retrieval Inspector; last 200 conversations only |
-| Save configuration | Persists all changes. Nothing takes effect until you save. |
+| **Embed your widget** | Your `<script>` snippet, per-platform install steps and **Test installation**. See [Embedding the widget](/sales-assistant/using-the-product/embed). |
+| **Appearance** | Widget colour, bubble icon, chat avatar, header subtitle and the "Powered by tenloai.com" line. See [Theming & branding](/sales-assistant/using-the-product/theming). |
+| **Widget configuration** | Company name, opening greeting, tone, Calendly, Ideal Customer Profile, Products & services, qualifying questions, booking score threshold, and retrieval logging. |
+| **Handoffs to your team** | When unanswered questions are passed on, and who each kind of handoff is assigned to. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs). |
+| **Follow-up emails** | Follow-ups on or off, delay, sequence, automatic sending, check-in by text. See [Follow-ups](/sales-assistant/using-the-product/follow-ups). |
+| **Text messages** | Your Canadian number and this month's texts. See [Text messages](/sales-assistant/using-the-product/text-messages). |
+| **Send to Sales Outreach** | Adds qualified leads who didn't book to Sales Outreach. Needs Sales Outreach on your plan. |
+| **Booking updates** | Calendly status, the booking webhook and a connected calendar. See [Booking updates](/sales-assistant/using-the-product/booking-updates). |
 
-A full field-by-field reference, including every cross-product setting, lives in [Settings reference](/sales-assistant/reference/settings).
+<Callout type="note">
+Each card has its own save button. Changes in **Widget configuration** take effect only after **Save configuration**, and appearance changes only after **Save appearance**.
+</Callout>
+
+A full field-by-field reference lives in [Settings reference](/sales-assistant/reference/settings).

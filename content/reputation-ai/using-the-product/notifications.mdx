@@ -1,6 +1,6 @@
 ---
 title: Notifications
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,13 +11,19 @@ Reputation AI can send operational alerts to Slack, Microsoft Teams, or email. A
 
 ## The events
 
+Names as they appear in **Settings → Notifications**:
+
 | Event | Fires when |
 |---|---|
-| Legal flag | A review contains legal language and is held for escalation |
-| Negative review | A new low-rated review arrives |
-| Recovery task created | A negative review opens a [service recovery](/reputation-ai/using-the-product/recovery) task *(Pro)* |
-| Recovery task aging / overdue | A recovery task has sat open past its follow-up window *(Pro)* |
-| Competitor gap opened | A new gap opens between you and a tracked [competitor](/reputation-ai/using-the-product/competitors) *(Pro)* |
+| Legal flag detected on review | A review contains legal language and is held for escalation |
+| Google rejected a review reply | Google turned down a reply you sent, so it isn't public. Once per reply sent; see [When Google rejects a reply](/reputation-ai/using-the-product/reviews-tab#when-google-rejects-a-reply) |
+| Negative review awaiting response | Listed in the grid, but Tenlo doesn't send this alert at the moment. Negative reviews show under **Urgent** on the Reviews tab and in your Inbox |
+| Service recovery task raised | Tenlo suggests a [service recovery](/reputation-ai/using-the-product/recovery) task from a bad review. Tasks you create yourself don't alert *(Pro)* |
+| Service recovery task overdue | A recovery task is still open past its due date. Sent once per task *(Pro)* |
+| A tracked competitor moved ahead on rating (Pro) | A tracked [competitor](/reputation-ai/using-the-product/competitors) crosses ahead of you on rating *(Pro)* |
+| Weekly review insights summary (Pro) | Your [weekly review insights](/reputation-ai/using-the-product/insights) are ready. **Off by default**: a new channel starts with it switched off, so turn it on where you want it *(Pro)* |
+
+You only see the events you can receive. Pro events appear once you're on Pro, and events for Tenlo products you don't have are hidden. Your earlier choices are kept, so they come back if you upgrade or turn the product back on.
 
 ## Connecting a channel
 

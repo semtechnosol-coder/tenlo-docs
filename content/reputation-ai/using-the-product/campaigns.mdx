@@ -1,6 +1,6 @@
 ---
 title: Campaigns
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -17,7 +17,7 @@ Campaigns let you systematically ask customers for reviews after a transaction. 
 
 ## Creating a campaign
 
-Click **+ Create campaign** in the Campaigns tab. Give it a name, pick a template, set a send delay and a send window (e.g. 9:00 AM – 5:00 PM in your timezone — no 2 AM texts).
+Click **+ Create campaign** in the Campaigns tab. Give it a name, pick a channel (**Email**, **SMS** or **Both**; Both sends to whichever channel each contact has), pick a template (or two, for an [A/B test](/reputation-ai/using-the-product/templates#ab-testing)), set a send delay (**Send immediately**, **1 day after**, **3 days after**, **7 days after**, or a custom number of hours) and a send window (e.g. 9:00 AM – 5:00 PM in your timezone — no 2 AM texts). Leave the window blank and sends go out at any time of day.
 
 ## The three trigger modes
 
@@ -42,7 +42,14 @@ Click **+ Create campaign** in the Campaigns tab. Give it a name, pick a templat
 | `last_interaction_date` | Optional |
 | `province` | Optional |
 
-Column names are matched case-insensitively. Header row is optional.
+Column names are matched case-insensitively. Header row is optional. **↓ Download template** gives you a CSV with the right columns.
+
+Either way, you tick a box confirming you have a valid consent basis for every contact before Tenlo accepts them.
+
+If some rows can't be imported, the upload box lists the problems row by row (for example, *Row 14: invalid email*). Rows that were imported with a warning say so. Two links sit underneath:
+
+- **↓ Download rows to fix** downloads just the failed rows, so you can correct them and upload again.
+- **Why did this fail?** opens the support assistant (the **?** button) with the import report attached, so you can ask what went wrong and how to fix it. When nothing failed and some rows only carry warnings, the link asks why those rows were flagged instead.
 
 **Via webhook** — see [Webhook intake](/reputation-ai/reference/webhooks).
 

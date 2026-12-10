@@ -1,6 +1,6 @@
 ---
 title: Routing rules
-lastUpdated: 2026-06-14
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,20 +11,32 @@ Routing decides what happens to each review after the AI classifies it. The defa
 
 ## The decision flow
 
-For each review, the AI computes a sentiment score (1–10) and checks for legal keywords. Then:
+For each review, the AI classifies the sentiment, gives it a score from 1 to 10, and checks for legal keywords. Then, in order:
 
 1. **Legal language?** → Routed to legal escalation. No AI reply is drafted. Email + SMS alert is sent to your legal escalation contact.
-2. **1–3★ rating?** → Routed to human queue. You review and reply manually.
-3. **High score (4+) and positive?** → Auto-post, subject to your delay window.
-4. **Anything else** → Human queue.
+2. **1–3★ rating?** → Routed to the human queue. The AI drafts a reply; you approve or edit it.
+3. **Mentions a refund, contract, pricing, or cancelling?** → Human queue, whatever the rating.
+4. **Score below 8?** → Human queue.
+5. **Positive, scored 8 or higher, and on Google?** → Auto-post, subject to your delay window.
+6. **Anything else** → Human queue.
+
+Facebook replies never auto-post, because Tenlo can't post to Facebook. Those go to the human queue for **Approve & copy**.
+
+Two kinds of review never auto-post, whatever these rules say:
+
+- **Older reviews** that had no reply when Tenlo first saw them. They wait in the **Older reviews** card on the Reviews tab, and replies drafted from there always go to the approval queue.
+- **Reviews you already answered on Google.** Tenlo never drafts or posts over your reply.
+
+See [The Reviews tab](/reputation-ai/using-the-product/reviews-tab#older-reviews) for both.
 
 ## Routing toggles
 
-Three toggles in Settings → Reputation AI → Routing rules:
+Four toggles in **Settings → Reputation AI → Routing rules**. Click **Save changes** after changing any of them.
 
-- **Auto-post 4–5★ responses** — when off, every reply routes to the human queue regardless of rating.
-- **Route 1–3★ to human queue** — always on by default; 1–3★ reviews are never auto-posted.
-- *(Third toggle — business-hours-only, see below)*
+- **Auto-post 4–5★ responses**: when off, every reply routes to the human queue regardless of rating. When on, you also get the **Delay before auto-post** and **Only auto-post during business hours** settings below.
+- **Route 1–3★ to human queue**: on by default. While it's on, 1–3★ reviews are never auto-posted.
+- **Legal keyword escalation**: on by default. Holds legal-language reviews and sends the alert described below. When off, those reviews follow the normal rules instead.
+- **Only auto-post during business hours**: see below.
 
 ## Auto-post delay
 
@@ -38,11 +50,13 @@ Choose a buffer between when the AI generates a reply and when it actually posts
 
 ## Business-hours-only
 
-Toggle this on and the AI will post replies only during business hours (Mon–Fri, 09:00–17:00 in your account time zone). If a reply would otherwise post at 11 pm Friday, it snaps forward to 09:00 Monday. Customers don't see midnight replies that look automated.
+Toggle this on and the AI will post replies only during business hours (Mon–Fri, 09:00–17:00 in your account time zone). If a reply would otherwise post at 11 pm Friday, it snaps forward to 09:00 Monday. Customers don't see midnight replies that look automated. The delay you chose still applies as a minimum.
+
+The toggle needs a saved time zone. Until you pick one under **Account → Timezone** on the same page and save, the toggle is greyed out. If no time zone is saved, replies post on the delay alone, and the setting says so.
 
 ## Legal escalation
 
-If a review contains words like *lawyer, sue, fraud, scam, lawsuit, court, damages, false advertising*, the system stops, does not draft a reply, and immediately:
+If a review contains words like *lawyer, attorney, sue, lawsuit, legal action, court, fraud, scam, damages, compensation, misleading, deceptive, false advertising*, the system stops, does not draft a reply, and immediately:
 
 - Sends an email to your legal escalation contact
 - Sends an SMS to your legal escalation phone

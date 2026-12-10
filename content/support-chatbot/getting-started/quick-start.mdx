@@ -1,6 +1,6 @@
 ---
 title: Quick start — live in 30 minutes
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -21,7 +21,7 @@ Your chatbot is auto-created on first visit — there's nothing to provision.
 **Chatbot name** (e.g. *"Acme Support"*) and **Greeting message** (the first thing visitors see). Save.
 </Step>
 
-<Step n={3} title="Add 5–10 starter FAQs." time="~15 min" path="Knowledge Base tab → Add FAQ">
+<Step n={3} title="Add 5–10 starter FAQs." time="~15 min" path="Knowledge base tab → Add FAQ entry">
 
 Paste a question your customers actually ask. Paste your real answer. Repeat 5–10 times. Each FAQ is searchable as soon as you save it.
 
@@ -32,9 +32,9 @@ Start with the questions your team answers most often by email or chat. Even 10 
 See [Knowledge base — FAQs](/support-chatbot/using-the-product/faqs) for writing tips.
 </Step>
 
-<Step n={4} title="Test it." time="~2 min" path="Overview tab → Test Chat Sandbox">
+<Step n={4} title="Test it." time="~2 min" path="Overview tab → Test your chatbot">
 
-The sandbox is open by default for new accounts. Type a question. The bot should answer using your FAQ, with a confidence score visible on each reply.
+The tester is open until your first conversation. Type a question the way a customer would. The bot should answer using your FAQ. These chats are marked as tests and never counted; to see the confidence score of each reply, open the chat under **Conversations → Test chats**.
 </Step>
 
 <Step n={5} title="Set who gets alerts." time="~1 min" path="Settings → Support Chatbot → Notifications">
@@ -44,16 +44,16 @@ Enter the email address for the **Handoff** row. That's where conversations go w
 See [Notifications](/support-chatbot/using-the-product/notifications).
 </Step>
 
-<Step n={6} title="Copy the embed code." time="~1 min" path="Overview tab → Install on your website">
+<Step n={6} title="Copy the embed code." time="~1 min" path="Overview tab → Install and share → Widget installation">
 
 Copy the `<script>` snippet to your clipboard. Paste it before the closing `</body>` tag on every page where you want the bubble to appear (or just on your support page).
 
 See [Embedding the widget](/support-chatbot/using-the-product/embed) for per-platform instructions.
 </Step>
 
-<Step n={7} title="Verify installation." time="auto" path="Overview tab → Verify installation">
+<Step n={7} title="Test the installation." time="~1 min" path="Overview tab → Install and share → Test installation">
 
-After a visitor opens the widget on your site, the dashboard turns this dot green. Confirms your embed is live without forcing you to send a fake conversation.
+Open your site so the widget loads, then click **Test installation**. It shows *Live on your site* once Tenlo has seen the widget on your domain, without you having to send a fake conversation.
 </Step>
 </Steps>
 
@@ -69,7 +69,7 @@ The dashboard checklist splits the same work into eight items:
 | 2 | Configure its personality |
 | 3 | Build the knowledge base |
 | 4 | Set escalation (handoff) |
-| 5 | Test in the sandbox |
+| 5 | Test your chatbot |
 | 6 | Get the embed code |
 | 7 | Install the widget |
 | 8 | First conversation |

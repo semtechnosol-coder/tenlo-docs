@@ -1,6 +1,6 @@
 ---
 title: Notifications
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -60,11 +60,15 @@ Each channel has a **Send test** button. Use it before relying on a brand-new we
 | The last few lines of the chat | ✓ | ✓ | ✓ |
 | A link to Conversations | ✓ | ✓ | ✓ |
 
-Email alerts come from `alerts@tenloai.com`. When the visitor gave an email address, replying to the alert goes straight to them.
+Email alerts come from `alerts@notify.tenloai.com`, and their subject ends with the ticket reference, for example `[T-3f9a2c]`. When the visitor gave an email address, replying to the alert goes straight to them.
+
+Handoffs and chats the bot couldn't answer also become [support tickets](/support-chatbot/using-the-product/tickets), whether or not anyone is set to receive the alert. Ticket emails (assigned to you, the person wrote again, handed back) are separate from these alerts.
 
 ## What the visitor is told
 
 The bot never tells a visitor their question has been passed on. When it can't answer, it offers to connect them with a person; the Couldn't answer alert to your team is separate, and the visitor isn't promised a follow-up. If they want one, they use the handoff form. See [Handoff to a human](/support-chatbot/using-the-product/handoff).
+
+The exception: if you've switched on status emails on the Support desk card and Tenlo knows who the visitor is (a signed-in visitor), they get an email saying their question was passed to your team. See [Support tickets](/support-chatbot/using-the-product/tickets#what-the-person-who-wrote-in-sees).
 
 ## Auto-revoke
 

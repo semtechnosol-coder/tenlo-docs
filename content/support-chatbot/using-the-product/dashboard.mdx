@@ -1,65 +1,80 @@
 ---
 title: Dashboard at a glance
-lastUpdated: 2026-11-10
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Dashboard at a glance.
 
-Your dashboard lives at [app.tenloai.com/dashboard/chatbot](https://app.tenloai.com/dashboard/chatbot). The left rail has seven tabs — **Overview**, **Conversations**, **Outcomes**, **Coverage**, **Knowledge fixes**, **Tests** and **Knowledge base** — plus a **Settings** shortcut that opens the consolidated Settings hub at **Settings → Support Chatbot**.
+Your dashboard lives at [app.tenloai.com/dashboard/chatbot](https://app.tenloai.com/dashboard/chatbot). The left rail lists **Overview**, **Conversations**, **Knowledge fixes**, **Tests**, **Knowledge base** and **Settings**, then a **Reports** group with **Outcomes** and **Coverage**. Conversations shows a count of open tickets and Knowledge fixes a count of open fixes. **Settings** opens **Settings → Support Chatbot** in the Settings hub.
+
+The page remembers where you are in its address, so a tab, a filter or an open conversation can be bookmarked or shared with a teammate.
 
 ## Overview tab
 
 | Block | What it shows |
 |---|---|
-| KPI tiles | Total Conversations · Answered Rate · Human Handoffs · FAQ Entries. Answered Rate is the share whose last reply wasn't a fallback, not a resolution rate; test chats aren't counted. |
-| Onboarding checklist | 8 steps; complete in order |
-| Test Chat Sandbox | Try the bot with the same RAG flow real visitors hit |
-| Widget install block | Your `<script>` snippet with copy button + **Verify Installation** |
-| Hosted chat page link | Open the standalone chat page in a new tab |
+| Onboarding checklist | 8 setup steps; complete them in order |
+| **Needs your attention** | Tiles for **Assigned to me**, **Unassigned**, **Overdue** (no reply after 24 hours), **Leads** (sales enquiries, not support) and **Knowledge fixes**. Click one to open that list. When nothing is waiting it says *Nothing is waiting on you.* |
+| **Last 30 days** | A **Chat** row (website chat and your hosted chat page): Conversations, Answered by the chatbot, Handed to your team, Not answered. If you have a support mailbox and it received email, an **Email** row: Threads (and how many have no reply yet), Replied by the chatbot, Handed to your team, and First reply (median time to your team's first reply). Test chats are never counted. Links to the full Outcomes report. |
+| **Test your chatbot** | Ask questions the way a visitor would, using the same knowledge base and rules. These chats are marked as tests and never counted. **Clear conversation** starts over. |
+| **Install and share** | **Widget installation**: your `<script>` snippet with a copy button, step-by-step instructions per platform, and **Test installation**, which turns to *Live on your site* once the widget has loaded on your domain. **Hosted chat page**: the link to your standalone chat page, with **Open**. This block stays open until your first conversation. |
+
+"Answered by the chatbot" means the chatbot's reply wasn't a fallback. It isn't proof the visitor's problem was solved. See [Outcomes](/support-chatbot/using-the-product/outcomes) for that.
 
 ## Conversations tab
 
-Two-pane inbox of every chat that's happened, with filters for **All** / **Answered** / **Not answered** / **Handed off**. Mark how a handoff ended, or mark a chat as a test. Click a conversation to read the full thread and see per-message confidence scores. See [The Conversations inbox](/support-chatbot/using-the-product/conversations).
-
-## Outcomes tab
-
-How conversations ended, who came back with the same question, what happened to handoffs, what visitors and your team said about replies, and what your knowledge fixes changed. Counts only, no single resolution percentage. See [Outcomes](/support-chatbot/using-the-product/outcomes).
+Every chat and email thread, with search, date filters and filter pills, and the ticket tools for anything that needs a person. See [The Conversations inbox](/support-chatbot/using-the-product/conversations) and [Support tickets](/support-chatbot/using-the-product/tickets).
 
 ## Knowledge fixes tab
 
-Suggested corrections to your knowledge base, from questions the bot kept missing and from replies marked wrong (a visitor's thumbs down or your **Answer was wrong**). Edit the draft, then approve or reject it. Nothing changes in your knowledge base until you approve.
+Suggested corrections to your knowledge base, from questions the bot kept missing, replies that only covered part of a question, and replies marked wrong (a visitor's thumbs down or your **Answer was wrong**). Edit the draft, try it, then approve or reject it. Nothing changes in your knowledge base until you approve.
 
 ## Tests tab
 
-Save the questions you never want the chatbot to get wrong, with checks on the reply, and replay them after you change your knowledge base. **Add starter tests** adds a general set to begin with. Approving a knowledge fix reruns the tests it could affect and shows the result before and after.
+Save the questions you never want the chatbot to get wrong, with checks on the reply, and replay them after you change your knowledge base. **Add starter tests** adds a general set to begin with, and **Save as test** on any conversation turns a real chat into one. Approving a knowledge fix reruns the tests it could affect and shows the result before and after.
 
-## Knowledge Base tab
+## Knowledge base tab
 
 Four ways to add content:
 
-- **Add FAQ** — manual question + answer entry
-- **Bulk import (CSV/XLSX)** — upload typed FAQ entries in spreadsheet form
-- **Add a source** — drop a URL, PDF (text-based *or scanned*), Word doc, or Markdown file and Tenlo ingests it
-- **Sitemap crawl** — paste any URL from a help centre / docs site, Tenlo discovers the sitemap, and lets you tick which pages to ingest in one shot
+- **Add FAQ entry**: a question and answer you type in.
+- **Import CSV / XLSX**: FAQ entries in spreadsheet form, up to 200 rows. **Download template** gives you the layout.
+- **Add a source**: a URL, or a PDF, Word or Markdown file (up to 25 MB), which Tenlo reads and indexes.
+- **Sitemap crawl**: paste any URL from a help centre or docs site; Tenlo finds the sitemap and lets you tick which pages to add.
 
-Plus the FAQ list (with edit/delete), the imported-documents list (with status pill and delete), and the **Retrieval Inspector** card for diagnosing why the bot retrieved (or didn't retrieve) a given chunk — see [Brand voice & confidence threshold](/support-chatbot/using-the-product/brand-voice-and-confidence).
+Plus the imported-documents list (with status and delete), the **Retrieval Inspector** for checking what the bot finds for a question, and the FAQ list (with edit and delete). See [Knowledge base — documents](/support-chatbot/using-the-product/documents) and [Brand voice & confidence threshold](/support-chatbot/using-the-product/brand-voice-and-confidence).
 
-## Coverage tab
+## Reports: Outcomes
 
-Shows where your knowledge base is falling short. Visitor questions the bot couldn't answer confidently are grouped into **gap clusters** — topics people keep asking about that your KB doesn't cover well — alongside coverage rates and a trend over the last **7, 30 or 90 days**. Work down the biggest clusters by adding FAQs or documents for them.
+How conversations ended, who came back with the same question, what happened to handoffs and tickets, what visitors said about replies, and what your knowledge fixes changed. Counts, no single resolution percentage. See [Outcomes](/support-chatbot/using-the-product/outcomes).
+
+## Reports: Coverage
+
+Shows where your knowledge base is falling short. Visitor questions the bot couldn't answer confidently are grouped into **gap clusters** (topics people keep asking about that your knowledge base doesn't cover well), alongside coverage rates and a trend over the last **7, 30 or 90 days**. Work down the biggest clusters by adding FAQs or documents, or open the matching Knowledge fix.
 
 ## Settings *(Settings → Support Chatbot)*
-
-The dashboard's **Settings** tab is now a shortcut into the consolidated Settings hub. Its cards live at **Settings → Support Chatbot**:
 
 | Card | Contents |
 |---|---|
 | General | Name, greeting, brand voice, confidence threshold, advanced retrieval |
+| Appearance | Widget colour, bubble icon, chat avatar, header subtitle, "Powered by" line, with a preview. See [Theming & branding](/support-chatbot/using-the-product/theming). |
 | Notifications | Who gets Handoff, Couldn't answer and Answered alerts, by email, Slack or Teams |
+| Support desk | Staff addresses, escalation contact, GitHub repo and status emails for tickets. See [Support tickets](/support-chatbot/using-the-product/tickets#the-support-desk-card). |
 | Handoff Rules | Trigger phrases |
+| Email channel | Support mailboxes the chatbot answers. See [Email channel](/support-chatbot/using-the-product/email-channel). |
 
 <Callout type="note" title="Fewer knobs than you'd expect">
-The chatbot has fewer settings than you'd expect because it's grounded entirely in your KB. Most "tuning" happens by editing your FAQs, not by twisting knobs. See [Settings reference](/support-chatbot/reference/settings) for the field-by-field rundown.
+The chatbot has fewer settings than you'd expect because it's grounded entirely in your knowledge base. Most "tuning" happens by editing your FAQs, not by twisting knobs. See [Settings reference](/support-chatbot/reference/settings) for the field-by-field rundown.
 </Callout>
+
+## The Inbox
+
+After you log in, Tenlo opens your **Inbox**, which gathers work from every product you use. For the Support Chatbot it lists:
+
+- **Chatbot handoffs**: conversations from the last 7 days that were handed off or that the bot couldn't answer, and that aren't tickets.
+- **Support**: every open support ticket, however old, with **Assigned to me** and **Unassigned** views and a **New ticket** button.
+- **Sales**: leads, including emails the chatbot read as sales enquiries.
+
+**Urgent** collects what needs attention first, such as overdue tickets, **Snoozed** what you've hidden for 24 hours, and **Done** what you finished in the last 30 days, with **Put back** to undo. On a row: **Assign to me**, **Resolve**, **Snooze 24h** and **Done** (tickets are resolved, not snoozed or marked done). Keyboard: <kbd>j</kbd>/<kbd>k</kbd> to move, <kbd>↵</kbd> to open, <kbd>s</kbd> snooze, <kbd>u</kbd> unsnooze, <kbd>d</kbd> done.

@@ -1,19 +1,23 @@
 ---
 title: Outcomes
-lastUpdated: 2026-11-10
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Outcomes.
 
-**Support Chatbot → Outcomes** shows how conversations ended, who came back, what happened to handoffs, and what your knowledge fixes changed. Pick **Last 30 days** or **Last 90 days**, and one channel or all of them (website chat, hosted chat page, email).
+**Support Chatbot → Reports → Outcomes** shows how conversations ended, who came back, what happened to handoffs and tickets, and what your knowledge fixes changed. Pick **Last 30 days** or **Last 90 days**, and one channel or all of them (website chat, hosted chat page, email).
 
 Only conversations where the visitor typed something are counted. Chats you marked as a test in [Conversations](/support-chatbot/using-the-product/conversations) are left out.
 
 <Callout type="note" title="Counts, not a score">
 There's no single resolution percentage. Most visitors neither rate a reply nor come back, so **Unknown** is usually the biggest group. That is the honest answer, not a problem with your chatbot. Under 20 conversations, read the numbers as individual cases rather than a trend.
 </Callout>
+
+## Conversations
+
+**Conversations** counts chats where the visitor typed something. **Answered** counts the ones where the chatbot answered instead of offering a person and nobody took the chat over. Answered doesn't mean the problem was solved; that's the next section. The Overview counts its *Answered by the chatbot* over a fixed 30 days, so the two figures can differ.
 
 ## How conversations ended
 
@@ -49,9 +53,17 @@ Thumbs up and down on bot replies, how many conversations got any rating, and ho
 
 ## Your team's effort and answer quality after fixes
 
-These two sections cover the [knowledge fixes](/support-chatbot/using-the-product/dashboard#knowledge-fixes-tab) opened in the period, across all channels:
+These sections cover the [knowledge fixes](/support-chatbot/using-the-product/knowledge-fixes-and-tests) opened in the period, across all channels:
 
-- **Effort:** fixes opened, approved, rejected, still waiting, draft edits, and the time from opened to decided (waiting time included — Tenlo doesn't track how long anyone worked on one).
+- **Effort:** fixes opened, approved, rejected, rolled back after approval, still waiting, approved but failed to save, draft edits, and the time from opened to decided (waiting time included — Tenlo doesn't track how long anyone worked on one).
 - **Quality:** whether the fix came from a gap in your content or an answer marked wrong, whether the question came back after the fix, whether the corrected entry is found when the questions are asked again, and how your saved tests did before and after.
+- **By source** and **by what went wrong:** the same fixes counted by where the answer came from (FAQ entry, crawled page, uploaded document, no source) and by what failed (nothing matched, a close match under your threshold, the chatbot declined, the docs cover only part of it, a sourced answer marked wrong, a source that was out of date). The labels are explained on [Knowledge fixes & tests](/support-chatbot/using-the-product/knowledge-fixes-and-tests#reviewing-a-fix).
+
+## Tickets
+
+Shown once you have [support tickets](/support-chatbot/using-the-product/tickets).
+
+- **Tickets opened:** support tickets opened in the period, how many got a first response, and the time to first response. **Leads** are counted on their own, never inside the support figures.
+- **Tickets closed:** every close in the period (a ticket closed, reopened and closed again counts twice), the number of tickets closed, how many were closed for the first time, and the median and mean time to close. Time to close runs to the first close, so reopening a ticket doesn't add to the original wait.
 
 No model scores the replies. Everything here comes from what visitors and your team did.

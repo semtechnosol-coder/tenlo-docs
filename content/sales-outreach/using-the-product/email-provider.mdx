@@ -1,6 +1,6 @@
 ---
 title: Connecting your sending email
-lastUpdated: 2026-06-14
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -10,7 +10,7 @@ import { Callout } from '../../../components/Callout'
 You connect either Gmail **or** Microsoft 365 — only one is active at a time. The **Email Provider** card at **Settings → Integrations** handles both.
 
 <Callout type="legal" title="Prerequisite — mailing address first">
-Your **business mailing address** must be saved in Settings before any send works. CASL §6(2) requires it, and Tenlo blocks the send at render-time if it's missing (you'll see a clear error rather than a non-compliant email going out). Placeholder addresses (`TBD`, `123 Main St`, etc.) are rejected. See [Quick start Step 1](/sales-outreach/getting-started/quick-start).
+Your **business mailing address** must be saved in Settings before you can approve a sequence or send anything. CASL §6(2) requires it, and Tenlo refuses the approval — and blocks the send — if it's missing (you'll see a clear error rather than a non-compliant email going out). Placeholder addresses (`TBD`, `123 Main St`, etc.) are rejected. See [Quick start Step 1](/sales-outreach/getting-started/quick-start).
 </Callout>
 
 ## Connecting Gmail
@@ -19,6 +19,8 @@ Your **business mailing address** must be saved in Settings before any send work
 2. Sign in with the account you want to send *from*.
 3. Accept permissions — send mail, read mail, modify (for reply detection).
 4. Done. You're now the active sender.
+
+Tenlo checks the connected Gmail inbox (and its Spam folder, where bounce notices often land) for replies to your outreach about every 10 minutes.
 
 <Callout type="warn" title="Use a warmed-up business email">
 Brand-new mailboxes hit Gmail's spam filters hard. If your domain is fresh, do a slow ramp (5–10 sends/day) for the first 2 weeks before scaling. See [Compliance → Domain warmup](/sales-outreach/compliance#domain-warmup).
@@ -35,15 +37,15 @@ Microsoft 365 connections include automatic reply ingestion via Graph webhooks (
 
 ## Switching providers
 
-If you switch from Gmail to Microsoft (or vice versa), the dashboard shows a confirmation modal:
+If you switch from Gmail to Microsoft 365 (or vice versa), the dashboard asks you to confirm:
 
-> *"Disconnect Gmail before connecting Microsoft 365?"*
+> *"Switch from Gmail to Microsoft 365? This will disconnect your Gmail account first. Continue?"*
 
-Confirming disconnects the old provider cleanly. Both can technically be connected at once, but only the one matching your *active sender* setting actually sends.
+Confirming disconnects the old provider cleanly, so only one mailbox sends.
 
 ## Disconnecting
 
-Click **Disconnect** on the provider's row. Tokens are wiped; in-flight emails for that provider stop. Sequences pause until you reconnect (or switch).
+Click **Disconnect** on the provider's row and confirm. Tokens are wiped and nothing more can send until you reconnect (or connect the other provider). As the confirmation warns, steps that come due while you're disconnected fail — use **Retry** on them in the sequence drawer once you've reconnected.
 
 <Callout type="note">
 Disconnecting an email provider doesn't delete your prospects or sequences — it just stops sends. Disconnecting **HubSpot or Pipedrive** is a different story: those also remove the prospects you imported from that platform. See [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-disconnect-a-single-integration).

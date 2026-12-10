@@ -1,6 +1,6 @@
 ---
 title: Pricing & billing
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,7 +11,7 @@ Everything about what you pay, how you pay it and how to stop lives in **Setting
 
 ## What it costs
 
-The Support Chatbot is **$125/month CAD**, flat. It's also included in both bundles — the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD** — which add the other three Tenlo products. The two bundles differ only in which [Reputation AI tier](/reputation-ai/reference/billing) comes with them.
+The Support Chatbot is **$125/month CAD**, flat, before tax (see [Sales tax](/billing#sales-tax)). It's also included in both bundles — the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD** — which add the other three Tenlo products. The two bundles differ only in which [Reputation AI tier](/reputation-ai/reference/billing) comes with them.
 
 | Item | Value |
 |---|---|
@@ -19,7 +19,7 @@ The Support Chatbot is **$125/month CAD**, flat. It's also included in both bund
 | Conversations | Up to 500 new conversations per business per day |
 | Messages | Up to 2,000 visitor messages per business per day · 100 visitor messages per conversation |
 | FAQ entries | Unlimited (typed) |
-| Document ingestion | Up to 100 documents per business at any one time — **shared across Support Chatbot (P01) and Sales Assistant (P05)**; deleting a document frees a slot · 25 MB per file · 20 ingest operations/hour (a sitemap crawl counts as one operation regardless of page count) |
+| Document ingestion | Up to 250 documents per business at any one time — **shared across Support Chatbot (P01) and Sales Assistant (P05)**; deleting a document frees a slot · 25 MB per file · 20 ingest operations/hour (a sitemap crawl counts as one operation regardless of page count) |
 | Trial | 7 days |
 | Bundle | Included in the Growth Bundle ($325/mo) and the Pro Bundle ($375/mo) with the other three Tenlo products |
 
@@ -27,11 +27,13 @@ There's **no per-message billing and no "AI minutes"** — the price is flat. Th
 
 ## Free trial
 
-New accounts start on a **7-day free trial**. A credit card is required to begin. Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription. Cancel before the trial ends from the Billing page and you will not be charged.
+New accounts start on a **7-day free trial**. A credit card is required to begin. Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription, plus any sales tax for your billing address. Cancel before the trial ends from the Billing page and you will not be charged.
 
 ## Updating your card
 
-Go to the Billing page and click **Update payment method**. This opens a Stripe-hosted portal where you enter your new card details. Tenlo never sees or stores your card number.
+Go to the Billing page and click **Manage Billing →**. This opens the Stripe-hosted portal, where you can update your card. Tenlo never sees or stores your card number.
+
+If a payment fails, you get an email and the Billing page marks your plan **Payment Past Due**. Stripe retries the card automatically; updating it in the portal settles the invoice.
 
 ## Invoices and receipts
 
@@ -50,8 +52,8 @@ There's no in-app plan switch for the Support Chatbot. **Manage Billing →** op
 | When does cancellation take effect? | Your subscription runs to the end of the current billing period |
 | Are there refunds? | No refunds for remaining days in a billing period |
 | What stops when the period ends? | The widget on your site stops responding (returns an error), AI inference stops, ingestion stops, notifications stop |
-| What can I still do after cancellation? | Your account switches to read-only — you can view conversations and transcripts and disconnect platforms. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
-| Can I reactivate? | Yes — visit tenloai.com/pricing at any time. Your FAQs, ingested documents, and settings will still be there. |
+| What can I still do after cancellation? | The Support Chatbot's screens are hidden once the period ends. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
+| Can I reactivate? | Yes — visit tenloai.com/pricing. Within 90 days of cancelling, your FAQs, ingested documents, and settings are still there. |
 
 <Callout type="note" title="Data after cancellation">
 Data is retained while your account is open. After cancellation, your data is automatically deleted 90 days later — including FAQs, conversation transcripts, and your KB index. Export is available on request before then. For an export or an immediate deletion request, email support@tenloai.com. Full mechanics in [Legal & data handling](/support-chatbot/compliance).

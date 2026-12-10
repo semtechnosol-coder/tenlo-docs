@@ -1,31 +1,30 @@
 ---
 title: Dashboard at a glance
-lastUpdated: 2026-09-11
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Dashboard at a glance.
 
-The Sales Outreach dashboard lives at [app.tenloai.com/dashboard/sales](https://app.tenloai.com/dashboard/sales).
+The Sales Outreach dashboard lives at [app.tenloai.com/dashboard/sales](https://app.tenloai.com/dashboard/sales). The left-hand menu has two pages: **Sequences** (this page) and **Templates** (the [sequence template](/sales-outreach/using-the-product/sequence-templates) editor).
 
-## Onboarding checklist *(new accounts)*
+## Page header — usage and import
 
-Pinned to the top until you finish setup. Eight steps tick off **automatically** as you complete them — mailing address detected on save, Gmail/M365 detected on OAuth callback, upload detected on first successful import, first send detected on Step 1 going out.
-
-The card disappears once all eight are complete. Full list and behaviour in [Quick start](/sales-outreach/getting-started/quick-start#the-8-step-onboarding-checklist).
-
-## Plan & Usage header
-
-Below the checklist (or top of the page once setup is complete). Shows:
+The top of the page carries your usage and the import button:
 
 | Element | What it shows |
 |---|---|
-| Current plan | `$125/500 prospects` |
-| **Approval bar** | Used / cap with a coloured progress bar (navy → amber at 80% → red at 95%+). Refreshes after every approval. |
-| **Import bar** | Researched / import-ceiling (750 for the standard plan). Same colour ladder. Refreshes after every import. |
-| Rollover date | When your monthly counter resets |
-| *"Need more capacity?"* CTA | Links to `mailto:hello@tenloai.com` for dedicated-mailbox setup |
+| **Approvals bar** | Used / cap (500) with a coloured progress bar that turns amber at 80% and red at 95%. Refreshes after every approval. |
+| **Imports bar** | Imported / import ceiling (750). Same colour ladder. Refreshes after every import. |
+| **Resets** | The date your monthly counters go back to zero |
+| **+ Import contacts** | Opens the import drawer — see [Importing prospects](/sales-outreach/using-the-product/importing-prospects) |
+
+## Onboarding checklist *(new accounts)*
+
+Pinned below the header until you finish setup. Most of the eight steps tick off **automatically** — mailing address on save, Gmail on connect, upload on your first import, first send when Step 1 goes out — and you tick the rest yourself.
+
+Full list and behaviour in [Quick start](/sales-outreach/getting-started/quick-start#the-8-step-onboarding-checklist).
 
 ## Outreach KPIs
 
@@ -36,24 +35,24 @@ Four-card strip:
 | Prospects | Total imported (lifetime) |
 | Emails sent | Across all sequences (lifetime) |
 | Positive replies | Plus reply rate % |
-| Pending approval | Sequences ready for your click |
+| Pending approval | Sequences awaiting review |
+
+## Results by variant / tier
+
+If your import files carry a `variant` (or `hook_id`) or `tier` column, a **Results by variant / tier** table appears under the KPIs. For each label it shows prospects, how many were emailed, emails sent, replies, positive replies and the reply rate (replied ÷ prospects emailed at least once). Use it to compare opening hooks or lead tiers. If none of your prospects has a label, the table doesn't appear.
 
 ## Sequences table
 
-The main work surface — sortable table with one row per sequence. See [The Sequences table](/sales-outreach/using-the-product/sequences-table) for columns, statuses, filters, and the detail drawer.
+The main work surface — one row per sequence, with filter chips, search, sorting, and checkboxes on pending rows for bulk actions. See [The Sequences table](/sales-outreach/using-the-product/sequences-table) for columns, statuses, filters, bulk actions and the detail drawer.
 
-## Import controls
+## Need more sending capacity?
 
-Below the table:
-
-- **Message style** dropdown — `AI-written per prospect` (default) or any active sequence template
-- **Manage sequence templates** button → template editor
-- **Import prospects** dropdown → File upload / Pipedrive / HubSpot / Manual entry
+A card below the table explains the 500-prospect plan and the ~50-a-day mailbox limit. **Contact us →** opens an email to hello@tenloai.com about dedicated mailboxes.
 
 ## Sequence detail drawer
 
-Click any row → slide-in panel (640px wide, Esc to close). Shows all 4 email steps with subject, body, angle, delay, sent timestamps, and a **Retry** button on any step that failed.
+Click any row → slide-in panel (Esc to close). Shows all 4 email steps with subject, body, angle, the wait before each step and its planned day, sent timestamps, any replies, and a **Retry** button on any step that failed.
 
 <Callout type="tip">
-The detail drawer is also where you read the full reply text on `replied_positive` and `replied_objection` rows — the reply body isn't shown in the table itself.
+The detail drawer is where you read the full reply text and change how a reply was classified — the reply body isn't shown in the table itself.
 </Callout>

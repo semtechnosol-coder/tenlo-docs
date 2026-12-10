@@ -1,51 +1,62 @@
 ---
 title: Settings reference
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Settings reference.
 
-Quick reference for every Sales Outreach-related setting. Most live in the **Settings** hub (top nav) — Sales Outreach has no product section of its own, so its settings are the cross-product ones (Account, Integrations, Notifications, Billing). The Sales Outreach page keeps its own in-page controls for message style and templates.
+Quick reference for every Sales Outreach-related setting. Most live in the **Settings** hub (top nav). Sales Outreach has no settings section of its own, so its settings are the cross-product ones: **Account**, **Integrations**, **Notifications**, **Billing** and **ROI assumptions**. The Sales Outreach page keeps its own controls for message style and templates.
 
-## Account Settings *(global)*
+## Account *(Settings → Account)*
 
-| Field | Purpose |
-|---|---|
-| Business name | Used in email signatures, templates (`sender.business`), and the CASL sender-id footer |
-| Owner display name | Personal name used in templates (`sender.owner_name`) and the CASL footer contact line |
-| Timezone | IANA timezone — your local time (e.g. sends deferred by the daily limit resume at 9:00 local). Sales Outreach has no send-window setting. |
-| Logo | PNG/SVG, max 500KB — used in monthly reports |
-
-## Business mailing address card *(Settings → Account, required)*
+### Business contact info
 
 | Field | Purpose |
 |---|---|
-| Street address | Auto-injected into every outreach email's CASL footer. Required before P02 sends work. |
-| City / Province / Postal / Country | Same as above — full address is rendered |
-| Legal contact email | Optional but recommended; appears on the footer's *"Contact"* line |
-| Legal contact phone | Optional but recommended |
+| Owner / signer name | Your name, used in templates (`sender.owner_name`) and the sign-off |
+| Contact email | Optional but recommended; appears on the footer's contact line |
+| Contact phone | Optional, in international format (e.g. `+14165551234`) |
 
-<Callout type="legal" title="Placeholders are rejected">
-Placeholder-looking addresses (`TBD`, `123 Main St`, `N/A`) are rejected by validation — the field will refuse to save until you enter a real address.
+### Business mailing address *(required)*
+
+One **Mailing address** box. It's added to every outreach email's CASL footer, and you can't approve a sequence or send anything until it's filled in.
+
+<Callout type="legal" title="Placeholders are refused">
+Stand-in values such as `TBD`, `TODO` or `placeholder` don't count as an address. If one is saved, approvals and sends are refused with an error until you enter your real address.
 </Callout>
 
-## Email Provider card *(Settings → Integrations)*
+### Do-not-contact list
+
+Addresses and domains Tenlo must never email, with a reason for each. Unsubscribes, declines, hard bounces and invalid addresses are added automatically; you can add your own, upload or export a CSV, and remove some kinds of entry. See [The do-not-contact list](/sales-outreach/compliance#the-do-not-contact-list).
+
+### Team and appearance
+
+The account owner can invite teammates here. Appearance switches between light, dark and match-system themes.
+
+<Callout type="note" title="Business name and time zone">
+Your business name (`sender.business`) and time zone — which sets when sends held by the daily limit go out — are edited under **Settings → Reputation AI**. If you don't have Reputation AI, the time zone is Eastern; email support@tenloai.com to change either.
+</Callout>
+
+## Integrations *(Settings → Integrations)*
+
+### Email provider
 
 | Field | Purpose |
 |---|---|
-| Connect Gmail / Microsoft 365 | One-click OAuth connect — see [Connecting your sending email](/sales-outreach/using-the-product/email-provider) |
-| Active sender | Shows which provider is currently sending |
+| Connect Gmail / Microsoft 365 | One-click connect — see [Connecting your sending email](/sales-outreach/using-the-product/email-provider) |
+| Status | Shows which mailbox is connected and sending |
 | Disconnect | Clear tokens, stop sending |
 
-## Integrations card *(Settings → Integrations)*
+### CRM
 
 | Field | Purpose |
 |---|---|
-| HubSpot | Connect via OAuth or paste a private app access token / disconnect |
-| Pipedrive | API token paste / disconnect |
-| Calendly | OAuth (used by [P05 — Sales Assistant](/sales-assistant)) |
+| HubSpot | Private App access token (+ optional Portal ID) / disconnect |
+| Pipedrive | API token (+ optional company domain) / disconnect |
+| Send leads and prospects to … | Turn writing to that CRM on or off (unsubscribes are still pushed back) |
+| Push unsubscribes back to … | Write opt-outs to the CRM contact |
 
 See [CRM integration](/sales-outreach/using-the-product/crm).
 
@@ -58,18 +69,30 @@ See [CRM integration](/sales-outreach/using-the-product/crm).
 
 See [Notifications](/sales-outreach/using-the-product/notifications).
 
-## Sales Outreach page *(in-page settings)*
+## ROI assumptions *(Settings → ROI assumptions)*
 
 | Field | Purpose |
 |---|---|
-| Message style | Default mode for new imports — AI-written or pick a template. See [AI-written vs template-driven](/sales-outreach/using-the-product/two-modes). |
+| Staff hourly cost | Prices the *time saved* line in your [monthly report](/sales-outreach/using-the-product/reports) (default $50) |
+| Close rate / Average deal size | Needed for the report's *pipeline value from positive replies* line |
 
-## Sequence Templates editor
+## Sales Assistant → Sales Outreach *(Settings → Sales Assistant)*
+
+If you have both products, **Send to Sales Outreach** passes the Sales Assistant's qualified, unbooked leads into Sales Outreach after a wait you choose, using a template or AI-written mode. See [Importing prospects](/sales-outreach/using-the-product/importing-prospects#leads-from-the-sales-assistant).
+
+## Sales Outreach page
+
+| Control | Purpose |
+|---|---|
+| **+ Import contacts** → Message style | AI-written or a template, chosen per import. See [AI-written vs template-driven](/sales-outreach/using-the-product/two-modes). |
+| **Templates** page | Your sequence templates |
+
+## Sequence template editor
 
 | Field | Purpose |
 |---|---|
 | Step subject / body / angle / delay | Per-step content |
+| Token palette | Insert a token into the subject or body |
 | Linting pills | Token / scope warnings |
-| Preview | Render with sample data |
 
 See [Sequence templates](/sales-outreach/using-the-product/sequence-templates) for the full token reference.

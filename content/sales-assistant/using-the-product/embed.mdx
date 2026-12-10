@@ -1,6 +1,6 @@
 ---
 title: Embedding the widget
-lastUpdated: 2026-06-19
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -13,13 +13,13 @@ The widget is a small JavaScript snippet that injects a chat bubble into your si
 ## Install from your dashboard
 
 <Callout type="note" title="The recommended path">
-The dashboard builds your snippet with the right `data-business-id` already baked in — and emits `data-primary-color` for you once you pick a Widget color — then walks you through the install for your specific platform.
+The dashboard builds your snippet with the right `data-business-id` already filled in, then walks you through the install for your specific platform. Colour, icons and subtitle are set in the **Appearance** card and reach the installed widget on their own, so the snippet never needs to change for them.
 </Callout>
 
 <Steps>
 <Step n={1} title="Open the install panel." path="Settings → Sales Assistant → Embed your widget">
 
-The **Embed your widget** card holds your snippet, the Widget color picker, per-platform steps, and a test button.
+The **Embed your widget** card holds your snippet, per-platform steps, and a test button.
 </Step>
 
 <Step n={2} title="Pick your platform.">
@@ -43,11 +43,22 @@ Prefer to copy-paste by hand? Here's the raw snippet and where it goes on each p
 <script
   src="https://app.tenloai.com/chat-widget.js"
   data-business-id="YOUR-BUSINESS-ID"
-  data-primary-color="#0D2D6B"
 ></script>
 ```
 
-Your `data-business-id` is shown in the **Embed your widget** card at [Settings → Sales Assistant](/sales-assistant/using-the-product/dashboard) — copy it from there. The `data-primary-color` attribute is optional — the dashboard emits it automatically once you change the Widget color from the default. See [Theming & branding](/sales-assistant/using-the-product/theming).
+Your `data-business-id` is shown in the **Embed your widget** card at [Settings → Sales Assistant](/sales-assistant/using-the-product/dashboard) — copy it from there.
+
+<Callout type="note" title="Installed before September 2026?">
+Older snippets included `data-primary-color`. They keep working, but that attribute now overrides the colour you set in Appearance. Remove it if you want dashboard colour changes to show on your site.
+</Callout>
+
+### Optional attributes
+
+| Attribute | What it does |
+|---|---|
+| `data-primary-color` | Overrides the Appearance colour for this embed only. 6-digit hex (e.g. `#FF6600`). See [Per-embed colour override](#per-embed-colour-override). |
+| `data-title` | Header text instead of "*Company* — Sales". Up to 60 characters. Useful when "Sales" doesn't fit your site. |
+| `data-auto-open="false"` | Stops the chat opening on its own after 8 seconds. It waits for a click instead. |
 
 ### Where to paste it
 
@@ -66,8 +77,10 @@ Drop it before the closing `</body>` tag on any page where the bubble should app
 ## What the bubble looks like
 
 - 56px round button in the bottom-right corner
-- Default colour `#0D2D6B` (deep navy) — change from the Widget color picker
-- Default bubble glyph 💬 and chat-header avatar 🤖 — both customizable
+- Default colour `#0D2D6B` (deep navy) — change it in **Appearance**
+- Default bubble icon 💬 and chat-header avatar 🤖 — both can be an emoji or your own image
+- Header shows your company name and a subtitle (default "● Online")
+- A small "Powered by tenloai.com" line under the message box, which you can turn off in Appearance
 - Click expands a 360×520px chat window on desktop and tablets
 - All UI rendered inline — no iframe; no separate page
 - `z-index: 2147483647` (maximum) — sits on top of any site chrome
@@ -79,21 +92,33 @@ The widget makes direct API calls to `app.tenloai.com` from your site. CORS head
 
 ## Lazy initialization
 
-The bubble appears immediately on page load. The widget **auto-opens 8 seconds after page load** if the visitor hasn't already clicked the bubble — this is a fixed behavior, not configurable from the dashboard. On phones (440px wide or narrower) it doesn't auto-open, because the open chat covers the whole screen; it waits for a tap on the bubble. When the chat window opens (by click or auto-open), an internal analytics session is created and the greeting message is shown.
+The bubble appears immediately on page load. On desktop the widget **auto-opens 8 seconds after page load** if the visitor hasn't already clicked the bubble. Add `data-auto-open="false"` to the snippet to turn that off. On phones (440px wide or narrower) it doesn't auto-open, because the open chat covers the whole screen; it waits for a tap on the bubble. When the chat window opens (by click or auto-open), an internal analytics session is created and the greeting message is shown.
 
-A **lead** — the customer-facing record in your Recent Leads card — is only created when the AI extracts a contact (name + email) from the conversation. You can therefore test the widget on your own site without populating your lead pipeline; just don't give it a real name and email mid-chat.
+A **lead** — the record in your Recent Leads list — is only created when the visitor gives an **email address or a phone number** in the chat. A name is saved when they give one, but isn't required. You can therefore test the widget on your own site without populating your lead pipeline; just don't give it a real email or phone number mid-chat. To try the assistant without touching your leads at all, use the [Test chat](/sales-assistant/using-the-product/knowledge-fixes#test-chat) tab.
 
-## No hosted chat page
+Once an email is captured, the widget asks *"OK if (your company) emails you a follow-up? You can unsubscribe at any time."* with a **Yes** button. A visitor who taps Yes has given express consent to [follow-up emails](/sales-assistant/using-the-product/follow-ups).
 
-Unlike the Support Chatbot (which has a hosted URL you can share), the Sales Assistant has no hosted page equivalent. The widget is the only customer-facing surface.
+## Opening the chat from your own buttons
+
+Your page can open or close the chat itself, for example from a "Book now" or "Ask us" button:
+
+```html
+<button onclick="window.dispatchEvent(new Event('tenlo:open-chat'))">Ask us</button>
+```
+
+`tenlo:close-chat` closes it the same way.
+
+## No shareable chat link
+
+Unlike the Support Chatbot, the Sales Assistant dashboard doesn't give you a hosted chat page to share. The widget on your site is the customer-facing surface.
 
 ## Per-embed colour override
 
-The optional `data-primary-color` attribute on the script tag overrides the dashboard's saved Widget color for that specific embed. Useful when the same widget runs on two sites with different brand palettes, or when you want a preview-environment widget visually distinct from production.
+The optional `data-primary-color` attribute on the script tag overrides the colour saved in **Appearance** for that specific embed. Useful when the same widget runs on two sites with different brand palettes, or when you want a preview-environment widget visually distinct from production.
 
-- **Format** — 6-digit hex only (e.g. `#FF6600`). Shorthand (`#F60`) and named colors are rejected.
-- **Invalid values** — silently fall back to the default `#0D2D6B`. No error is shown.
-- **Dashboard behavior** — the Embed your widget card auto-emits this attribute whenever the Widget color picker is set to anything other than the default. If you want to keep the dashboard color but override only on one embed, edit the snippet by hand.
+- **Format** — 6-digit hex only (e.g. `#FF6600`). Shorthand (`#F60`) and named colours aren't accepted.
+- **Invalid values** — ignored; the widget uses your Appearance colour. No error is shown.
+- **Adding it** — the dashboard snippet doesn't include it. Add it by hand to the one embed you want to differ.
 - **Scope** — the override applies to the bubble background, header background, user message bubbles, send button, and booking button — every primary-coloured surface in the widget.
 
-See [Theming & branding](/sales-assistant/using-the-product/theming) for the full colour-and-emoji reference.
+See [Theming & branding](/sales-assistant/using-the-product/theming) for the full Appearance reference.
