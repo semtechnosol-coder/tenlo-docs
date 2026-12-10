@@ -1,6 +1,6 @@
 ---
 title: Billing & your account
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,7 +11,7 @@ Everything about what you pay, how you pay it and how to stop lives in **Setting
 
 ## What it costs
 
-Reputation AI comes in three tiers. All three are **flat monthly in CAD**, and none of them is per-location — every tier covers one location, and adding more locations means the Multi Location option below (quoted). SMS is included up to the caps below, and so are email and AI usage. There is no usage-based billing on top.
+Reputation AI comes in three tiers. All three are **flat monthly in CAD**, before tax (see [Sales tax](/billing#sales-tax)), and none of them is per-location — every tier covers one location, and adding more locations means the Multi Location option below (quoted). SMS is included up to the caps below, and so are email and AI usage. There is no usage-based billing on top.
 
 | Plan | Price (CAD/mo) | What you get |
 |---|---|---|
@@ -60,13 +60,15 @@ Both carry all four Tenlo products. See [Billing & plans](/billing) for the full
 
 ## Free trial
 
-New accounts start on a **14-day free trial**. A credit card is required to begin.
+A standalone Reputation AI plan starts with a **14-day free trial**; the Growth and Pro Bundles start with a 7-day trial. A credit card is required to begin, and the Billing page shows how many trial days are left.
 
-Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the 14-day trial your card is automatically charged for your subscription. If you decide Tenlo isn't right for you, cancel before day 14 from the Billing page and you will not be charged.
+Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription, plus any sales tax for your billing address. If you decide Tenlo isn't right for you, cancel before the trial ends from the Billing page and you will not be charged.
 
 ## Updating your card
 
-Go to the Billing page and click **Update payment method**. This opens a Stripe-hosted portal where you enter your new card details. Tenlo never sees or stores your card number.
+Go to the Billing page and click **Manage Billing →**. This opens the Stripe-hosted portal, where you can update your card. Tenlo never sees or stores your card number.
+
+If a payment fails, you get an email and the Billing page marks your plan **Payment Past Due**. Stripe retries the card automatically; updating it in the portal settles the invoice.
 
 ## Invoices and receipts
 
@@ -76,9 +78,9 @@ Tenlo does not store invoices separately — the Stripe portal is the single sou
 
 ## Changing your tier
 
-Tier changes happen **in the product**, not in the Stripe portal: go to **Settings → Billing** and pick the tier you want. The Stripe portal handles your card, your invoices and cancellation — it deliberately does not offer plan switching, so there is one place where a tier change happens and one set of rules for what it does.
+Tier changes happen **in the product**, not in the Stripe portal: go to **Settings → Billing** and pick the tier you want in the **Reputation AI plan** card. Only the account owner can change the tier. The Stripe portal handles your card, your invoices and cancellation — it deliberately does not offer plan switching, so there is one place where a tier change happens and one set of rules for what it does.
 
-**Upgrades** take effect immediately, and the prorated difference for the rest of the current period is invoiced and charged there and then. Upgrading from Essentials to Pro halfway through a month costs roughly half the $69 difference now, and the full $99 at your next renewal.
+**Upgrades** take effect immediately, and the prorated difference for the rest of the current period is invoiced and charged there and then. Upgrading from Essentials to Pro halfway through a month costs roughly half the $69 difference now, and the full $99 at your next renewal (plus sales tax on both, where it applies).
 
 **Downgrades** also take effect immediately, and the unused part of what you already paid is credited against your next invoice rather than refunded. Losing a tier locks the features it carried, but never deletes anything: your review history, campaigns, contacts, trust assets and past reports all stay exactly where they are, and come back untouched if you upgrade again.
 
@@ -92,9 +94,9 @@ Click **Manage Billing →** on the Billing page and follow the cancellation ste
 |---|---|
 | When does cancellation take effect? | Your subscription runs to the end of the current billing period |
 | Are there refunds? | No refunds for remaining days in a billing period |
-| What stops when the period ends? | Outbound sends stop, AI drafts stop, campaign scheduling stops, review fetching stops |
-| What can I still do after cancellation? | Your account switches to read-only — you can view reviews and reply history, disconnect platforms, and export your data as CSV |
-| Can I reactivate? | Yes — visit tenloai.com/pricing at any time. Your reviews, contacts, templates and settings will still be there. |
+| What stops when the period ends? | Outbound sends stop, AI drafts stop, queued campaign sends are cancelled, review fetching stops, and a connected Facebook page is disconnected |
+| What can I still do after cancellation? | Reputation AI's screens are hidden once the period ends, so export your reviews (CSV) **before** it ends. After that, email support@tenloai.com for a copy of your data |
+| Can I reactivate? | Yes — visit tenloai.com/pricing. Within 90 days of cancelling, your reviews, contacts, templates and settings are still there. You start again on the tier you buy. |
 
 <Callout type="note" title="Data after cancellation">
 Customer Data remains available for export for 30 days after cancellation. Tenlo deletes Customer Data from production systems within 90 days, except where legal or compliance obligations require retention. Google user data is deleted within 30 days after OAuth revocation or final cancellation. To request earlier deletion, email support@tenloai.com.

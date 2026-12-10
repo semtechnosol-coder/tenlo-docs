@@ -1,20 +1,27 @@
 ---
 title: Notifications
-lastUpdated: 2026-05-29
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Notifications.
 
-When a lead comes in, you can route alerts to wherever your team actually monitors — Slack, Microsoft Teams, or email.
+When a lead comes in, or a visitor needs a person, you can route alerts to wherever your team actually monitors — Slack, Microsoft Teams, or email.
 
-## The two events
+## The five alerts
 
-| Event | When |
+Each appears as its own row in **Settings → Notifications**:
+
+| Row | When |
 |---|---|
-| `p05.high_score_lead` | Every captured lead, after it's been scored (regardless of score — the subject line includes the score and a 🔥/✅/📋 badge so you can triage) |
-| `p05.hot_lead_booked` | Lead actually booked a meeting via Calendly |
+| **Sales Assistant: high-score lead detected** | A lead is scored for the first time, 15–30 minutes after the chat goes quiet. Despite the name it covers every score unless you set a floor (below). The subject line includes the score and a 🔥/✅/📋 badge. If the visitor comes back and a rescore moves the lead up into good fit or hot, you get a **Lead update**. |
+| **Sales Assistant: hot lead booked a meeting** | A lead books through Calendly or the booking webhook. Bookings you mark yourself, or that Tenlo finds on a connected calendar, don't send this. |
+| **Sales Assistant: follow-up email ready for approval** | A follow-up draft is waiting in the Follow-ups tab. See [Follow-ups](/sales-assistant/using-the-product/follow-ups). |
+| **Sales Assistant: visitor needs a person (asked for one, or a question it couldn't answer)** | A visitor asked for a person, or asked questions your content doesn't cover. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs). |
+| **Sales Assistant: lost access to your connected calendar** | Tenlo can no longer read the calendar you connected under Booking updates. The alert says when to reconnect by. |
+
+All five are on by default.
 
 ## Adding a channel
 
@@ -31,16 +38,20 @@ After the channel is added, click the **Test** button on its row to verify wirin
 
 ## Subscribing to events
 
-Once a channel is connected, find the `p05.high_score_lead` and `p05.hot_lead_booked` rows in the toggle grid and flip them on for the channels you want.
+Once a channel is connected, find the Sales Assistant rows in the toggle grid and tick them for the channels you want.
+
+### Score floor for lead alerts
+
+When the high-score lead row is ticked for a channel, a dropdown under the tick sets which leads reach that channel: **All leads**, **Good fit (≥60)** or **Hot only (≥80)**. For example, send every lead to Slack and only hot leads to email.
 
 ## What the alerts contain
 
-- **Slack/Teams** — Block Kit / MessageCard with lead name, email, score, score reasoning, and a link to the Sales Assistant dashboard, where you can click the lead row to read the transcript.
-- **Email** — same content as the legacy lead-alert email format.
+- **Lead alerts** — lead name, email, score, score reasoning, and a link to the Sales Assistant dashboard, where you can open the transcript.
+- **Visitor needs a person** — what the visitor said, the questions your content didn't cover, the contact details they gave, any time they said they'd like to be reached, the transcript, and an **Open the request** link to the handoff page. On the email, **Reply** goes to the visitor when they left an email address. If the handoff is assigned to a teammate, they get their own email too. If the visitor adds a new way to reach them afterwards, a short follow-up alert says so.
 
 ## Default email behaviour
 
-The Email channel is **auto-created against your account owner address** the first time you open Settings → Notifications (or the first time any alert dispatches), with default-on subscriptions for both events.
+The Email channel is **auto-created against your account owner address** the first time you open Settings → Notifications (or the first time any alert dispatches), with default-on subscriptions for every alert.
 
 Webhook channels you add layer on top — they don't replace the email default. If you want to silence email alerts, toggle off the email row in the subscription grid; deleting the email channel itself isn't supported.
 

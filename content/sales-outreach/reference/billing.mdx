@@ -1,6 +1,6 @@
 ---
 title: Pricing, caps & billing
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,13 +11,13 @@ Everything about what you pay, the three caps to keep straight, and how to stop.
 
 ## What it costs
 
-Sales Outreach is **$125/month CAD**, flat — single plan. Also included in the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD**, which add the other three Tenlo products at the same approval cap.
+Sales Outreach is **$125/month CAD**, flat — single plan, before tax (see [Sales tax](/billing#sales-tax)). Also included in the **Growth Bundle at $325/month CAD** and the **Pro Bundle at $375/month CAD**, which add the other three Tenlo products at the same approval cap.
 
 | Item | Value |
 |---|---|
-| Price | $125/mo CAD (flat — single plan) |
+| Price | $125/mo CAD (flat — single plan), plus sales tax where it applies |
 | Prospect cap | **500 approvals per month** |
-| Import cap | **750 prospects per month** (1.5× the approval cap — protects you from researching prospects you'll never email) |
+| Import cap | **750 prospects per month** (1.5× the approval cap — room to import more than you'll approve, without researching lists you'll never email) |
 | Sending | From **your own** connected Gmail or Microsoft 365 mailbox — never a shared Tenlo mailbox |
 | Daily send limit | ~50 emails per mailbox per day (fixed safeguard, not configurable) |
 | Trial | 7 days |
@@ -33,24 +33,27 @@ Earlier tiers (Growth at 2,000/mo, Scale at 10,000/mo) were retired in May 2026.
 | Cap | What it limits | When it ticks |
 |---|---|---|
 | **Approval cap** (500/mo, hard cap) | Prospects you can approve | On click of **Approve & send** — counted at approval, not at send |
-| **Import cap** (750/mo, 1.5×) | Prospects you can research | On import (file/CRM/manual) |
+| **Import cap** (750/mo, 1.5×) | Prospects you can bring in | On import (file, HubSpot, Pipedrive, or qualified leads sent over from the Sales Assistant) |
 | **Daily send safeguard** (~50/day per mailbox) | Emails sent from your mailbox in a day | On every send |
 
 ### Approvals vs imports — what they mean
 
-- **Approvals** consume your 500-per-month approval cap. Every time you click **Approve & send** on a sequence, your usage counter ticks up by one.
-- **Imports** are what you've researched but haven't necessarily approved yet. Every imported prospect is researched by the AI whether or not you email them, so imports have their own ceiling at 1.5× the approval cap.
-- **Resets** happen monthly on your billing renewal date.
+- **Approvals** consume your 500-per-month approval cap. Every sequence you approve — one at a time with **Approve & send**, or several with **Approve selected** — ticks your usage counter up by one.
+- **Imports** are what you've brought in but haven't necessarily approved yet. In AI-written mode every imported prospect is researched whether or not you email them, so imports have their own ceiling at 1.5× the approval cap. Rows that are skipped (duplicates, do-not-contact, invalid addresses, Quebec) don't count.
+- **Resets** happen monthly on your billing renewal date. The reset date is shown under the usage bars at the top of the Sales Outreach page and on the Billing page.
+- **No overage charges.** At the cap, approvals stop until the reset — you're never billed extra.
 
 ### Daily send behaviour
 
 Every email goes out from the Gmail or Microsoft 365 mailbox you connected — there's no Tenlo-managed sending pool. To protect that mailbox's deliverability, Tenlo sends at most **~50 emails per mailbox per day**. This safeguard is fixed; there's no setting to change it.
 
-If you approve 200 prospects at once, the first ~50 emails go out today. Sends over the daily limit are deferred to **9:00 local time the next day**. No emails are dropped — just delayed.
+If you approve 200 prospects at once, the first ~50 emails go out today. Sends over the daily limit are held until **9:00 the next morning in your business's time zone** — Eastern Time unless you've changed it (the time zone setting is under Settings → Reputation AI, so ask support@tenloai.com to change it if you don't have that product). No emails are dropped — just delayed. A held step shows in the Sequences table's **Next** column as *held — daily send limit* with the time it will go out, and **Approve selected** warns you before a batch that won't fit in today's remaining sends.
+
+An email that fails to send doesn't use up one of the day's ~50.
 
 ### Step timing
 
-Step delays are calculated in **calendar days** from the previous step. There's no send-window setting for Sales Outreach; a step is sent when it's due, subject to the daily limit above.
+Each step's delay is a wait in **calendar days** after the **previous** email went out — not a count from the first email. With the default waits of 4, 8 and 14 days, the four emails go out on about day 0, 4, 12 and 26. There's no send-window setting for Sales Outreach; a step is sent when it's due, subject to the daily limit above, so a held step pushes the later ones back too.
 
 ## When to upgrade to a dedicated mailbox
 
@@ -65,11 +68,13 @@ Tenlo will set you up case-by-case. Pricing varies by volume.
 
 ## Free trial
 
-New accounts start on a **7-day free trial**. A credit card is required to begin. Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription. Cancel before the trial ends from the Billing page and you will not be charged.
+New accounts start on a **7-day free trial**. A credit card is required to begin. Your card details are held securely by Stripe — Tenlo never stores your card number directly. At the end of the trial your card is automatically charged for your subscription, plus any sales tax for your billing address. Cancel before the trial ends from the Billing page and you will not be charged.
 
 ## Updating your card
 
-Go to the Billing page and click **Update payment method**. This opens a Stripe-hosted portal where you enter your new card details. Tenlo never sees or stores your card number.
+Go to the Billing page and click **Manage Billing →**. This opens the Stripe-hosted portal, where you can update your card. Tenlo never sees or stores your card number.
+
+If a payment fails, you get an email and the Billing page marks your plan **Payment Past Due**. Stripe retries the card automatically; updating it in the portal settles the invoice.
 
 ## Invoices and receipts
 
@@ -87,9 +92,10 @@ Click **Manage Billing →** on the Billing page and follow the cancellation ste
 |---|---|
 | When does cancellation take effect? | Your subscription runs to the end of the current billing period |
 | Are there refunds? | No refunds for remaining days in a billing period |
-| What stops when the period ends? | Outbound sends stop, AI calls stop, CRM sync stops, notifications stop |
-| What can I still do after cancellation? | Account switches to read-only — view sequences and replies. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
+| What stops when the period ends? | Outbound sends stop (sequences still running or awaiting approval are archived), your Gmail or Microsoft 365 mailbox is disconnected, AI calls stop, CRM sync stops, notifications stop |
+| What can I still do after cancellation? | The Sales Outreach screens are hidden once the period ends. There's no self-serve export; email support@tenloai.com if you want a copy of your data |
+| Can I reactivate? | Yes — visit tenloai.com/pricing. Within 90 days of cancelling, your prospects, templates, replies and sequence history are still there (sequences archived at cancellation stay archived). You'll need to reconnect your mailbox. |
 
 <Callout type="legal" title="Data after cancellation — 90-day grace">
-The moment Stripe confirms a cancellation, provider tokens (Gmail, Microsoft 365, Calendly, HubSpot, Pipedrive) are nulled. Your data is automatically deleted 90 days after cancellation — sequences, prospects, replies. Export is available on request before then. Full mechanics in [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-cancel-your-subscription).
+When the cancellation takes effect, your Gmail or Microsoft 365 connection is removed and running sequences are archived. Your data is automatically deleted 90 days after cancellation — sequences, prospects, replies. Export is available on request before then. Full mechanics in [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-cancel-your-subscription).
 </Callout>

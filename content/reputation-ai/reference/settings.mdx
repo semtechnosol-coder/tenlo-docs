@@ -1,6 +1,6 @@
 ---
 title: Settings reference
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -14,7 +14,7 @@ Quick reference for every Settings field in Reputation AI. They all live in the 
 | Field | Purpose |
 |---|---|
 | Tone description | 1–2 sentences on how your business sounds |
-| Sign-off | The phrase that ends every reply |
+| Sign-off style | The phrase that ends every reply. Leave blank to sign with your owner display name, or "— The [Business name] Team" if that isn't set |
 | Analyze my reviews | Reads your last 15 approved responses and auto-writes a tone description |
 
 See [Brand voice](/reputation-ai/using-the-product/brand-voice) for usage guidance.
@@ -24,8 +24,10 @@ See [Brand voice](/reputation-ai/using-the-product/brand-voice) for usage guidan
 | Setting | Purpose |
 |---|---|
 | Auto-post 4–5★ responses | Toggle on/off. When off, all replies go to the human queue. |
-| Auto-post delay | Buffer before a reply posts: 2 h (default), 4 h, 8 h, or 24 h |
-| Business-hours-only | When on, replies only post Mon–Fri 09:00–17:00 in your account time zone |
+| Delay before auto-post | Buffer before a reply posts: 2 hours (default), 4, 8 or 24 hours |
+| Only auto-post during business hours | When on, replies only post Mon–Fri 09:00–17:00 in your account time zone. Greyed out until a time zone is saved in the Account card |
+| Route 1–3★ to human queue | On by default. 1–3★ reviews get a draft and wait for your approval |
+| Legal keyword escalation | On by default. Holds legal-language reviews, skips the AI draft and sends the legal alert |
 
 See [Routing rules](/reputation-ai/using-the-product/routing-rules) for the full decision flow.
 
@@ -55,22 +57,33 @@ Owners can invite teammates by email. There are two roles: **owner** and **membe
 |---|---|
 | Business name | Appears in AI replies and campaign messages |
 | Business type | Sets your vertical — determines which template variables are available |
-| Owner display name | As above (also editable in Settings → Account → Business contact info) |
-| Google review link | Embedded in every outbound review request |
+| Google Business Profile | **Connect Google Business Profile**, or the connected account with a **Disconnect** button |
+| GBP location ID | The listing Tenlo reads reviews from. **Look up** fills it in for you |
+| Google review link | Embedded in every outbound review request. **Test link ↗** opens it; **Download QR code** saves a printable SVG of your saved link for table tents and counter cards |
+| Search category | Optional. What Tenlo searches for when suggesting [competitors](/reputation-ai/using-the-product/competitors) and building [AI visibility](/reputation-ai/using-the-product/ai-visibility) questions. Leave empty to use the category on your Google profile |
 | Facebook Page | Connects your Page so recommendations flow into your inbox (recommends = 5★, doesn't recommend = 1★) and the rating aggregates |
-| Time zone | Drives campaign send windows, business-hours-only auto-posting, the midnight boundary for "Done today", and monthly report send time |
-| Logo | Appears on branded pages (unsubscribe, sender-ID, help pages) |
+| Timezone | Drives campaign send windows, business-hours-only auto-posting, the midnight boundary for "Done today", and monthly report send time |
+| Plan | Your current plans, read-only. Change them in **Settings → Billing** |
+
+Your owner display name lives in **Settings → Account → Business contact info**, not here.
+
+## Company logo card *(Settings → Reputation AI)*
+
+Upload a PNG or SVG, up to 500 KB. It's shown in the dashboard's navigation header.
 
 <Callout type="note" title="Time zone">
 Daylight-saving shifts are handled automatically. If your business relocates, update the time zone here. New sends follow the new zone; already-scheduled sends keep their original timing.
 </Callout>
 
-## Platform connection status strip *(Settings → Reputation AI)*
+## Sync status *(Settings → Reputation AI)*
 
-Shows a coloured dot for each connected platform:
+Under the Google review link and the Facebook Page, a status line shows the last time Tenlo checked that platform and how many reviews it read. Tenlo checks every hour.
 
-| Colour | Meaning |
+| Status | Meaning |
 |---|---|
-| Green | Delivering reviews normally |
-| Grey | Connected but no reviews yet |
-| Red | Token revoked or expired — click to reconnect |
+| **OK** | The last check worked |
+| **Error** | The last check failed. The reason is shown underneath |
+| **Skipped** | The platform wasn't checked on that pass |
+| **Disabled** | Checking is switched off for this platform |
+
+If Google or Facebook access has expired or been revoked, a banner above the connection offers to reconnect.

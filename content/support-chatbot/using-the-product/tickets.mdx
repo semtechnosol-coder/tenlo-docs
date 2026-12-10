@@ -1,0 +1,119 @@
+---
+title: Support tickets
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Support tickets.
+
+When a conversation needs a person, it becomes a **ticket**: it gets a status, an owner, internal notes, a history, and a reference like `T-3f9a2c`. The ticket is the conversation itself, so you work it in **Support Chatbot → Conversations**, next to the transcript.
+
+## When a ticket opens
+
+A ticket opens by itself when:
+
+- **A visitor hands off** to your team, whatever the reason (the handoff form, a trigger phrase, a plain request for a person).
+- **The bot couldn't answer** a real question and the chat has been quiet for 15 minutes. This happens even if nobody is set to receive the Couldn't answer alert.
+- **An email arrives on a mailbox in Shadow mode.** Every one opens a ticket with the AI's suggested reply on it. See [Email channel](/support-chatbot/using-the-product/email-channel).
+- **An email is handed to your team** (the sender asked for a person, a billing or account question, a complaint, a sender that couldn't be verified, and so on).
+- **Someone on your team replies to, or forwards, a customer email** from an address listed as staff on the Support desk card.
+
+You can also open one yourself:
+
+- **Make ticket**: on any conversation that isn't a ticket yet. A ticket made this way is internal: the person who wrote in never sees it in their request list.
+- **New ticket**: the button at the top of Conversations (and in the Inbox Support view). For a request that reached you some other way. Fill in **Their name**, **Their email** (optional, but without it you can log notes and can't reply from Tenlo), **How did it reach you?** (Text message, Phone call, Email, Somewhere else), **What is the problem?** and **Assign to**.
+
+Chats marked as a test never become tickets.
+
+## Support tickets and leads
+
+Each ticket has a **Type**: **Support ticket** or **Lead**.
+
+- An email the chatbot reads as a **sales enquiry** (pricing, a discount, a partnership) opens as a **Lead**. Everything else opens as a support ticket.
+- A lead has no 24-hour reply target, never counts as overdue, and the sender gets no status emails. It's listed under the **Leads** filter and the **Leads** tile on Overview, never inside the support counts.
+- Change the Type on the ticket if the chatbot got it wrong.
+
+## Statuses
+
+| Status | What it means | How it gets there |
+|---|---|---|
+| **Open** | Waiting on your team | A new ticket; the person writes again; you hand an escalated ticket back; you reopen it |
+| **Waiting on user** | You replied and are waiting for them | Sending a reply from Tenlo, or a staff Reply All by email |
+| **Escalated** | With your escalation contact | The escalate button |
+| **Resolved** | Finished | You choose Resolved |
+
+You set **Open** and **Resolved** from the Status menu. The other two follow from what happens on the ticket. If the person writes again on a ticket that's waiting on them or resolved, it goes back to **Open**. An escalated ticket stays escalated until it's handed back.
+
+When you resolve a ticket that started as a handoff, Tenlo asks **Did this fix it?** Your Yes or No is what counts as resolved or not resolved in [Outcomes](/support-chatbot/using-the-product/outcomes).
+
+### Overdue
+
+A support ticket with no reply 24 hours after it opened is marked **Overdue**, counted on the Overview **Overdue** tile, and flagged as urgent in the Inbox with a **Respond by** time. A first reply from your team clears it.
+
+## Working a ticket
+
+Open the ticket in Conversations. Across the top:
+
+- **Status**, **Type** and **Assigned to**. Assigning a ticket to a teammate emails them (assigning it to yourself doesn't).
+- **The escalate button** (labelled **Escalate** unless you've named it on the Support desk card). It asks **What should the escalation contact know?**, then emails your escalation contact a summary with the recent conversation and a link. Only shown once an escalation email is set. To send it back, set the status to Open and add the required note; the assignee gets an email.
+
+Below that, **User and GitHub issue** holds who wrote in (name and email) and, if you use one, the linked GitHub issue (`#123` or `owner/repo#123`).
+
+The timeline shows the conversation and every change in order: who assigned, escalated, replied or added a note. Under it:
+
+- **Reply to the user**: emailed to the person from your support mailbox. You need a connected [email mailbox](/support-chatbot/using-the-product/email-channel) and an email address for the user. Once your team replies, the AI stays out of that thread.
+- **Internal note**: only your team sees it. It's never sent.
+
+On a Shadow-mode email, the AI's draft appears as **Suggested reply (not sent)**. Click **Use this reply** to put it in the reply box, edit it, and send it yourself. When an email quotes an earlier thread, the quoted part is folded under **Earlier in this email thread**.
+
+Under each chatbot reply you still have the confidence score, the visitor's rating and **Answer was wrong**.
+
+## Replying by email instead
+
+Ticket alert emails carry the reference in the subject, for example `New support handoff from Sam: Acme Support [T-3f9a2c]`. If your support mailbox is connected and the address you reply from is listed as staff, a **Reply All** to the customer is recorded on the ticket as a staff reply. When the customer writes again on a ticket someone holds, the assignee (or, if nobody has it, the Handoff alert list) gets a **Ticket update** email.
+
+## The Support desk card
+
+**Settings → Support Chatbot → Support desk**:
+
+| Field | What it does |
+|---|---|
+| **Staff addresses** | One per line. Email from these addresses counts as a staff reply on tickets. Your team's logins count already. |
+| **Escalation email** | Where the escalate button sends its summary. Leave it blank to hide the button. |
+| **Button label** | What the escalate button says, for example *Send to support lead*. Up to 40 characters. |
+| **Email subject tag** | Put at the start of the escalation email's subject, for example `[ACME]`. Up to 20 characters. |
+| **GitHub repo** | `owner/repo`, so a ticket's `#123` links to the right issue. |
+| **Email people when their request changes status** | Off by default. See below. |
+| **Status page link** | Optional link to your own status page. |
+
+## What the person who wrote in sees
+
+People never see internal notes, who the ticket is assigned to, the escalation, the GitHub issue or an AI draft. They see one of five states:
+
+| They see | When |
+|---|---|
+| **Received** | The ticket is open and nobody has replied yet |
+| **In progress** | Your team has replied and the ticket is open again |
+| **Reply sent** | You replied and are waiting on them |
+| **With our technical team** | The ticket is escalated |
+| **Resolved** | The ticket is resolved |
+
+Two ways to see it:
+
+- **Ask the chatbot.** If your site tells the widget who is signed in (a signed identity set up with Tenlo), a signed-in person can ask the chatbot *"what's happening with my request?"* and get the status of their own tickets. Without that, or with no ticket, the chat works as usual.
+- **Status emails.** With **Email people when their request changes status** on, Tenlo emails them from your support mailbox when the request is received, when it goes to your technical team, and when it's resolved. Each is sent once. They go only to an address Tenlo can trust: a signed-in person's address, an email sender that passed sender checks, or the address your team entered on a New ticket. An email typed into the chat's handoff form isn't enough. Leads never get them. A reply to a status email reaches your team, never the AI.
+
+<Callout type="note" title="Status emails need a mailbox">
+Status emails come from your support mailbox, so connect one under [Email channel](/support-chatbot/using-the-product/email-channel) before switching them on.
+</Callout>
+
+## Tickets in the Inbox
+
+The [Inbox](/support-chatbot/using-the-product/dashboard#the-inbox) lists every open ticket, however old, under **Support**, with **Assigned to me** and **Unassigned** below it. Each row shows the reference, status, who has it, **Respond by**, **New activity** and any GitHub issue, with **Assign to me** and **Resolve**. Tickets can't be snoozed or dismissed: resolving is how they leave.
+
+## Finding a ticket later
+
+In Conversations, the ticket filters (**Open tickets**, **Assigned to me**, **Unassigned**, **Leads**) appear once you have a ticket, each with its count. To find a finished one, search by name, email or something said, and set **Dates mean** to **Resolved on**. A resolved ticket shows when it was resolved and by whom.
+
+Ticket figures over time (opened, first response, time to close) are on [Outcomes](/support-chatbot/using-the-product/outcomes#tickets).

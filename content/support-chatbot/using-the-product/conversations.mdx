@@ -1,64 +1,90 @@
 ---
 title: The Conversations inbox
-lastUpdated: 2026-11-10
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # The Conversations inbox.
 
-**Conversations tab** → review every chat that's happened.
+**Conversations tab** → every chat and email thread, and the tickets your team is working.
 
-## The list view
+## Finding a conversation
 
-Left pane shows recent conversations. Each card has:
+- **Search**: type a name, an email address or something said in the chat. Search covers your whole history, not just the page you're on.
+- **Dates**: choose what the dates mean, **Last activity** or **Resolved on**, then set a from and to date. **Clear** removes them.
+- **Load more**: the list shows 25 conversations at a time.
 
-- **Visitor name** (or *"Anonymous visitor"* if not collected)
-- **Started date**
-- **Status badge** — `Answered` / `Not answered` / `Handed off` (with how it ended, once recorded)
-- **Source** — `widget`, `hosted_page` or `email`
-- **Test** — shown when you've marked the chat as a test
+The list refreshes by itself every 30 seconds and when you come back to the tab, so new chats appear without reloading the page.
 
 ## Filter pills
 
 | Filter | Shows |
 |---|---|
-| **All** | Every conversation |
+| **All** | Every conversation, except ignored email threads and test chats |
+| **Open tickets** | Tickets not yet resolved. Shown once you have a ticket, like the three below. |
+| **Assigned to me** | Open tickets assigned to you |
+| **Unassigned** | Open tickets nobody has yet |
+| **Leads** | Open tickets marked as a lead (sales enquiries) |
 | **Answered** | The bot's last reply wasn't a fallback, and there was no handoff |
 | **Not answered** | The bot's last reply was a fallback, and there was no handoff |
 | **Handed off** | The visitor was handed to your team |
+| **Non-subscriber** | Email held because the mailbox answers subscribers only. Shown only when there is some. |
+| **Ignored** | Email threads made only of mail nobody needs to answer (auto-replies, bounces, mailing lists, DMARC reports, anything on a mailbox's Ignored emails list), plus the latest emails skipped on arrival without opening a conversation. Shown only when there are some. |
+| **Test chats** | Chats from the dashboard tester and any you marked as a test. Shown only when there are some. |
+
+Ticket pills show a count. Ignored threads and test chats are left out of every other list and every count.
 
 <Callout type="note" title="Answered isn't the same as resolved">
 "Answered" only means the last reply wasn't a fallback. It doesn't tell you whether the visitor got what they needed. For that, see [Outcomes](/support-chatbot/using-the-product/outcomes).
 </Callout>
 
+## The list view
+
+Each card shows:
+
+- **Visitor name** (or *Anonymous visitor*) and the date
+- On a ticket: its reference (like `T-3f9a2c`), status, **Lead** and **Overdue** badges, who it's assigned to, and when and by whom it was resolved
+- **Status badge**: Answered, Not answered, or Handed off (with *Resolved* or *Not resolved* once recorded)
+- **Source**: `widget`, `hosted_page`, `email`, or `manual` for a ticket your team logged
+- **Test**, **Ignored** or **Non-subscriber** where they apply
+
 ## The thread viewer
 
-Click a conversation → right pane shows the full thread. Each assistant message displays its **confidence score** so you can see exactly how confident the bot was on each turn.
+Click a conversation to read the full thread. On each assistant reply you'll see:
+
+- **Answered from your knowledge base** and its **confidence score**
+- **Partly answered**, when part of what the visitor asked had no match in your knowledge base, or the reply ran out of room. These also become [knowledge fixes](/support-chatbot/using-the-product/knowledge-fixes-and-tests).
+- The visitor's rating: *Visitor found this helpful* or *Visitor marked this unhelpful*, with their comment
+- On email in Shadow mode, *Draft — not sent (shadow mode)*
+- **Answer was wrong**, which opens a knowledge fix for the entry the reply came from
 
 At the top of the thread:
 
-- **Mark answered / Mark not answered** — correct the status by hand.
-- **How did this handoff end?** — on a handed-off chat, mark it **Resolved** or **Not resolved**. This is the only way a handoff counts as resolved in Outcomes; nobody marking it means "outcome not recorded".
-- **This was a test** — under the visitor's name. A test chat stays in this list but is left out of Outcomes, Coverage, the Overview figures, the monthly report and its ROI, the inbox and knowledge-fix suggestions. Click **Undo** to count it again.
+- **This was a test**: moves the chat to **Test chats** and leaves it out of Outcomes, Coverage, the Overview figures, the monthly report and its ROI, the Inbox and knowledge-fix suggestions. **Undo** puts it back. Chats from **Test your chatbot** on the Overview are marked as tests automatically.
+- **Save as test**: saves the visitor's messages as a [saved test](/support-chatbot/using-the-product/knowledge-fixes-and-tests#saved-tests), with contact details removed. Add checks on the Tests tab.
+- **Copy link**: a link to this conversation that keeps working however old it gets.
+- **Ignore emails like this** (email threads): adds the sender's address or domain to the mailbox's Ignored emails list. See [Email channel](/support-chatbot/using-the-product/email-channel#ignored-emails).
+- **Mark answered / Mark not answered**: correct the status by hand (chats that aren't tickets or handoffs).
+- **How did this handoff end?**: on a handed-off chat, mark it **Resolved** or **Not resolved**. This is the only way a handoff counts as resolved in Outcomes; nobody marking it means "outcome not recorded". On a ticket you answer this when you resolve it.
+- **Make ticket**: turns a conversation into a ticket your team can assign, note and reply to.
 
-Under each assistant reply, **Answer was wrong** opens a knowledge fix for the entry the reply came from.
+On a ticket, the ticket panel replaces most of these with status, assignee, notes and replies. See [Support tickets](/support-chatbot/using-the-product/tickets). **New ticket**, at the top of the tab, logs a request that reached you by phone, text or elsewhere.
 
 ## Visitor feedback
 
-Visitors can rate each answer with a thumbs up or thumbs down, and add an optional comment on a thumbs down. The rating (and comment) shows next to the confidence score on that message in the thread viewer.
+Visitors can rate each answer with a thumbs up or thumbs down, and add an optional comment on a thumbs down. The rating (and comment) shows on that message in the thread viewer.
 
-A **high-confidence answer with a thumbs down** is the one to act on: the bot found content in your KB and used it, but the content itself is wrong or out of date. Fix the FAQ or document it came from.
-
-There's no conversation search — use the status filters above to narrow the list.
+A **high-confidence answer with a thumbs down** is the one to act on: the bot found content in your knowledge base and used it, but the content itself is wrong or out of date. The thumbs down also opens a knowledge fix.
 
 ## Reading patterns
 
 Things to look for:
 
 - **Many handoffs on the same topic** → write more FAQs for that topic
-- **Confident answers that seem wrong** → review your FAQ content; maybe contradiction in the KB
-- **High fallback rate** (over 30%) → KB is too thin or threshold is too high
+- **Confident answers that seem wrong** → review your FAQ content; maybe there's a contradiction in the knowledge base
+- **Lots of "Partly answered"** → visitors ask several things at once and your knowledge base covers only some of them
+- **High fallback rate** (over 30%) → the knowledge base is too thin or the threshold is too high
 - **Anonymous handoffs** → consider making the handoff form less optional
 
 ## What's not in the dashboard
@@ -66,6 +92,6 @@ Things to look for:
 <Callout type="note">
 - **Anonymous visitors aren't followed between visits.** Each page reload is a new conversation. If your site tells the widget who's signed in, [Outcomes](/support-chatbot/using-the-product/outcomes) can tell when the same person came back.
 - **No conversation export.** Today, transcripts live in the dashboard. Email support@tenloai.com for a one-off export.
-- **No live conversation viewer.** You see conversations after they happen, not as they're happening (yet).
+- **No live typing view.** The list refreshes every 30 seconds, but you can't watch a visitor type or join a chat while it's happening.
 - **No analytics events.** The widget doesn't fire to GA, PostHog, Segment, etc. You can add your own tracking on the host page if you want.
 </Callout>

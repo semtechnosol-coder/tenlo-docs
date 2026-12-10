@@ -1,20 +1,22 @@
 ---
 title: AI research
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # AI research.
 
-Each newly-imported prospect goes through automated web-search-backed research. Takes about **30–60 seconds per prospect**. The output is a structured **research profile** stored on the prospect.
+Each prospect imported in **AI-written mode** goes through automated web-search-backed research. Takes about **30–60 seconds per prospect**. The output is a structured **research profile** stored on the prospect, which the AI then writes the sequence from.
+
+Prospects imported under a **sequence template** skip research entirely — their emails are built only from the template and the columns in your file. See [AI-written vs template-driven](/sales-outreach/using-the-product/two-modes).
 
 ## What's in a research profile
 
 | Field | What it is |
 |---|---|
 | Company summary | 1–2 sentences |
-| Industry | One value, used in templates as `contact.industry` |
+| Industry | One value. Also available as the `contact.industry` token if the prospect is later moved onto a template |
 | Company size estimate | Headcount / revenue bracket |
 | Pain points | 2–3 bullets specific to this business |
 | Personalisation hook | One specific, recent, verifiable fact (e.g. *"Just opened a Toronto Eglinton location in March"* or *"Closed Series B led by Bessemer last quarter"*) |
@@ -28,11 +30,11 @@ The **personalisation hook** is what feeds the P.S. line of your Step 1 email. I
 The AI prefers verifiable, recent facts. If your prospect is a small business with no recent press, no LinkedIn post in 6 months, and a thin website, the research may fall back to industry generalities. You can:
 
 - **Help it** — fill in `company_url` on import; that's the strongest research anchor.
-- **Skip it** — use [sequence templates](/sales-outreach/using-the-product/sequence-templates) and bypass per-prospect research entirely.
+- **Skip it** — use [sequence templates](/sales-outreach/using-the-product/sequence-templates) and bypass per-prospect research entirely. You can supply your own verified opening line in a `custom_hook` column.
 
 ## Research errors
 
-If research fails (network glitch, bad URL), the prospect lands in `pending_research` indefinitely. The system retries automatically up to 3 times.
+If research fails (network glitch, bad URL), the system retries automatically, up to 3 attempts in all. A prospect whose research never succeeds doesn't get a draft, so it never shows up in the Sequences table.
 
 <Callout type="note">
 Persistent failures usually mean a bad email domain or a private/blocked website — email support@tenloai.com and Tenlo will diagnose.

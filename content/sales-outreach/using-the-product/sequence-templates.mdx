@@ -1,74 +1,81 @@
 ---
 title: Sequence templates
-lastUpdated: 2026-06-02
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Sequence templates *(power user)*.
 
-Build templates at **Sales Outreach → Manage sequence templates** (or directly at `/dashboard/sales/templates`).
+Build templates on the **Templates** page in the Sales Outreach left-hand menu (or directly at `/dashboard/sales/templates`). Click **+ New template**, give it a name — that's the name you'll pick under **Message style** when importing — and fill in the four steps. Each template in the list has **Open canvas**, **Edit** and **Delete**.
+
+Prospects imported under a template **skip AI research and AI writing**: their emails are built only from your template and the columns in your import file. See [AI-written vs template-driven](/sales-outreach/using-the-product/two-modes).
 
 ## The four steps
 
-Every template has exactly 4 steps, sent at fixed default delays:
+Every template has exactly 4 steps. Each step's delay is a **wait in days after the previous email** went out (Step 1 always goes on approval). New templates start with these waits:
 
-| Step | Default delay | Typical purpose |
-|---|---|---|
-| 1 | 0 days (immediate) | Opening — hook, who you are, why them |
-| 2 | 4 days | Bump — different angle, specific value, proof |
-| 3 | 8 days | Value-add — share something useful (case study, insight) |
-| 4 | 14 days | Breakup — *"I'll leave it here..."* — high response rates from this one |
+| Step | Default wait | Planned day | Typical purpose |
+|---|---|---|---|
+| 1 | — (on approval) | 0 | Opening — hook, who you are, why them |
+| 2 | 4 days | 4 | Bump — different angle, specific value, proof |
+| 3 | 8 days | 12 | Value-add — share something useful (case study, insight) |
+| 4 | 14 days | 26 | Breakup — *"I'll leave it here..."* — high response rates from this one |
 
-You can override delays per step. Common variations:
+You can change the wait on any step. Common variations:
 
-- **Tighter cadence** — `[0, 2, 5, 9]` for hot lists
-- **Looser** — `[0, 5, 10, 18]` for executives or low-frequency buyers
+- **Tighter cadence** — waits of 2, 3, 4 days (emails on day 0, 2, 5, 9) for hot lists
+- **Looser** — waits of 5, 5, 8 days (emails on day 0, 5, 10, 18) for executives or low-frequency buyers
+
+The **Open canvas** view shows each email's planned day. A step held by the daily send limit pushes the later ones back.
 
 ## Per-step fields
 
 | Field | Notes |
 |---|---|
-| **Subject** | Email subject line. Supports tokens. |
+| **Subject** | Email subject line. Supports tokens. Recipients only see Step 1's subject — Steps 2–4 are sent as replies in the same thread, as *Re: Step 1 subject* |
 | **Body** | Email body (plain text + line breaks; auto-converted to safe HTML on send) |
-| **Angle** | Internal label for what this step is doing (e.g. *"Pain point"*, *"Social proof"*, *"Breakup"*). Doesn't show to recipient. |
-| **Delay days** | Days after the previous step (or after **Approve & send** for Step 1) |
+| **Angle** | Optional internal label for what this step is doing (e.g. *"Pain point"*, *"Social proof"*, *"Breakup"*). Doesn't show to recipient. |
+| **Delay** | Days after the previous step |
 
 ## Available tokens
 
-Drop these into subject or body — they get filled in per recipient.
+Drop these into subject or body — they get filled in per recipient. You can also insert them from the token palette next to the field.
 
 | Token | What it inserts |
 |---|---|
 | `{{contact.first_name}}` | Prospect's first name |
 | `{{contact.last_name}}` | Prospect's last name |
+| `{{contact.full_name}}` | Prospect's full name |
+| `{{contact.greeting}}` | *"Hi Maria,"* plus a blank line — or nothing when the row has no contact name. Use it instead of writing your own `{{#if}}` around the name |
+| `{{contact.email}}` | Prospect's email address |
 | `{{contact.company}}` | Company name |
 | `{{contact.title}}` | Job title |
 | `{{contact.company_url}}` | Company website |
-| `{{contact.industry}}` | Industry (from research profile) |
-| `{{contact.personalization_hook}}` | The personalisation hook (the most valuable token — use it in Step 1) |
+| `{{contact.custom_hook}}` | Your own verified opening line from the `custom_hook` column of your import file, used exactly as written. Empty if you left it blank |
+| `{{contact.custom_subject}}` | Your own subject line from the `custom_subject` column |
+| `{{contact.industry}}` | Industry from AI research. **Empty for prospects imported under a template**, because they skip research |
+| `{{contact.personalization_hook}}` | Hook from AI research. **Empty for prospects imported under a template** |
 | `{{sender.business}}` | Your business name |
 | `{{sender.owner_name}}` | Owner display name (your name, used in sign-off) |
 | `{{links.unsubscribe}}` | Required in footer for compliance — auto-injected if missing |
 
 ## Conditional blocks
 
-When research is sparse, a token can come back empty. Use `{{#if scope.field}} ... {{/if}}` to drop unsupported phrases cleanly:
+When a column is blank, a token comes back empty. Use `{{#if scope.field}} ... {{/if}}` to drop unsupported phrases cleanly:
 
 ```handlebars
-Hi {{contact.first_name}},
-
-I've been following {{contact.company}}{{#if contact.industry}} in the {{contact.industry}} space{{/if}} and noticed{{#if contact.personalization_hook}} {{contact.personalization_hook}}{{/if}}.
+{{contact.greeting}}I've been following {{contact.company}}{{#if contact.custom_hook}} and {{contact.custom_hook}}{{/if}}.
 ```
 
-If `industry` is empty, that clause silently vanishes — no awkward *"in the space"* fragment.
+If `custom_hook` is empty, that clause silently vanishes — no awkward dangling *"and"*.
 
 ## Linting
 
 The editor warns you about:
 
 - **Unknown tokens** (typos)
-- **Wrong scope** (e.g. using `sender.tech_name`, which is a P09 token, not P02)
+- **Wrong scope** (e.g. using `sender.tech_name`, which is a Reputation AI token, not a Sales Outreach one)
 - **Missing unsubscribe link**
 
 Warnings appear as coloured pills next to the affected field.
@@ -77,16 +84,19 @@ Warnings appear as coloured pills next to the affected field.
 
 Saving a template upserts all 4 steps **atomically** — either all four save or none do. Edit one step, click Save, and steps 2–4 re-save in lockstep.
 
-## Soft-delete
+Editing a template doesn't change drafts that were already rendered from it. To pick up the new wording on a sequence that's still pending, open it and click **Regenerate from template**, or tick several and use **Reassign to template…** → **Reassign & regenerate** in the Sequences table.
 
-Templates that have been used in real sequences can't be hard-deleted. Hitting **Delete** soft-deletes (status = `deleted`) — the template stops appearing in the message-style dropdown but live sequences still render it correctly.
+## Deleting
+
+Templates that have been used in real sequences can't be hard-deleted. **Delete** removes the template from the list and the message-style dropdown, but prospects already enrolled with it keep sending the emails that were rendered from it.
 
 ## Best practices
 
-<Callout type="tip" title="Anchor Step 1 in the personalisation hook">
-Generic intros get ignored. Specific *"I saw your X"* gets opens. The `contact.personalization_hook` token is the single most valuable variable in the product.
+<Callout type="tip" title="Anchor Step 1 in a specific, verified hook">
+Generic intros get ignored. Specific *"I saw your X"* gets opens. In template mode the hook has to come from you — research your list, put one true, specific line per prospect in a `custom_hook` column, and use `{{contact.custom_hook}}` in Step 1.
 </Callout>
 
 - **Step 4 is the highest-converting step.** Don't skip it. Phrasing matters: *"I'll stop bothering you here. If now isn't the right time, no worries — just hit reply with 'not now' and I'll close this out."*
 - **Keep Step 2 short.** Under 80 words. The recipient already saw your intro; this is a bump, not a fresh pitch.
+- **Write follow-ups as replies.** Steps 2–4 land under your Step 1 email in the same thread, so they don't need to re-introduce you.
 - **Avoid banned phrases.** Anything that screams template lowers reply rate — *"I hope this email finds you well"*, *"I wanted to reach out"*, *"touch base"*, *"circle back"*.

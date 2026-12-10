@@ -1,49 +1,117 @@
 ---
 title: Settings reference
-lastUpdated: 2026-06-14
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Settings reference.
 
-Quick reference for every setting in the Sales Assistant. The assistant's own settings live in the consolidated **Settings** hub (top nav) under **Settings → Sales Assistant**. A few cross-product settings live in other hub sections and are called out separately. (The Knowledge Base stays a tab on the assistant dashboard.)
+Quick reference for every setting in the Sales Assistant. The assistant's own settings live in the consolidated **Settings** hub (top nav) under **Settings → Sales Assistant**, in the order below. Each card has its own save button. A few cross-product settings live in other hub sections and are called out separately. (The Knowledge Base stays a tab on the assistant dashboard.)
 
-## Widget configuration card *(Settings → Sales Assistant)*
+## Embed your widget
 
 | Field | Notes |
 |---|---|
-| Company name | Used in prompts as `{companyName}` |
+| `<script>` snippet | Contains your `data-business-id`. Colour and icons aren't in the snippet; the widget fetches them. |
+| Platform tabs | WordPress, Shopify, Webflow, Squarespace, Wix, Google Tag Manager, Custom HTML |
+| Test installation | Confirms the widget is live on your domain |
+
+See [Embedding the widget](/sales-assistant/using-the-product/embed).
+
+## Appearance
+
+| Field | Notes |
+|---|---|
+| Widget colour | 6-digit hex, default `#0D2D6B`, with **Reset** |
+| Bubble icon | Emoji (default 💬, up to 16 characters) or an uploaded PNG, JPG or WebP image |
+| Chat avatar | Emoji (default 🤖) or an uploaded image |
+| Header subtitle | Up to 60 characters, default "● Online" |
+| Show "Powered by tenloai.com" | On by default; turn off to white-label |
+
+Saved with **Save appearance**. Changes reach your installed widget within a few minutes. See [Theming & branding](/sales-assistant/using-the-product/theming).
+
+## Widget configuration
+
+| Field | Notes |
+|---|---|
+| Company name | Used throughout the assistant's replies |
 | Opening greeting | First message visitors see |
 | Tone description | 1-sentence style anchor |
-| Ideal Customer Profile | Free-form, 2000-char soft cap (the most important field) |
-| Products & services | Free-form, ~4000 char — what the bot quotes about your offerings and pricing |
+| Calendly booking link | **Connect Calendly**, then pick an event type. Shows a **Calendly connected** badge and **Disconnect** once linked |
+| Ideal customer profile | Free-form, 2000 characters max (the most important field) |
+| Products & services | Free-form, 4000 characters max — what the assistant says about your offerings and pricing. If your Tenlo website supplies it, it's read-only here, with a **Rules for the assistant** box (3000 characters) below it. |
 | Qualifying questions | One per line, 3–5 recommended |
-| Booking score threshold | Slider 30–90, default 60 |
-| Calendly connection | Connect button or event-type dropdown; shows a *"Connected"* badge once linked |
-| Widget color | Colour picker (6-digit hex), default `#0D2D6B`. The picker UI lives in the **Embed your widget** card above; persisted via Save configuration here. |
-| Bubble icon / Chat avatar | Glyphs for the floating bubble (default 💬) and chat header (default 🤖) |
+| Booking score threshold | Slider 30–90 in steps of 5, default 60 |
+| Log retrievals for diagnostics | When on, visitor questions appear in your Retrieval Inspector for diagnostic review. Last 200 only. |
 
-See [Greeting, tone & qualifying questions](/sales-assistant/using-the-product/greeting-and-tone), [Defining your Ideal Customer](/sales-assistant/using-the-product/icp), and [The booking threshold](/sales-assistant/using-the-product/booking-threshold) for usage guidance.
+Saved with **Save configuration**. See [Greeting, tone & qualifying questions](/sales-assistant/using-the-product/greeting-and-tone), [Defining your Ideal Customer](/sales-assistant/using-the-product/icp), and [The booking threshold](/sales-assistant/using-the-product/booking-threshold).
 
-## Knowledge Base card *(Assistant dashboard → Knowledge Base tab)*
+## Handoffs to your team
+
+| Field | Notes |
+|---|---|
+| Pass on unanswered questions | After the first, 2 *(default)* or 3 questions it can't answer in one chat, or Off |
+| Visitor asks for a person: assign to | Nobody (whoever picks it up), or a teammate |
+| Question it couldn't answer: assign to | Nobody, or a teammate |
+
+See [Handoffs to your team](/sales-assistant/using-the-product/handoffs).
+
+## Follow-up emails
+
+| Field | Notes |
+|---|---|
+| Draft follow-up emails | Off by default |
+| Wait this many hours after the conversation | 1–336, default 24 |
+| Follow-up sequence | One follow-up email *(default)*, General services (3 emails), Real estate: buyer (4 emails), Real estate: seller (4 emails) |
+| Send clean drafts automatically | Off by default |
+| Send the check-in as a text | Needs Text messages on |
+
+See [Follow-ups](/sales-assistant/using-the-product/follow-ups).
+
+## Text messages
+
+| Field | Notes |
+|---|---|
+| Turn on text messages | Gets your business its own Canadian number. Account owner only. |
+| Texts sent this month | Shown as *N of 300* |
+| Turn off text messages | Releases the number |
+
+See [Text messages](/sales-assistant/using-the-product/text-messages).
+
+## Send to Sales Outreach
+
+Only works when Sales Outreach is on your plan.
+
+| Field | Notes |
+|---|---|
+| Add qualified leads to Sales Outreach | Off by default |
+| Sequence template | Default: AI-written for each lead |
+| Wait this many days after the conversation (and after any follow-up email) | 1–30, default 3 |
+
+See [Follow-ups](/sales-assistant/using-the-product/follow-ups#handing-leads-to-sales-outreach).
+
+## Booking updates
+
+| Field | Notes |
+|---|---|
+| Calendly status | Connected or not (connect it in Widget configuration) |
+| Booking webhook | **Turn on booking webhook**, **Rotate secret**, **Turn off** |
+| Calendar | **Connect Google Calendar** or **Connect Microsoft 365** (read-only, one at a time) |
+
+See [Booking updates](/sales-assistant/using-the-product/booking-updates).
+
+## Knowledge Base *(Assistant dashboard → Knowledge Base tab)*
 
 | Method | Notes |
 |---|---|
 | Add a manual entry | Title + content + category |
-| Bulk Import | CSV / XLS / XLSX, 200 rows max |
-| Add a Source | URL / PDF / Word / MD ingestion (power user) |
+| Import CSV / XLSX | 200 rows max; template download under the form |
+| Sitemap crawl | Discovers and ingests pages from your site |
+| Live website | One URL re-scanned daily |
+| Add a source | URL / PDF / Word / Markdown ingestion |
 
 See [Knowledge base & document ingestion](/sales-assistant/using-the-product/knowledge-base).
-
-## Embed your widget card *(Settings → Sales Assistant)*
-
-| Field | Notes |
-|---|---|
-| `<script>` snippet | Contains your `data-business-id`; auto-emits `data-primary-color` when the Widget color is non-default |
-| Widget color picker | Updates the snippet immediately; **does not change live widgets** until you re-paste the snippet on your site |
-
-See [Embedding the widget](/sales-assistant/using-the-product/embed) and [Theming & branding](/sales-assistant/using-the-product/theming).
 
 ## Cross-product settings *(elsewhere in Settings)*
 
@@ -53,7 +121,9 @@ These settings live in other sections of the Settings hub — they apply to ever
 |---|---|
 | Notifications (Slack/Teams/email) | Settings → Notifications |
 | HubSpot / Pipedrive | Settings → Integrations |
-| Widget color (per-embed override) | Via `data-primary-color` on the embed snippet |
+| Teammates (for handoff assignment) | Settings → Account |
+| ROI assumptions (for the monthly report) | Settings → ROI assumptions |
+| Widget colour and title (per-embed override) | `data-primary-color` and `data-title` on the embed snippet |
 
 <Callout type="note">
 The Email notification channel is auto-created against your account owner address the first time you open Notifications. To silence email alerts, toggle off the email row in the subscription grid — deleting the email channel itself isn't supported. See [Notifications](/sales-assistant/using-the-product/notifications).

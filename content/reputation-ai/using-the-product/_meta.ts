@@ -9,9 +9,11 @@ export default {
   notifications: 'Notifications',
   'multi-location': 'Multi-location',
   recovery: 'Service recovery',
+  insights: 'Review insights',
   'trust-score': 'Trust Score',
   'trust-assets': 'Trust assets',
   competitors: 'Competitors',
   'ai-visibility': 'AI visibility',
+  'trust-audit': 'Trust Audit',
   reports: 'Monthly ROI reports',
 }

@@ -1,41 +1,54 @@
 ---
 title: Approving & sending
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Approving & sending.
 
-Once a sequence is in `pending_approval` status (research and generation complete), you click **Approve & send** on the row.
+Once a sequence is in `pending_approval` status (research and drafting complete), you click **Approve & send** on the row. Nothing is sent before you approve.
 
 ## What happens on approve
 
-1. **Cap check** — the system atomically checks if you have approval cap remaining. If you're at 500/500, the click returns *"Cap reached — contact us for dedicated-mailbox setup"* and the sequence stays pending.
-2. **Cap consumed** — your usage counter ticks +1.
-3. **Warning fires** if you crossed the 80% or 95% threshold (one-time per period — see [Notifications](/sales-outreach/using-the-product/notifications)).
-4. **Step 1 queues** — sends within minutes (subject to the ~50 emails/day per mailbox safeguard; anything over is deferred to 9:00 local time the next day).
-5. **Steps 2–4 queue** with their respective delays.
+1. **Mailing address check** — if your business mailing address is missing or looks like a placeholder, the approval is refused with an error and no cap is used. Fix it in **Settings → Account**.
+2. **Cap check** — the system atomically checks if you have approval cap remaining. If you're at 500/500, the approval is refused with a *quota reached* message and the sequence stays pending.
+3. **Cap consumed** — your usage counter ticks +1.
+4. **Warning fires** if you crossed the 80% or 95% threshold (once per period — see [Notifications](/sales-outreach/using-the-product/notifications)).
+5. **Step 1 queues** — sends within minutes, subject to the ~50 emails/day per mailbox safeguard. Anything over is held until 9:00 the next morning in your business's time zone, and the table says so.
+6. **Steps 2–4 follow** — each one waits its delay after the previous email goes out, and is sent as a reply in the same thread as Step 1.
+
+Clicking approve twice, or on a sequence that's already running, does nothing — it can't queue Step 1 a second time.
+
+## Approving in bulk
+
+Tick the checkboxes on pending rows (or the header checkbox to select every pending row the current filter shows), then click **Approve selected (N)**. You're asked to confirm first. If the batch is bigger than what's left of today's ~50 sends, the confirmation says how many will go out on later days.
+
+Sequences are approved one by one, with progress shown as *Approving 7/40…*. If the cap runs out partway, it stops there and leaves the rest ticked so you can approve them after the reset.
 
 ## Editing a draft
 
-You can change the AI's draft on any step that hasn't sent yet — before you approve, or after approval while the step is still pending.
+You can change the draft on any step that hasn't sent yet — before you approve, or after approval while the step is still pending.
 
 - Open the sequence and edit the step's **subject** and **body**. Your edits are what sends.
-- **Reset to AI draft** throws away your edits on that step and restores what the AI wrote.
-- While the sequence is still pending approval, you can also have the AI **regenerate** the draft.
+- **Reset to AI draft** throws away your edits on that step and restores the original draft.
+- For a template-based sequence that's still pending and has sent nothing, **Regenerate from template** re-renders it from the template's current wording.
 
 Steps that have already sent can't be edited.
 
+<Callout type="note" title="Follow-up subject lines">
+Steps 2–4 go out as replies in the Step 1 thread, so recipients see them with the subject **Re: *your Step 1 subject***. The subject you write for Steps 2–4 is kept in the dashboard but isn't what the recipient sees.
+</Callout>
+
 ## Pause, Resume, Archive
 
-These live in the **row menu** (three-dot menu) on each sequence row.
+These live in the **row menu** (three-dot menu) on each sequence row, and in the detail drawer.
 
 | Action | Effect |
 |---|---|
 | **Pause** | Stops further sends. Already-sent emails remain. Status flips to `paused`. |
-| **Resume** | Restarts sending. Pending steps fire on their original schedule (or right away if their delay has already passed). |
-| **Archive** | **Permanent.** Stops all remaining sends. Sequence becomes read-only. The dashboard asks you to confirm with explicit wording: *"This stops all remaining sends and cannot be undone."* |
+| **Resume** | Restarts sending from the next unsent step, keeping what's left of its wait after the last email. Already-sent steps are never sent again. Also available on a sequence whose reply is waiting for review. |
+| **Archive** | **Permanent.** Stops all remaining sends. Sequence becomes read-only. The dashboard asks you to confirm: *"Archive this sequence? This stops all remaining sends and cannot be undone."* |
 
 <Callout type="note" title="Why pause/resume isn't on the row directly">
 Approving is the most common positive action — kept inline, one click. Pausing/archiving are destructive — moved to the row menu so you don't fat-finger them.
@@ -45,8 +58,8 @@ Approving is the most common positive action — kept inline, one click. Pausing
 
 Approval is blocked. You have three options:
 
-- Wait for monthly rollover
-- Email hello@tenloai.com to upgrade to a **dedicated mailbox**
+- Wait for the monthly reset (the date is shown under the usage bars)
+- Email hello@tenloai.com about **dedicated mailboxes**
 - Archive sequences you don't intend to use (doesn't refund the cap, but reduces visual clutter)
 
 See [Pricing, caps & billing](/sales-outreach/reference/billing) for the difference between **approval cap** (500/mo), **import cap** (750/mo), and the **daily send safeguard** (~50/day per mailbox).

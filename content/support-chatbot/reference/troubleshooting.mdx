@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 # Troubleshooting.
@@ -13,7 +13,8 @@ The most common symptoms, with the fixes that resolve them on the first try.
 - Open browser DevTools → Console — look for `widget.js` errors
 - Confirm `data-chatbot-id` matches the ID on your dashboard's install card
 - Check you didn't accidentally put the snippet in a partial that doesn't load on every page (e.g. a logged-in-only header)
-- Try the **Verify installation** button in the dashboard — green dot = traffic seen
+- Try **Test installation** under **Overview → Install and share** — it shows *Live on your site* once the widget has loaded on your domain
+- If your site sets `data-launcher="none"`, there's no bubble by design: your page opens the chat itself
 - Check for ad blockers or strict CSP headers blocking `app.tenloai.com`
 
 ## “The bot is answering questions wrong”
@@ -38,9 +39,9 @@ The most common symptoms, with the fixes that resolve them on the first try.
 ## “I'm not getting handoff emails”
 
 - Check Settings → Support Chatbot → Notifications: the Handoff row has Email ticked and the address is correctly spelled
-- Check spam/junk folder for emails from `alerts@tenloai.com`
-- Add `alerts@tenloai.com` to your safe-senders list
-- Verify a test handoff: use the Test Chat Sandbox, ask something the bot can't answer, fill in the handoff form
+- Check spam/junk folder for emails from `alerts@notify.tenloai.com`
+- Add `alerts@notify.tenloai.com` to your safe-senders list
+- Verify a test handoff: open your hosted chat page (**Overview → Install and share → Hosted chat page → Open**), ask something the bot can't answer, and fill in the handoff form. Afterwards, mark that chat **This was a test** in Conversations so it isn't counted
 - If using Slack/Teams notifications: send a test ping from Settings → Notifications
 
 ## “Scanned PDF was only partially ingested”
@@ -54,7 +55,7 @@ If your scanned PDF is more than 50 pages, the first 50 are OCR'd and the rest a
 
 Rare, but it can happen if the OCR provider returns an auth/quota error or the PDF is so degraded that no readable text comes back. Workarounds:
 
-- Re-try after a few minutes (transient errors auto-retry, but persistent ones surface as a fail)
+- Click **Re-run** on the failed document after a few minutes (transient errors auto-retry, but persistent ones surface as a fail), or **Replace file** to upload a better copy
 - Convert to text yourself using Adobe Acrobat's OCR tool, then re-upload as text-PDF
 - Copy the content into a `.docx` or `.md` file and upload that instead
 
@@ -77,6 +78,16 @@ The URL extractor uses Mozilla Readability, which targets the *main content* of 
 - Use a *"print"* or *"article"* version of the page if available
 - Save the page as a PDF and upload that
 - Manually copy the content into FAQs
+
+## “The chatbot didn't reply to an email”
+
+Open the thread in Conversations. Common reasons:
+
+- The mailbox is in **Shadow** mode: the reply is stored as a draft on the ticket and never sent. See [Email channel](/support-chatbot/using-the-product/email-channel#modes).
+- The email was handed to your team: the sender asked for a person, it was about billing, an account or a complaint, the knowledge base had no answer, or the sender couldn't be verified. It's a ticket.
+- It was skipped as an auto-reply, bounce, mailing list, report, or a match on your **Ignored emails** list. Look under the **Ignored** filter.
+- The mailbox answers subscribers only and the sender isn't on the list. Look under **Non-subscriber**.
+- Someone on your team already replied on the thread, so the AI stays out of it.
 
 ## “The bot won't load on a customer's site (CORS error)”
 

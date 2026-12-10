@@ -1,6 +1,6 @@
 ---
 title: Handoff to a human
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -24,13 +24,13 @@ The bot says:
 
 ## What happens after the visitor submits the form
 
-1. The conversation is marked `handed_off`
+1. The conversation is marked **Handed off** and becomes a [support ticket](/support-chatbot/using-the-product/tickets), so it shows under **Open tickets** in Conversations and under **Support** in your Inbox
 2. A **Handoff** alert goes to the people and channels on the Handoff row of the Notifications card (Settings → Support Chatbot → Notifications). See [Notifications](/support-chatbot/using-the-product/notifications)
 3. The visitor is told someone will be in touch only if the alert actually went out. If it couldn't be sent, they're told so instead of being promised a reply
 
 ## When the visitor doesn't hand off
 
-If the bot couldn't answer a question and the visitor leaves without sending the form, you still hear about it: a **Couldn't answer** alert goes out once the chat has been quiet for 15 minutes. It's on by default for the Handoff row's email address. If the visitor hands off within those 15 minutes, you get only the handoff alert.
+If the bot couldn't answer a question and the visitor leaves without sending the form, you still hear about it: once the chat has been quiet for 15 minutes it becomes a ticket, and a **Couldn't answer** alert goes out. It's on by default for the Handoff row's email address. If the visitor hands off within those 15 minutes, you get only the handoff alert.
 
 ## Configuring who gets the handoff email
 
@@ -38,19 +38,19 @@ If the bot couldn't answer a question and the visitor leaves without sending the
 
 - Use a **shared inbox** (e.g. `support@yourbusiness.com`) so multiple team members can see and reply
 - Don't use a personal address that may go to spam or get missed
-- The email comes from `alerts@tenloai.com` — your team can set a forwarding rule if needed
+- The email comes from `alerts@notify.tenloai.com` — your team can set a forwarding rule if needed
 
 ## What the handoff email looks like
 
-Subject line includes the visitor's name (or *"Anonymous visitor"*). Body contains:
+The subject reads *New support handoff from (visitor's name): (your chatbot's name)*, followed by the ticket reference, for example `[T-3f9a2c]`. Without a name it's just *New support handoff: (your chatbot's name)*. The body contains:
 
-- Visitor's name and email (if provided)
-- The page they were on when the chat started
-- The full conversation transcript
-- A timestamp
+- The visitor's name and email (or *Not provided*)
+- The recent conversation transcript
+
+When the visitor gave an email address, replying to the alert goes straight to them. With your support mailbox connected, a Reply All from a staff address is recorded on the ticket. See [Support tickets](/support-chatbot/using-the-product/tickets#replying-by-email-instead).
 
 ## No auto-reply
 
 <Callout type="note" title="Humans handle handoffs">
-The bot does **not** generate a reply on your behalf when a handoff fires. The visitor's question is in your inbox — your team responds personally. That's the whole point of the handoff: the bot knows when to step aside.
+The bot does **not** generate a reply on your behalf when a handoff fires. The visitor's question is in your inbox and on the ticket — your team responds personally. That's the whole point of the handoff: the bot knows when to step aside.
 </Callout>

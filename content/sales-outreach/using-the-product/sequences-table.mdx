@@ -1,69 +1,97 @@
 ---
 title: The Sequences table
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # The Sequences table.
 
-The main work surface. Every active and recent sequence as one row.
+The main work surface. Every sequence as one row.
 
 ## Columns
 
 | Column | What it shows |
 |---|---|
-| Prospect | Company + contact name |
-| Status | Coloured chip — see status reference below |
+| *(checkbox)* | On `pending_approval` rows only — for bulk approve and bulk template reassign |
+| Company | Company name *(sortable)* |
+| Contact | Contact name |
+| Template | The sequence template the draft came from, or blank for AI-written *(sortable)* |
 | Progress | Step bar (1/4, 2/4, …) |
 | Last sent | When the most recent email went out *(sortable)* |
-| Created | When the sequence was generated *(sortable)* |
-| Action | **Approve & send** inline on `pending_approval` rows, or row menu |
+| Status | Coloured chip — see status reference below *(sortable)* |
+| Next | What happens next — see below |
+| *(actions)* | **Approve & send** inline on `pending_approval` rows, plus the row menu |
+
+### The Next column
+
+| Shows | Meaning |
+|---|---|
+| Awaiting approval | Draft is ready; nothing sends until you approve |
+| Step N/4 queued | The next step is scheduled |
+| Step N/4 held — daily send limit | Your mailbox already sent its ~50 for the day. The cell shows when the step will go out (9:00 next morning, your business's time zone) |
+| Review reply | A reply came in that the AI wasn't sure about — open the drawer to classify it |
+| Read reply | The prospect replied |
+| Paused | You paused it |
+| All steps sent | Nothing left to send |
 
 ## Status reference
 
 | Status | What it means | Colour |
 |---|---|---|
-| `pending_approval` | Awaiting your click | Gold |
-| `approved` | Approved but Step 1 hasn't sent yet | Navy |
+| `pending_approval` | Awaiting your click | Amber |
+| `approved` | Approved but Step 1 hasn't sent yet | Teal |
 | `active` | Currently sending the 4-step sequence | Teal |
-| `paused` | You paused it | Grey |
+| `paused` | You paused it | Amber |
+| `reply needs review` | A reply came in that the AI wasn't confident about — sequence paused, nothing sent to your CRM | Amber |
 | `replied_positive` | Prospect replied with interest — sequence stops, CRM deal created | Green |
-| `replied_objection` | Prospect replied with concerns — sequence stops, you handle | Amber |
-| `complete` | All 4 steps sent, no reply received | Light blue |
-| `archived` | Permanently stopped (by you or after auto-archive on unsubscribe) | Faded grey |
+| `replied_objection` | Prospect replied with concerns or a clear no — sequence stops, you handle | Amber |
+| `complete` | All 4 steps sent, no reply received | Green |
+| `archived` | Permanently stopped — by you, after an unsubscribe or hard bounce, or when the subscription was cancelled | Grey |
 
-## Filter chips
+## Filter chips and search
 
-Filter the table by status. Default is **Active** (hides archived to reduce noise). Other chips — Pending approval / Replied / Complete / Archived.
+Filter the table with the chips: **Active** (approved + active — the default), **Pending**, **Replied** (needs review, positive, objection), **Paused**, **Archived** (archived + complete) and **All**.
 
-Active chip + sort persist in the URL — you can bookmark filter views.
+The search box filters by company, contact or template name. The selected chip and sort live in the URL, so you can bookmark a view.
 
 ## Sorting
 
-Click any sortable column header. Sort state lives in the URL (`?sort=last_sent_at:desc`).
+Click a sortable column header (Company, Template, Last sent, Status). Sorting by Status puts replies that need review at the top.
+
+## Bulk actions
+
+Tick pending rows (or the header checkbox, which selects every pending row the current chip and search show) and a bar appears:
+
+- **Approve selected (N)** — see [Approving & sending](/sales-outreach/using-the-product/approving-sequences#approving-in-bulk)
+- **Reassign to template…** + **Reassign & regenerate** — moves the selected prospects onto another sequence template and re-renders their drafts (your edits to those drafts are discarded). Works on AI-written drafts too, as long as they haven't been approved.
 
 ## The detail drawer
 
-Click any row → 640px slide-in panel. Shows:
+Click any row → slide-in panel. Shows:
 
-- All 4 steps with subject, body, angle, delay — the subject and body of any unsent step can be edited here (see [Approving & sending](/sales-outreach/using-the-product/approving-sequences#editing-a-draft))
-- Send timestamps per step
-- The full reply text (if replied)
+- All 4 steps with subject, body and angle, plus each step's wait (*"Wait 4 days after the previous email · Planned day 8"*) — the subject and body of any unsent step can be edited here (see [Approving & sending](/sales-outreach/using-the-product/approving-sequences#editing-a-draft))
+- Send timestamps per step, and whether a step is held by the daily limit
+- The prospect's replies, with the AI's label and confidence, and buttons to change the label (see [Replies & classification](/sales-outreach/using-the-product/replies#changing-a-label))
+- **Pause**, **Resume**, **Archive**, and **Regenerate from template** where they apply
 - Failed-step error messages with **Retry** buttons
 
 Press Escape or click outside to close.
 
 ## Failed steps
 
-If an individual step send fails after 5 retries (transient Gmail/Microsoft 5xx errors are retried automatically with backoffs at 30s → 1m → 2m → 4m), the step is marked `failed` and shows:
+If an individual step send fails after its automatic retries (transient Gmail/Microsoft errors are retried with growing back-offs), the step is marked `failed` and shows:
 
 - Red border on the step card
 - The actual provider error message (e.g. *"Daily user-quota exceeded"*)
 - A **Retry** button that re-queues the step
 
+A failed send doesn't use up one of the day's ~50 sends.
+
 <Callout type="note" title="Common failure causes">
 - **Token expired** — reconnect the email provider
-- **Recipient bounced** — check the address; repeat bounces put the address on Tenlo's global abuse list
+- **Mailing address missing** — add it in Settings → Account
 - **Quota hit** — wait until the daily counter resets
 </Callout>
+
+Bounces show up differently: a bounce notice arrives as a reply, the drawer labels it **bounced**, the sequence is archived, and the address goes on your do-not-contact list. See [Replies & classification](/sales-outreach/using-the-product/replies#bounces).

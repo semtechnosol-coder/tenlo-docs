@@ -1,12 +1,38 @@
 ---
 title: Changelog
 description: What changed and when in the Reputation AI manual
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 # Changelog.
 
 Manual changes by section, newest first.
+
+---
+
+## 2026-12-10
+
+**New in the product, now documented:**
+
+- **Older reviews are held, not answered** (shipped 2026-12-10). On a first sync Tenlo no longer drafts and auto-posts replies to your review history. A review you already answered on Google is recorded as answered and never gets a second reply. Tenlo also refuses to post over a reply you add on Google later. Unanswered reviews more than 14 days old wait in a new **Older reviews** card on the Reviews tab, where **Draft replies** drafts up to 200 at a time, lowest stars first, into your approval queue (never auto-posted), and **Dismiss** closes them. The first Google sync reads up to 500 reviews per location. See [The Reviews tab](/reputation-ai/using-the-product/reviews-tab#older-reviews).
+- **Google's moderation of your replies** (shipped 2026-11-06). An approved Google reply now shows **Awaiting Google**, **Approved by Google**, **Rejected by Google** or **Google status unknown** instead of a plain "posted". A rejected reply gets an alert, an Inbox item, and a panel to revise it (**Suggest a revision**, **Save & resubmit**). The monthly report counts Google's verdicts. See [After you approve a Google reply](/reputation-ai/using-the-product/reviews-tab#after-you-approve-a-google-reply).
+- **Review insights** *(Pro, shipped 2026-10-30)*: recurring themes in your reviews, the reviews behind each count, and suggested next steps you can add to the recovery board. Optional weekly summary alert, and a **Recurring themes** block in the monthly report. New page: [Review insights](/reputation-ai/using-the-product/insights).
+- **Trust Audit** *(Pro)* now has its own page: [Trust Audit](/reputation-ai/using-the-product/trust-audit), including **Generate this month** for a month-to-date audit.
+- **CSV import problems, row by row** (shipped 2026-11-02), with **↓ Download rows to fix** and **Why did this fail?** to ask the support assistant. See [Campaigns](/reputation-ai/using-the-product/campaigns#adding-contacts).
+- **Notifications** lists only the events you can receive, adds **Google rejected a review reply** and the opt-in **Weekly review insights summary**. See [Notifications](/reputation-ai/using-the-product/notifications).
+- **Reports** can be downloaded as a PDF from the Reports page.
+
+**Corrected:**
+
+- New reviews are fetched **every hour**, not once a day at 09:00 UTC.
+- Quick start steps 6 and 8: campaigns have no **Draft → Active** switch and no **Send test** button for review requests (the drawer's **Send test request** only tests the webhook). You test by adding yourself as a contact, and go live by adding real customers.
+- Routing: auto-post needs a sentiment score of **8 or more out of 10** (the page said "4+"), Google only. Reviews mentioning a refund, contract, pricing or cancelling always go to you. There is a fourth toggle, **Legal keyword escalation**. **Only auto-post during business hours** needs a saved time zone. The legal keyword list is longer than shown and matches whole words.
+- The **Urgent** filter shows reviews classified as negative plus legal-flagged ones, not "1–3★". **Responded** includes reviews answered on Google outside Tenlo. The composer's tone, length, **Skip** and **Add to recovery** controls, CSV export and keyboard shortcuts are now described.
+- A blank sign-off signs with your owner display name if set, otherwise "— The [Business name] Team".
+- Settings reference: the Account card has no owner display name field. It does have **Search category**, **Download QR code** and your plan. The logo is its own card. The status strip is a per-platform sync status line.
+- Signing in opens your **Inbox**. The login page also accepts the code from the email if the link doesn't work.
+- Service recovery: tasks are added with the **Add a task** box and **Add**, and scripts are drafted under **Draft a follow-up**. Removed a claim about saving script templates, which the board doesn't offer.
+- Notifications: the **Negative review awaiting response** row exists in the grid, but Tenlo doesn't currently send that alert. The page no longer says it does.
 
 ---
 

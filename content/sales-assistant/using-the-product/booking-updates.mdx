@@ -1,0 +1,66 @@
+---
+title: Booking updates
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Booking updates.
+
+Tenlo needs to know when a lead books, so the lead is marked booked, your CRM deal moves forward and [follow-ups](/sales-assistant/using-the-product/follow-ups) stop. **Settings → Sales Assistant → Booking updates** shows how Tenlo learns about bookings. There are four ways.
+
+| Source | What it does |
+|---|---|
+| **Calendly** | Bookings and cancellations arrive automatically once [Calendly is connected](/sales-assistant/using-the-product/calendly). |
+| **Booking webhook** | For bookings made in another system (a CRM, Zapier or Make). That system tells Tenlo about each booking. |
+| **Calendar** | A read-only Google Calendar or Microsoft 365 calendar that Tenlo checks for events with the lead. |
+| **Mark booked** | You record it yourself, on the lead's follow-up under **History** in the Follow-ups tab. |
+
+Every booking, from any source, appears in **Meetings Booked**.
+
+## Automatic sources
+
+Calendly and the booking webhook count as **automatic**: every booking reaches Tenlo without a person. With one of them on, follow-ups stop on their own when a lead books. Without one, you tick **I've confirmed this person hasn't booked** before each follow-up email goes out, and [automatic sending](/sales-assistant/using-the-product/follow-ups#sending-clean-drafts-automatically) of follow-up emails stays off.
+
+## Booking webhook
+
+Click **Turn on booking webhook**. Tenlo shows a secret once: copy it then, because it isn't shown again. **Rotate secret** replaces it (the old one stops working immediately) and **Turn off** switches the webhook off. The card shows when the last booking arrived.
+
+Your system sends a `POST` to the URL shown on the card, with:
+
+- `x-tenlo-timestamp` — the current time in Unix seconds,
+- `x-tenlo-signature` — the hex HMAC-SHA256 of `<timestamp>.<raw body>`, using your secret.
+
+Requests more than 5 minutes old are refused.
+
+```json
+{
+  "event": "booking.created",
+  "external_id": "your appointment id",
+  "email": "lead@example.com",
+  "scheduled_at": "2026-10-07T15:00:00Z",
+  "title": "Showing"
+}
+```
+
+| Field | Notes |
+|---|---|
+| `event` | `booking.created` or `booking.canceled` |
+| `external_id` | Your own ID for the appointment. Sending the same one again updates it rather than adding a second booking. |
+| `email`, `phone` or `lead_id` | At least one, to find the lead. Tenlo tries the lead ID, then email, then phone. |
+| `scheduled_at` | Required for `booking.created`. ISO 8601 with a time zone. |
+| `title` | Optional. Shown as the meeting name. |
+
+A booking that matches no lead is accepted and ignored. A `booking.canceled` marks the booking canceled and returns the lead to its score status.
+
+## Calendar
+
+Click **Connect Google Calendar** or **Connect Microsoft 365**. Only one calendar can be connected at a time.
+
+Before each follow-up, Tenlo looks for an event created after the chat that has the lead as an attendee, or their email or phone number in the title, description or location. A match records a booking.
+
+<Callout type="note" title="A calendar is a signal, not an automatic source">
+Not finding the lead on your calendar doesn't prove they haven't booked, so a connected calendar doesn't remove the **I've confirmed this person hasn't booked** check.
+</Callout>
+
+Disconnecting the calendar, or switching to the other provider, removes the bookings Tenlo found on it from your leads. If Tenlo loses access (for example, you revoke it in your Google or Microsoft account), you get an alert with a date to reconnect by. After that date, the bookings it found are removed and the connection is deleted.

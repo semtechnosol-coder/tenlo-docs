@@ -1,0 +1,77 @@
+---
+title: Email channel
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Email channel.
+
+The chatbot can answer your support email as well as your website chat. Your mailbox (for example `support@yourcompany.com`) forwards a copy of each email to an address Tenlo gives you. The chatbot reads it, answers from the same knowledge base, and replies **from your mailbox address**. Your own copy of every email stays in your inbox, and every AI reply is copied (BCC) to the mailbox so your team sees it.
+
+Set it up in **Settings → Support Chatbot → Email channel**.
+
+## Setting up a mailbox
+
+1. Click **Add mailbox** and enter the **Mailbox address** and a **Display name** (the name replies are sent under). It starts in **Shadow** mode.
+2. Copy the **forwarding address** shown on the mailbox.
+3. At your email host, add that address as an **extra** forward on the mailbox. Keep delivering to your own inbox as well.
+4. Click **Send verification email**. It goes to your mailbox, comes back through the forward, and marks the mailbox **Forwarding verified**. Until then the address isn't reserved for you and the mailbox can't go live.
+5. Replies are sent from your mailbox's domain, so the domain has to be verified with Tenlo for sending. **Check setup** re-checks it and shows **Domain verified** when it's ready. Contact [support@tenloai.com](mailto:support@tenloai.com) to get this done.
+
+Each mailbox shows when it **last received** an email. **Remove** deletes the mailbox from Tenlo; nothing changes at your email host.
+
+## Modes
+
+| Mode | What happens |
+|---|---|
+| **Off** | Emails are received but nothing is drafted or sent. |
+| **Shadow (drafts only, nothing sent)** | The chatbot writes the reply it would send and stores it, and every email opens a ticket with that draft as a **Suggested reply (not sent)**. Your team answers from the ticket. Nobody is emailed by the AI. |
+| **Live (AI replies)** | The chatbot replies by itself to the emails it can answer, and hands the rest to your team. |
+
+Start in Shadow and compare the drafts with what your team would have said. **Live mode is switched on by Tenlo** once your forwarding and domain are verified; ask [support@tenloai.com](mailto:support@tenloai.com) when you're ready.
+
+<Callout type="note" title="Drafts are not answers">
+A Shadow draft was never sent, so it doesn't count as answered by the chatbot in Overview or Outcomes.
+</Callout>
+
+## Which emails the chatbot answers
+
+Before answering, the chatbot sorts each email:
+
+- **Never answered, no conversation opened**: automatic replies (out-of-office), bounces, mailing lists and newsletters, automatic DMARC and TLS reports, Tenlo's own alert emails, and anything matching your **Ignored emails** list (below).
+- **Never answered**: senders on your do-not-contact list. An email asking to stop is honoured.
+- **Handed to your team**: the sender asked for a person, a billing or account question, a complaint, a request the chatbot isn't sure about, a question the knowledge base can't answer, or a sender whose email couldn't be verified as genuine. A sales enquiry is handed over as a **Lead**.
+- **Answered**: a support question the knowledge base covers.
+
+Emails from your own team are never treated as customer email. Once your team has replied on a thread, or it has been handed over, the AI stays out of it.
+
+When someone copied on a handed-over thread replies, their email joins the same thread with a note naming the sender. On a thread the chatbot is still answering, their reply opens its own conversation, so nobody sees an earlier conversation they weren't part of.
+
+Long replies that would be cut off end on a complete sentence, followed by *Reply to this email if you would like more detail on any part.*
+
+## Ignored emails
+
+Some mail that reaches your support mailbox isn't a support request or a lead: system notices, supplier newsletters, billing receipts. Add it to the mailbox's **Ignored emails** list and the chatbot skips it: no reply, no conversation, no alert. It still arrives in your own inbox.
+
+A rule can match:
+
+- **From this address**
+- **From anyone at this domain** (subdomains included; personal email providers such as Gmail can't be used as a domain rule)
+- **With these words in the subject**
+
+Each rule shows how many emails it skipped in the last 30 days. Remove one with **Stop skipping**. You can also open an email conversation and choose **Ignore emails like this** to add *Only that address* or *Anyone at that domain* in one step.
+
+Threads made up only of skipped email move out of the main Conversations list to the **Ignored** filter and out of your counts. Removing the rule brings them back.
+
+## Answer subscribers only
+
+Off by default. When on, the chatbot only answers people on the mailbox's list of addresses. Anyone else gets no reply and no alert, and their email is kept under the **Non-subscriber** filter in Conversations for 90 days. Use **Edit the list** to paste addresses, one per line, up to 5,000. Matching is on the exact address.
+
+## Sending with your own key
+
+If you'd rather replies go out through your own Resend account, add a **send-only key restricted to the mailbox's domain**. Click **Send test email** to prove it works; the mailbox shows **Untested**, **Working** or **Sending is broken**. If the key stops working, emails are handed to your team instead of being sent another way. **Remove key** goes back to sending through Tenlo.
+
+## Where email shows up
+
+Email threads appear in **Conversations** with the source *Email*, alongside chats. The Overview's **Email** row and the Outcomes **Email** channel count them separately from chat. Replies your team sends from a ticket go out from the mailbox address. See [Support tickets](/support-chatbot/using-the-product/tickets).

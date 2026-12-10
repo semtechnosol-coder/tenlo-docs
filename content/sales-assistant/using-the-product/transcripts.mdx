@@ -1,6 +1,6 @@
 ---
 title: Reading conversation transcripts
-lastUpdated: 2026-10-14
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -11,9 +11,13 @@ Most leads link to a full conversation transcript so you can see exactly how the
 
 ## Opening a transcript
 
-**Recent Leads card → click any lead row → transcript modal opens.** The modal renders every visitor message and every bot response in order, with timestamps.
+**Recent Leads → View conversation →** opens the **Conversation transcript**. At the top are the lead's score and reasoning, and the **Met criteria** and **Missed criteria** lists from scoring. Below them, every visitor message and every assistant reply in order, with timestamps.
 
-Contact capture isn't separately flagged — you'll see it implicitly as the point in the conversation where the visitor gave their name and email.
+Contact capture isn't separately flagged — you'll see it implicitly as the point in the conversation where the visitor gave their email or phone number.
+
+## Marking a reply wrong
+
+Under each assistant reply is an **Answer was wrong** button. Click it, optionally say what was wrong, and **Send to Knowledge fixes**. The reply becomes a proposal in the [Knowledge Fixes](/sales-assistant/using-the-product/knowledge-fixes) tab, where you correct the knowledge base entry behind it. Nothing changes until you approve the fix.
 
 ## What you don't see
 
@@ -22,12 +26,12 @@ Contact capture isn't separately flagged — you'll see it implicitly as the poi
 
 ## Visitors who ask for a person
 
-If a visitor asks to speak to a human, the assistant asks for an email or phone number if it doesn't have one, and tells them it has passed their request to your team. It doesn't promise when you'll respond. **You get an alert** (email, plus Slack or Teams if connected) with what they asked and the full transcript, once per conversation. See [What happens if a visitor asks to talk to a person?](/sales-assistant/reference/faq#what-happens-if-a-visitor-asks-to-talk-to-a-person).
+If a visitor asks to speak to a human, the assistant asks for an email or phone number if it doesn't have one, and tells them it has passed their request to your team. It doesn't promise when you'll respond. **You get an alert** (email, plus Slack or Teams if connected) with what they asked and the full transcript, once per conversation, and the request appears in your Inbox until someone marks it done. See [Handoffs to your team](/sales-assistant/using-the-product/handoffs).
 
 ## Why this is useful
 
 - **Diagnose bad scores.** If a "hot" lead seems wrong, read the transcript. Usually: the visitor exaggerated, or your ICP needs tightening.
-- **Improve your KB.** If the bot punted on questions you'd want answered, those are the next entries to add — see [Knowledge base](/sales-assistant/using-the-product/knowledge-base).
+- **Improve your KB.** If the bot punted on questions you'd want answered, those are the next entries to add — see [Knowledge base](/sales-assistant/using-the-product/knowledge-base). Questions that come up in several chats also appear in Knowledge Fixes on their own.
 
 ## Transcript privacy
 

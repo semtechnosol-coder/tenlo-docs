@@ -1,0 +1,63 @@
+---
+title: Knowledge fixes & test chat
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Knowledge fixes & test chat.
+
+Two tabs on the Sales Assistant dashboard help you find and fix gaps in what the assistant knows: **Knowledge Fixes**, which collects questions it kept missing and replies you marked wrong, and **Test chat**, where you talk to it as a visitor would.
+
+## Knowledge Fixes
+
+Each item in **Knowledge Fixes** is a proposed change to your knowledge base. It comes from one of two places:
+
+- **Not in your knowledge base** — visitors asked the same thing in several chats and your knowledge base had nothing, or only something loosely related. Tenlo checks for these every hour and opens a proposal once a question shows up in at least two chats. You write the answer you want the assistant to give.
+- **Answer marked wrong** — you clicked **Answer was wrong** under an assistant reply (Recent Leads → open a lead's conversation). You can add a note on what was wrong. The draft starts from the knowledge base entry the reply leaned on, so you can correct it, or write a new one.
+
+<Callout type="note" title="Nothing changes until you approve">
+Proposals never edit your knowledge base on their own. There is no AI draft: you write or correct the entry.
+</Callout>
+
+### Reviewing a proposal
+
+Open a proposal to see the evidence (the visitor questions and what the assistant said), then:
+
+- **Save draft** — keep your edits for later.
+- **Try this draft** — estimates whether the visitors' questions would find your entry, without changing anything.
+- **Approve & add to knowledge base** (or **Approve & update entry**) — writes the entry. If the entry was edited elsewhere since you started, Tenlo asks you to check it again first.
+- **Reject** — closes it with your knowledge base unchanged. **Reopen** brings it back.
+
+After approval, Tenlo asks the evidence questions again and shows whether the entry now comes back: for every question, some of them, or none. If none, try wording the title the way visitors did. Saved tests that could be affected are rerun and shown before and after.
+
+If a fix made things worse, **Put the entry back the way it was before this fix** (or **Remove the entry this fix added**) rolls it back.
+
+## Test chat
+
+**Test chat** lets you chat with your assistant as a visitor. It uses your saved settings, knowledge base and calendar, the same way as the widget. Nothing is saved: no leads, alerts, follow-ups, bookings or CRM updates, and test chats don't count in your reports or Knowledge Fixes. The chat stays in the browser tab until you click **New conversation**.
+
+Under each reply, **Sources & decisions** shows what it was built from:
+
+- the knowledge base matches, their scores and which ones went into the reply,
+- whether your Products & services, website snapshot, ICP and booking link were used,
+- what the reply would have done for a real visitor: a handoff, contact details captured, the booking link shown,
+- anything to **Check before visitors see this**, such as a price that isn't in your information or a timing promise your team hasn't agreed to.
+
+**Score this conversation** scores the test chat the same way real leads are scored, without creating a lead.
+
+### Saved tests
+
+**Save as test** keeps a test chat so you can replay it after you change your settings or knowledge base. Set the checks a good answer should pass:
+
+- words the final reply must mention, or that no reply may say,
+- passes the request to the team (handoff), yes or no,
+- final reply offers the booking link, yes or no,
+- final question is answered from the knowledge base, yes or no,
+- no prices, timing promises or times that aren't in your information.
+
+**Run all** replays every saved test. A test passes when every check holds. Emails and phone numbers are replaced with placeholders when a test is saved.
+
+<Callout type="tip" title="Saved tests only cover what you saved">
+They can't show how every visitor's answer changed, but they catch the questions you never want the assistant to get wrong.
+</Callout>

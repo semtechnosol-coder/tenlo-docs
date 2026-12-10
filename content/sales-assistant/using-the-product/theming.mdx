@@ -1,69 +1,65 @@
 ---
 title: Theming & branding
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
 # Theming & branding.
 
-The widget bubble can match your brand colour, and you can swap the bubble/avatar glyphs.
+The widget's colour, icons and header subtitle are set in **Settings → Sales Assistant → Appearance**. A live preview beside the fields shows the bubble and an open chat as you change them. Click **Save appearance** to keep your changes.
 
-## Setting the primary colour
-
-Two ways, in priority order:
-
-**1. From the dashboard *(recommended)*.** Settings → Sales Assistant → **Embed your widget** card → Widget color picker. The picker updates state immediately; scroll down and click **Save configuration** in the Widget configuration card to persist.
-
-<Callout type="warn" title="The live widget doesn't update automatically">
-The new color updates the embed snippet displayed in the Embed your widget card — but the **live widget on your site does not change automatically**. The widget reads the colour from its `data-primary-color` script-tag attribute at install time, not from your dashboard config, so you must copy the updated snippet and re-paste it on every page where the widget is installed for the new colour to take effect. *(Roadmap: live colour updates without re-install.)*
+<Callout type="tip" title="No re-install needed">
+Saved changes reach your installed widget within a few minutes. You don't need to change the embed code on your site.
 </Callout>
 
-**2. Per-embed override.** Add a `data-primary-color` attribute to a specific embed snippet. This wins over the dashboard setting for that particular installation.
+## The Appearance card
+
+| Field | Default | What it does |
+|---|---|---|
+| **Widget colour** | `#0D2D6B` (deep navy) | Used for the chat bubble, the chat window header and your visitors' messages. **Reset** goes back to the default. |
+| **Bubble icon** | 💬 | The closed floating bubble. An emoji (up to 16 characters), or **↑ Upload image**. |
+| **Chat avatar** | 🤖 | Shown in the chat window header. An emoji, or an uploaded image. |
+| **Header subtitle** | ● Online | The line under your company name in the header. Up to 60 characters. |
+| **Show "Powered by tenloai.com"** | On | Turn it off to white-label the widget. |
+
+Uploaded images can be PNG, JPG or WebP and are cropped to a square. **Remove image** goes back to the emoji.
+
+## What the colour applies to
+
+- The 56px bubble background
+- Chat header
+- Visitor message bubbles
+- Booking-card button
+- Send button
+- Focus ring
+
+The assistant's reply bubbles and the message box stay in neutral tones for readability. When your colour is light, text on it switches to dark automatically so it stays readable. Hover states brighten automatically.
+
+## Per-embed overrides
+
+Two optional attributes on the script tag change one installation without touching your saved settings:
+
+- **`data-primary-color`** overrides the Appearance colour for that embed. Use it when the same widget runs on two sites with different palettes. It must be **6-digit hex** (`#FF6B35`). 3-digit hex and colour names are ignored, and the widget uses your Appearance colour.
+- **`data-title`** replaces the header's "*Company* — Sales" text, up to 60 characters.
 
 ```html
 <script
   src="https://app.tenloai.com/chat-widget.js"
   data-business-id="YOUR-BUSINESS-ID"
   data-primary-color="#FF6B35"
+  data-title="Ask our team"
 ></script>
 ```
 
-## What the colour applies to
+<Callout type="note" title="Snippets from before September 2026">
+Older embed snippets included `data-primary-color`, which now overrides Appearance. If a colour change doesn't show on your site, remove that attribute from the snippet.
+</Callout>
 
-- The 56px bubble background
-- Chat header
-- User message bubbles
-- Booking-card button
-- Send button
-- Focus ring
-
-The bot's response bubbles and chat input stay in neutral tones for readability.
-
-## Colour format
-
-- Must be **6-digit hex** (`#0D2D6B`, `#FF6B35`, `#0066cc`)
-- 3-digit hex (`#abc`) is not supported — use full 6-digit
-- Invalid values silently fall back to default `#0D2D6B`
-- Hover states automatically brighten via CSS filter — no need to set hover separately
-
-## Bubble and avatar emoji
-
-**Settings → Sales Assistant → Widget configuration** lets you set two glyphs:
-
-| Field | Default | Where shown |
-|---|---|---|
-| Bubble icon | 💬 | The closed floating bubble |
-| Chat avatar | 🤖 | Next to the bot in the chat-window header |
-
-Each accepts a short emoji or 1–16 characters. Save with **Save configuration**.
-
-## What's not yet customizable
+## What's not customizable
 
 - **Bubble position** — always bottom-right, 24px offset
 - **Bubble size** — always 56px round
 - **Chat window size** — 360×520px on desktop; on phones it opens full-screen
 - **Font** — system defaults
 - **Booking-card layout**
-
-These are roadmap items.

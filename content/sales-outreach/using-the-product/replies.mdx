@@ -1,6 +1,6 @@
 ---
 title: Replies & classification
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -13,39 +13,56 @@ When a prospect replies to any email in your sequence, here's what happens.
 
 | Provider | Mechanism |
 |---|---|
-| Gmail | Pub/Sub push notification fires within seconds |
-| Microsoft 365 | Graph webhook fires within seconds (renewed daily) |
+| Gmail | Tenlo checks your inbox **and Spam folder** about every 10 minutes for replies from the last few days |
+| Microsoft 365 | Microsoft notifies Tenlo as a reply arrives (the subscription is renewed daily) |
 
-In both cases, the system fetches the new message, strips quoted text and signatures, and matches it to the originating sequence via thread ID.
+In both cases, the system fetches the new message, strips quoted text and signatures, and matches it to the originating sequence via the email thread.
 
 ## Classification
 
-The AI reads the reply and classifies it as one of four buckets:
+The AI reads the reply and labels it:
 
-| Classification | Behaviour |
+| Label | Behaviour |
 |---|---|
 | **positive** | Sequence pauses. Status → `replied_positive`. CRM deal synced (HubSpot or Pipedrive, if connected). |
 | **objection** | Sequence pauses. Status → `replied_objection`. You handle the response — the system doesn't auto-reply. |
-| **unsubscribe** | Address added to your suppression list. Sequence archived. |
+| **declined** | A clear "not interested". Sequence stops (status `replied_objection`) and the address goes on your [do-not-contact list](/sales-outreach/compliance#the-do-not-contact-list) as *Declined*, so a later import doesn't email them again. |
+| **unsubscribe** | Address added to your do-not-contact list. Sequence archived. If you've connected HubSpot or Pipedrive, the opt-out is written back to the contact there. |
 | **out_of_office** | Logged but **sequence continues** — the OOO isn't a real engagement. |
 
-If the AI isn't confident about a reply, it's held as **needs review** and the sequence pauses until you look at it.
+### Replies the AI isn't sure about
 
-<Callout type="note" title="No alert on positive replies">
-A positive reply doesn't send a notification. Check the Sequences table (or your inbox) for new replies. The only Sales Outreach notifications are the [usage warnings](/sales-outreach/using-the-product/notifications) at 80% and 95% of your monthly cap.
+If the AI isn't confident about a reply, it's held as **needs review**: the sequence pauses, nothing is sent to your CRM, and the row shows **Review reply** in the Next column. Open the sequence and pick the right label (see below). An unsubscribe request is always honoured, however confident the AI is.
+
+### Bounces
+
+A bounce notice from the recipient's mail server arrives like a reply. Tenlo recognises it instead of sending it to the AI:
+
+- **Bounced** (the address doesn't exist or permanently refuses mail): the remaining steps are cancelled, the sequence is archived, and the address goes on your do-not-contact list as *Hard bounce*.
+- **Delivery delayed** (a temporary problem, like a full mailbox): shown on the sequence, nothing else changes.
+
+## Where you'll see replies
+
+- **The Sequences table** — the Status chip and Next column change, and the **Replied** filter chip collects them.
+- **Your Inbox** — positive replies, objections and replies that need review show under the **Sales** filter in the dashboard Inbox, with a link straight to the sequence.
+
+<Callout type="note" title="No email alert per reply">
+A reply doesn't send an email or Slack notification — use the Inbox or the Sequences table. The only Sales Outreach notifications are the [usage warnings](/sales-outreach/using-the-product/notifications) at 80% and 95% of your monthly cap.
 </Callout>
 
 ## Why classification matters
 
 It's the difference between sending Step 3 to someone who already said *"interested — let's set up a call"* (an embarrassing mistake) and continuing to nurture a prospect on holiday.
 
-## What if the AI gets it wrong?
+## Changing a label
 
-Reply classification is high-accuracy but not perfect. You can:
+Open the sequence (click its row). Each reply shows its label and how confident the AI was, with buttons to change it to **Positive**, **Objection**, **Declined** or **Unsubscribe**.
 
-- Manually **pause** the sequence in the UI if you spot a misclassification
-- Use the row menu → **Archive** if the prospect should permanently drop out
-- Email support@tenloai.com if you see systematic errors (Tenlo will review and tune)
+- **Unsubscribe** and **Declined** ask you to confirm first, because they add the address to your do-not-contact list (and Unsubscribe archives the sequence). An unsubscribe can't be undone from here.
+- Changing a **positive** reply to something else doesn't remove a deal already created in HubSpot or Pipedrive — close it there by hand.
+- Bounces can't be relabelled.
+
+To stop a sequence without relabelling, use **Pause** or the row menu → **Archive**. If you see systematic errors, email support@tenloai.com.
 
 ## The "no auto-reply" policy
 

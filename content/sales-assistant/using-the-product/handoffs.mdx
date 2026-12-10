@@ -1,0 +1,63 @@
+---
+title: Handoffs to your team
+lastUpdated: 2026-12-10
+---
+
+import { Callout } from '../../../components/Callout'
+
+# Handoffs to your team.
+
+Some chats need a person. The assistant hands a chat to your team in two cases:
+
+- **The visitor asks for a person.** Talking to someone, a call back, being phoned at a certain time. This always happens, even before the assistant has asked its qualifying questions.
+- **The visitor asks questions your content doesn't cover.** Optional. When the assistant finds nothing (or only a weak match) in your knowledge base, Products & services and website snapshot, it says it doesn't have that detail instead of guessing. You can have it pass those questions to your team.
+
+In both cases the assistant asks for an email or phone number if it doesn't have one, and tells the visitor it has passed their request and contact details to your team. It never promises when they'll hear back, and never says a person is joining the chat. This is not a live chat transfer.
+
+## Settings
+
+**Settings → Sales Assistant → Handoffs to your team**:
+
+| Setting | Options |
+|---|---|
+| **Pass on unanswered questions** | After the first question it can't answer · After 2 questions it can't answer in one chat *(default)* · After 3 · Off |
+| **Visitor asks for a person: assign to** | Nobody (whoever picks it up), or a teammate |
+| **Question it couldn't answer: assign to** | Nobody (whoever picks it up), or a teammate |
+
+A teammate you assign gets their own email for each handoff. If it's assigned to you, there's no second email, because your notification channels already send you every alert. Add teammates under **Settings → Account**.
+
+## The alert
+
+Each handoff sends **one alert per chat**, by email and in Slack or Teams if you've connected them. It shows what the visitor said, the questions your content didn't cover, the page they were on, the contact details they gave and the full transcript. **Reply to the email and it goes straight to the visitor** (when they left an email).
+
+If the visitor adds a way to reach them after the alert went out, for example a phone number, you get one more alert saying so. A correction to details they already gave doesn't send another.
+
+If the visitor says when they'd like to be contacted ("call me after 3"), the alert shows it as their preference. Nobody has confirmed that time with them.
+
+To change where these alerts go, open **Settings → Notifications** and find *Sales Assistant: visitor needs a person*. See [Notifications](/sales-assistant/using-the-product/notifications).
+
+## The handoff page
+
+Every handoff gets its own page, opened from the alert (**Open the request**) or from the Inbox. It keeps two things apart:
+
+- **Alert** — whether your email, Slack or Teams service accepted the alert. Tenlo tries a failed channel again, up to 4 attempts in all, and only the channels that failed. "Accepted" means the service took the message, not that someone read it. If no channel is subscribed, the page says so and links to Notifications.
+- **Who has it** — what your team has done. **I've got this** claims it (Acknowledged). **Mark resolved** closes it, with an optional note on what happened. **Reopen** brings it back. You can reassign it from **Assigned to**.
+
+The page also shows the conversation, the contact details, and the questions your content didn't cover. Repeated gaps also show up in [Knowledge Fixes](/sales-assistant/using-the-product/knowledge-fixes).
+
+## In the Inbox
+
+Open handoffs sit in the **Inbox** under **✉ Sales**, labelled *Asked for a person*. **Acknowledge** claims one; **Done** resolves it, and the undo banner reopens it if you clicked by mistake. **Snooze 24h** hides it for a day.
+
+## Handoff report
+
+**Sales Assistant → Reports → Handoffs** covers the handoffs and knowledge fixes opened in the last 7, 30 or 90 days:
+
+- **Alerts received** — how many handoffs, why, and whether every alert channel accepted them.
+- **Picked up by your team** — acknowledged, resolved, unclaimed for over a day, and the median times.
+- **Your team's effort** — handoffs assigned by hand, and knowledge fixes opened, approved, rejected or rolled back.
+- **Answer quality after fixes** — whether fixed entries are now found when the questions are asked again, and how saved tests changed.
+
+<Callout type="note" title="Counts, not a success rate">
+Only a person marking a handoff resolved counts as resolved. A handoff nobody marked shows under *No recorded outcome*: it may or may not have been handled.
+</Callout>

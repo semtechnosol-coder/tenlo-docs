@@ -1,6 +1,6 @@
 ---
 title: Settings reference
-lastUpdated: 2026-06-14
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -20,6 +20,18 @@ Quick reference for every chatbot setting. They all live in the consolidated **S
 | Advanced retrieval → per-source-type threshold | Optional override of the single threshold with five sliders (FAQ/URL/PDF/DOCX/MD) |
 | Advanced retrieval → log retrievals | On by default. Powers the Retrieval Inspector log. |
 
+## Appearance card *(Settings → Support Chatbot)*
+
+| Field | Notes |
+|---|---|
+| Widget colour | Colour picker with **Reset**. Default `#0D2D6B` |
+| Bubble icon | An emoji, or upload a PNG, JPG or WebP (cropped square) |
+| Chat avatar | Emoji or image next to the chatbot's name in the chat header |
+| Header subtitle | Up to 60 characters, default *"Powered by AI"* |
+| Show "Powered by tenloai.com" | Untick to hide the line |
+
+Changes show in the preview before you click **Save appearance**, and reach your installed widget within a few minutes without changing the embed code. See [Theming & branding](/support-chatbot/using-the-product/theming).
+
 ## Notifications card *(Settings → Support Chatbot)*
 
 | Field | Notes |
@@ -37,6 +49,32 @@ See [Notifications](/support-chatbot/using-the-product/notifications).
 |---|---|
 | Trigger phrases | Pill-tag list. See [Trigger phrases](/support-chatbot/using-the-product/trigger-phrases) |
 
+## Support desk card *(Settings → Support Chatbot)*
+
+| Field | Notes |
+|---|---|
+| Staff addresses | One per line. Email from these addresses counts as a staff reply on tickets |
+| Escalation email | Where the escalate button sends its summary. Blank hides the button |
+| Button label | Up to 40 characters, default *"Escalate"* |
+| Email subject tag | Up to 20 characters, put at the start of escalation emails |
+| GitHub repo | `owner/repo`, for linking tickets to issues |
+| Email people when their request changes status | Off by default |
+| Status page link | Optional |
+
+See [Support tickets](/support-chatbot/using-the-product/tickets#the-support-desk-card).
+
+## Email channel card *(Settings → Support Chatbot)*
+
+| Field | Notes |
+|---|---|
+| Mailboxes | Address, display name, forwarding address, verification status |
+| Mode | Off / Shadow (drafts only, nothing sent) / Live (AI replies). Live is switched on by Tenlo |
+| Answer subscribers only | Off by default, with the list of addresses |
+| Ignored emails | Sender, domain and subject-word rules the chatbot skips |
+| Own sending key | Optional send-only key for your domain |
+
+See [Email channel](/support-chatbot/using-the-product/email-channel).
+
 ## Cross-product settings *(elsewhere in Settings)*
 
 These settings live in other sections of the Settings hub — they apply to every Tenlo product, not just the Support Chatbot.
@@ -44,9 +82,5 @@ These settings live in other sections of the Settings hub — they apply to ever
 | Setting | Where |
 |---|---|
 | Notifications (Slack/Teams/email) | Settings → Notifications |
-| Primary colour | Via `data-primary-color` on embed snippet — see [Theming & branding](/support-chatbot/using-the-product/theming) |
+| Primary colour override | `data-primary-color` on the embed snippet wins over the Appearance card — see [Theming & branding](/support-chatbot/using-the-product/theming) |
 | KB content | Knowledge Base tab — see [FAQs](/support-chatbot/using-the-product/faqs) and [Documents](/support-chatbot/using-the-product/documents) |
-
-<Callout type="note">
-There is no in-dashboard control for the stored brand colour yet — contact support if you'd like it changed without redeploying your snippet.
-</Callout>

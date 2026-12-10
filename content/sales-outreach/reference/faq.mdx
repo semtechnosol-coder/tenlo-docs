@@ -1,6 +1,6 @@
 ---
 title: Frequently asked questions
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 # Frequently asked questions.
@@ -9,11 +9,11 @@ The questions the support inbox sees most often, with the answers we'd give over
 
 ### How long after import before I can approve?
 
-Research takes 30–60 seconds per prospect; sequence generation another 10–30s in AI mode (instant in template mode). Plan ~2 minutes per prospect end-to-end. Bulk imports of 100 prospects typically finish in 5–10 minutes. See [AI research](/sales-outreach/using-the-product/ai-research).
+In AI-written mode, research takes 30–60 seconds per prospect and drafting another 10–30s. Plan ~2 minutes per prospect end-to-end; bulk imports of 100 prospects typically finish in 5–10 minutes. In template mode there's no research or AI writing, so drafts are ready almost straight away. See [AI research](/sales-outreach/using-the-product/ai-research).
 
 ### Can I edit the AI's draft before sending?
 
-Yes. Open the sequence and edit the subject and body of any step that hasn't sent yet — before or after you approve. **Reset to AI draft** puts a step back to what the AI wrote, and while a sequence is still pending approval you can ask the AI to regenerate it. If you want predictable copy across many prospects, set up a [sequence template](/sales-outreach/using-the-product/sequence-templates) you trust.
+Yes. Open the sequence and edit the subject and body of any step that hasn't sent yet — before or after you approve. **Reset to AI draft** puts a step back to its original draft. For a template-based sequence that's still pending, **Regenerate from template** re-renders it from the template's current wording. If you want predictable copy across many prospects, set up a [sequence template](/sales-outreach/using-the-product/sequence-templates) you trust.
 
 ### What's the difference between "approved" and "active"?
 
@@ -21,11 +21,11 @@ Yes. Open the sequence and edit the subject and body of any step that hasn't sen
 
 ### Do delays compound or stack from approval?
 
-They cascade — Step 1 sends immediately on approval, Step 2 fires `delay_days` days *after Step 1 was sent*, Step 3 *after Step 2*, etc. Delays are calendar days, not business days.
+They cascade — Step 1 sends immediately on approval, Step 2 goes its delay in days *after Step 1 was sent*, Step 3 *after Step 2*, etc. With the default delays of 4, 8 and 14 days the emails go out on about day 0, 4, 12 and 26; the sequence drawer shows each step's planned day. Delays are calendar days, not business days.
 
 ### What if my prospect replies after Step 2?
 
-The remaining steps don't send. What happens next depends on how the reply is classified — a positive reply or an objection pauses the sequence, an unsubscribe suppresses the address and archives the sequence, and an out-of-office lets it continue. You take over. See [Replies & classification](/sales-outreach/using-the-product/replies).
+The remaining steps don't send. What happens next depends on how the reply is classified — a positive reply, an objection or a reply the AI isn't sure about pauses the sequence, a decline or an unsubscribe also adds the address to your do-not-contact list (an unsubscribe archives the sequence), and an out-of-office lets it continue. You take over. See [Replies & classification](/sales-outreach/using-the-product/replies).
 
 ### Can I send to multiple contacts at the same company?
 
@@ -33,11 +33,11 @@ Yes — each is a separate prospect with their own sequence. You'll burn 1 cap u
 
 ### Will I look spammy if 5 colleagues all get the same template?
 
-Possible if your template doesn't reference each person's role/personalisation hook. Use `contact.title` and `contact.personalization_hook` in your templates and they'll read differently for each recipient even from the same template.
+Possible if your template doesn't reference each person's role or something specific to them. Put a line per person in a `custom_hook` column of your import file and use `contact.title` and `contact.custom_hook` in your template, and they'll read differently for each recipient. (`contact.personalization_hook` comes from AI research, which template-mode imports skip.)
 
 ### What if my Gmail token expires?
 
-Sequences pause. The dashboard shows a red dot on the Email Provider card. Click **Reconnect** — pending sequences resume on the next worker pass.
+Sends start failing, and the email provider card in **Settings → Integrations** shows a connection problem with a **Reconnect** button. Reconnect, then use **Retry** on any step that failed in the meantime (failed steps show in the sequence drawer).
 
 ### Can I export my replies and prospects?
 
@@ -45,7 +45,7 @@ Not self-serve today. Email support@tenloai.com and Tenlo will prepare an export
 
 ### How much does this cost beyond $125/mo?
 
-Nothing for normal use. AI calls (research, generation, classification) and CRM sync are included, and emails send from your own connected mailbox. If you need more throughput than one mailbox allows, email hello@tenloai.com about dedicated mailboxes.
+Nothing for normal use, apart from sales tax where it applies. AI calls (research, generation, classification), address checks and CRM sync are included, and emails send from your own connected mailbox. If you need more throughput than one mailbox allows, email hello@tenloai.com about dedicated mailboxes.
 
 ### Will Tenlo train AI on my data?
 
@@ -57,7 +57,7 @@ No — this is for B2B cold outreach only. Transactional should go through your 
 
 ### What happens to my data if I cancel?
 
-Provider tokens are nulled immediately. Your data is deleted 90 days after cancellation; if you want a copy before then, email support@tenloai.com and ask for an export. Deletion-on-request is available at any time — email support@tenloai.com. Full mechanics in [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-cancel-your-subscription).
+When the cancellation takes effect your Gmail or Microsoft 365 connection is removed and running sequences are archived. Your data is deleted 90 days after cancellation; if you want a copy before then, email support@tenloai.com and ask for an export. Deletion-on-request is available at any time — email support@tenloai.com. Full mechanics in [CASL, suppressions & data handling](/sales-outreach/compliance#what-happens-when-you-cancel-your-subscription).
 
 ### How does this differ from the Sales Assistant (P05)?
 

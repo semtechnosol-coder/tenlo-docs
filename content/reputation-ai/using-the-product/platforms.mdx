@@ -1,6 +1,6 @@
 ---
 title: Connecting review platforms
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Steps, Step } from '../../../components/Step'
@@ -12,7 +12,7 @@ Reputation AI currently supports two review sources. Connect each one separately
 
 ## Google Business Profile — full support
 
-**What you get:** Review-request links open the real Google review form. Reviews flow into your dashboard. Approved replies post back to Google for you (**Approve & post**), and eligible positive replies can auto-post. The aggregate Google and Facebook rating appears on the Rating Improvement Card.
+**What you get:** Review-request links open the real Google review form. Reviews flow into your dashboard. Approved replies post back to Google for you (**Approve & post**), and eligible positive replies can auto-post. Google moderates every owner reply before it goes public; Tenlo shows Google's verdict on each one (see [After you approve a Google reply](/reputation-ai/using-the-product/reviews-tab#after-you-approve-a-google-reply)). The aggregate Google and Facebook rating appears on the Rating Improvement Card.
 
 **What you need:** A Google account that owns or manages your Google Business Profile — the same account you used to claim or verify the business.
 
@@ -34,7 +34,9 @@ Sign in with the Google account that owns or manages the listing — the one you
 
 After connecting, click **Look up**. If your account manages one listing, Tenlo fills the Location ID in automatically. If you manage multiple listings, a dropdown appears — select the correct one. If the lookup fails, find the ID manually: open [business.google.com/locations](https://business.google.com/locations), click into your listing, and copy the long number from the URL.
 
-Once your Location ID is saved, Tenlo immediately begins importing your existing reviews in the background — they typically appear within a minute or two.
+Once your Location ID is saved, Tenlo immediately begins importing your existing reviews in the background (up to your 500 most recent) — they typically appear within a minute or two. After that, Tenlo checks for new reviews every hour.
+
+Tenlo doesn't answer your history on its own. Reviews you've already replied to on Google are recorded as answered and never get a second reply. Unanswered reviews more than 14 days old wait in the **Older reviews** card on the Reviews tab for you to draft or dismiss. See [The Reviews tab](/reputation-ai/using-the-product/reviews-tab#older-reviews).
 </Step>
 
 <Step n={3} title="Add your Google review link" path="Settings → Reputation AI">
@@ -75,7 +77,9 @@ If reviews don't appear within an hour, open your review link in an incognito wi
 
 **Replying:** Tenlo drafts a reply in your brand voice, but replies to Facebook reviews are **never posted automatically**. Once you're happy with the draft, click **Approve & copy**, then paste the reply into Facebook yourself.
 
-**How to connect:** Settings → Connect Facebook. Sign in with your Facebook account, select your Business Page when prompted.
+Facebook doesn't share your Page's replies with Tenlo, so Tenlo can't tell whether you've already answered a recommendation. Recommendations more than 14 days old when Tenlo first sees them wait in the **Older reviews** card rather than getting a draft.
+
+**How to connect:** **Settings → Reputation AI → Connect Facebook Page**. Sign in with your Facebook account, select your Business Page when prompted.
 
 ---
 

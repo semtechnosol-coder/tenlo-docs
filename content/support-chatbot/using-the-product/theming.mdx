@@ -1,17 +1,33 @@
 ---
 title: Theming & branding
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
 
-# Theming & branding *(power user)*.
+# Theming & branding.
 
-The widget bubble and chat window can match your brand colour.
+The widget can match your brand. Most of it is set in the dashboard; a few placement options go on the embed snippet.
 
-## Setting the primary colour
+## The Appearance card
 
-Today, the colour is set via your embed snippet. Add a `data-primary-color` attribute:
+**Settings → Support Chatbot → Appearance**:
+
+| Setting | What it changes |
+|---|---|
+| **Widget colour** | The bubble, the chat header, the visitor's message bubbles and the send button. **Reset** returns to the default, `#0D2D6B`. |
+| **Bubble icon** | An emoji, or your own PNG, JPG or WebP image, cropped to a square |
+| **Chat avatar** | An emoji or image shown next to the chatbot's name at the top of the chat window |
+| **Header subtitle** | The line under the chatbot's name, up to 60 characters. Default *"Powered by AI"*. |
+| **Show "Powered by tenloai.com"** | Untick to remove the line from the chat |
+
+The preview updates as you change things. Click **Save appearance**: your installed widget picks up the change within a few minutes, with no change to your embed code.
+
+The bot's replies, the chat input and the rest of the window stay in neutral tones for readability. The chatbot's name, shown in the header, is set on the **General** card.
+
+## Overriding the colour on one site
+
+A `data-primary-color` attribute on the embed snippet wins over the Appearance card, which is useful if the same chatbot sits on two sites with different brands:
 
 ```html
 <script
@@ -22,38 +38,21 @@ Today, the colour is set via your embed snippet. Add a `data-primary-color` attr
 ></script>
 ```
 
-## Where the colour applies
+- It must be a 6-digit hex value (`#0D2D6B`, `#FF6B35`, `#0066cc`)
+- 3-digit hex (`#abc`) is **not** supported
+- An invalid value is ignored and the Appearance colour is used instead
 
-- Bubble background (the floating button)
-- Chat window header bar
-- User message bubbles (the visitor's messages)
-- Send button
+## Placement
 
-The bot's responses, the chat input, and the rest of the chrome stay in neutral tones for readability.
+| Attribute | What it does |
+|---|---|
+| `data-position="left"` | Puts the bubble and chat window bottom-left. The default is bottom-right. |
+| `data-launcher="none"` | Hides the bubble, for sites that open the chat from their own button. See [Embedding the widget](/support-chatbot/using-the-product/embed#opening-the-chat-from-your-own-button). |
 
-## Colour format
+## What's fixed
 
-- Must be a valid 6-digit hex (`#1B3A5C`, `#FF6B35`, `#0066cc`)
-- Invalid values fall back silently to the default `#1B3A5C`
-- 3-digit hex (`#abc`) is **not** supported — use the full 6-digit form
+- **Bubble size**: 56px round
+- **Chat window**: 380×580px on desktop, shrinking to fit a shorter browser window; almost the full screen on phones (under 440px wide)
+- **Font**: system defaults
 
-## The dashboard-stored colour
-
-Behind the scenes, your account also has a stored `primary_color` in `widget_theme`. The script-tag attribute **overrides** it. If you don't set the attribute, the stored colour is used.
-
-<Callout type="note">
-There's no UI control for the stored value yet — contact support if you'd like it changed without redeploying your snippet.
-</Callout>
-
-## Chat avatar
-
-You can set a **Chat avatar** under **Settings → Support Chatbot** (widget appearance) to give the chat a picture of your choosing.
-
-## What's not yet customizable
-
-- **Bubble position** — always bottom-right
-- **Bubble size** — always 56px round
-- **Chat window dimensions** — 380×580px on desktop, near-full on mobile
-- **Font** — system defaults
-
-These are on the roadmap. For now, if you need a wildly different chat surface, embed the [hosted chat page](/support-chatbot/using-the-product/hosted-chat-page) in an iframe with your own chrome around it.
+If you need a very different chat surface, put the [hosted chat page](/support-chatbot/using-the-product/hosted-chat-page) in an iframe with your own design around it.

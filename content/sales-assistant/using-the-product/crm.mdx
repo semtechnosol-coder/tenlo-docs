@@ -1,6 +1,6 @@
 ---
 title: CRM integration
-lastUpdated: 2026-10-10
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -14,11 +14,25 @@ Two CRMs supported: **HubSpot** and **Pipedrive**. Connecting one (or both) lets
 | Trigger | HubSpot action | Pipedrive action |
 |---|---|---|
 | Lead captured | Upsert Contact; create Deal *"Tenlo Lead — \[name]"* | Upsert Person; create Deal *"Tenlo Lead — \[name]"* |
-| Lead scored 60 or higher | Move Deal forward to **Qualified to buy** | Move Deal forward to your **Qualified** stage |
-| Meeting booked | Move Deal forward to **Presentation scheduled** | Move Deal forward to your **demo / meeting** stage |
+| Lead scored | Add a note (below). At 60 or higher, move Deal forward to **Qualified to buy** | Add a note (below). At 60 or higher, move Deal forward to your **Qualified** stage |
+| Meeting booked | Add a *Meeting booked* note; move Deal forward to **Presentation scheduled** | Add a *Meeting booked* note; move Deal forward to your **demo / meeting** stage |
 | Booking cancelled | No automatic action — manual follow-up | No automatic action |
 
-Two rules apply to both CRMs:
+The lead is captured as soon as the visitor gives an email or phone number. Scoring follows once the chat has been quiet for 15 minutes — see [Lead scoring & lifecycle](/sales-assistant/using-the-product/lead-scoring).
+
+## Notes on the deal
+
+Once a lead is scored, Tenlo adds one note, *Website chat (Tenlo Sales Assistant)*, to the deal and the contact (Person in Pipedrive). It lists:
+
+- **Page** — the page the chat started on
+- **Came from** — the referring site, when there was one
+- **UTM tags** from the page address, when there were any
+- **Lead score** with the reasoning
+- **Conversation summary** — a short summary of the chat
+
+When a booking is recorded, a *Meeting booked* note gives the meeting name, the time (in your business's time zone) and how it was recorded: Calendly, the booking webhook, a connected calendar, or marked booked by hand. A repeat of the same booking doesn't add a second note.
+
+## Rules for both CRMs
 
 - **Tenlo never closes a deal.** A good score or a booked meeting isn't a sale, so Tenlo never marks a deal won or lost. That stays your call.
 - **Deals only move forward.** If a deal is already further along, including anything you moved by hand, Tenlo leaves it where it is. A late score never pulls a booked deal back.
@@ -48,7 +62,7 @@ Pipedrive deals are linked to the Person only — **no Organisation is created f
 
 ## Connecting HubSpot
 
-**Top nav → Settings → Integrations → HubSpot → Connect HubSpot → OAuth flow → Approve permissions.** Leads start syncing immediately.
+**Top nav → Settings → Integrations → HubSpot → Connect HubSpot → OAuth flow → Approve permissions.** Leads start syncing immediately. HubSpot contacts also get a lead status: *Open deal* for a score of 60 or higher, *In progress* otherwise.
 
 ## Connecting Pipedrive
 
@@ -60,6 +74,10 @@ Pipedrive deals are linked to the Person only — **no Organisation is created f
 Pipedrive uses personal API tokens, not OAuth. If the user who created the token leaves the company, generate a new token from someone with permanent access.
 </Callout>
 
+## Turning sync off without disconnecting
+
+Each CRM has a **Send leads and prospects to HubSpot** (or **Pipedrive**) checkbox in Settings → Integrations. Untick it and Tenlo writes nothing to that CRM — no contacts, deals, stages or notes — except unsubscribes, which keep syncing so your CRM knows who opted out.
+
 ## What happens if both are connected
 
 Both fire on every event. You get duplicate records — one in HubSpot, one in Pipedrive. **Pick one, not both**, unless you have a clear migration reason.
@@ -70,8 +88,8 @@ Both fire on every event. You get duplicate records — one in HubSpot, one in P
 
 ## What doesn't sync
 
-- The conversation transcript (lead reasoning *is* synced as a property on the Contact, but the full chat is not)
+- The full conversation transcript (the score, reasoning and a summary are synced as a note, but the message-by-message chat is not)
 - Custom fields beyond name/email/phone/score
-- Marketing campaign attribution
+- Campaign attribution beyond the page, referrer and UTM tags in the note
 
 These are roadmap items.

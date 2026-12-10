@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 # Troubleshooting.
@@ -9,38 +9,39 @@ The most common symptoms, with the fixes that resolve them on the first try.
 
 ## “I imported but nothing's happening”
 
-- Check the Sequences table — newly imported prospects may still be in `pending_research` (status visible in detail drawer)
-- Refresh after a few minutes — research takes 30–60s per prospect
-- Check Plan & Usage header — if you're at the **import cap** (750/mo), new imports are partially skipped. The import response counts `skippedImportCap`.
+- A prospect only appears in the Sequences table (under **Pending**) once its draft is ready. In AI-written mode research takes 30–60s per prospect, so a big import fills in over several minutes — the page refreshes itself while it works
+- Re-read the import result in the drawer — rows can be skipped as duplicates, do-not-contact, invalid addresses, Quebec, or *import limit reached for this period*
+- Check the **Imports** bar at the top of the page — at the import cap (750/mo), further rows are skipped until the reset date
 
 ## “AI sequences are generic / weak”
 
 - Fill in `company_url` on import — it's the strongest research anchor
-- Set your **brand voice** in **Settings → Reputation AI → Brand voice** if you run Reputation AI; otherwise it's learned from the sequences you approve (it carries across products)
-- Try a [sequence template](/sales-outreach/using-the-product/sequence-templates) instead of AI mode for predictable copy
-- Approved sequences feed back into your brand voice — the more you use the system, the better it gets at sounding like you
+- Edit the drafts before you approve; your edits are what sends
+- Try a [sequence template](/sales-outreach/using-the-product/sequence-templates) instead of AI mode for predictable copy, with your own opening line per prospect in a `custom_hook` column
+- AI-written sequences use a professional, direct, warm tone. If you also run Reputation AI, a few of your approved review replies are used as examples of how you write. Approving or editing sequences doesn't teach the AI your style
 
 ## “Email failed to send”
 
-- Open the sequence detail drawer; look at the failed step's `last_error`
+- Open the sequence detail drawer; the failed step shows the error message
 - Common errors:
   - *"Daily user-quota exceeded"* — you hit Gmail's daily cap. Wait for reset.
   - *"Invalid grant"* / *"Token expired"* — the **Email Provider card now shows a Reconnect banner** when this happens; click it to re-authorize (no manual disconnect needed)
   - *"Recipient address rejected"* — bounce; check the email is real
-  - *"Suppressed"* — recipient is on the suppression list
+  - *"Suppressed"* — recipient is on your do-not-contact list or Tenlo's abuse list
 - Click **Retry** on the failed step after fixing the cause
 
 ## “I'm not getting replies tracked”
 
 - **For Gmail** — if the connected account is missing a required permission (e.g. Gmail Read), the Email Provider card shows a **Re-authorize** banner naming the permission; click it instead of redoing OAuth by hand
-- **For Microsoft 365** — confirm the subscription is renewing — daily cron handles this; if it failed, the dashboard shows a warning
-- Replies go through classification within ~1 minute. Sometimes legit replies get classified as `out_of_office` if they're terse — review the drawer to see classification confidence.
+- **For Gmail** — replies are picked up on a check that runs about every 10 minutes, so allow that long. The Spam folder is checked too
+- **For Microsoft 365** — Tenlo renews its subscription to your mailbox daily; if a renewal fails, the Email Provider card shows a warning
+- Replies the AI isn't sure about are held as **needs review** rather than guessed — filter the table by **Replied** and look for *Review reply*. Open the drawer to see the label and confidence, and change it if it's wrong
 
 ## “Cap shows wrong number”
 
-- The cap displayed is the count of sequences moved to `approved` status, not imported prospects
-- Period rollover happens on your monthly billing date — check Stripe for your renewal day
-- If you're a comped/founding customer, the period start may have been set manually — email support to verify
+- The Approvals bar counts sequences you've approved this period, not imported prospects (those are the Imports bar)
+- Both reset on your monthly billing date — shown as *Resets* under the bars and on the Billing page
+- If your plan is billed by agreement rather than by card, the period start may have been set by hand — email support@tenloai.com to check
 
 ## “I want to send more than 50/day”
 
@@ -57,18 +58,18 @@ The most common symptoms, with the fixes that resolve them on the first try.
 
 - Open the sequence drawer; Step 1 should show queued or sending
 - Check the Email Provider card — if the provider is disconnected or its token expired, the card shows a Reconnect banner
-- **Check your Business mailing address** — if it's missing or rejected as placeholder, the CASL render-time gate blocks every send (you'll see an error in the failed step's `last_error`)
-- Check the daily limit — if your mailbox has sent ~50 emails today, further sends are deferred to 9:00 local time tomorrow
+- **Check your Business mailing address** — if it's missing or looks like a placeholder, approving is refused with an error and sends are blocked
+- Check the **Next** column — if your mailbox has sent ~50 emails today, it says *held — daily send limit* and shows when the step will go out (9:00 tomorrow, your business's time zone)
 
 ## “My import got blocked at preview”
 
 - Quebec rows are auto-rejected today — see [Importing prospects](/sales-outreach/using-the-product/importing-prospects)
-- Global abuse-list rows (prior complaints or hard bounces across Tenlo) are auto-rejected
-- Per-business suppressions you've accumulated are excluded
+- Global abuse-list rows (prior spam complaints across Tenlo) are auto-rejected
+- Addresses and domains on your [do-not-contact list](/sales-outreach/compliance#the-do-not-contact-list) are excluded — including earlier hard bounces, declines and invalid addresses. You can remove some kinds of entry there if one is wrong
 
 ## “Where do I set my mailing address?”
 
-Settings → Account → Business mailing address card. It's a global setting, not buried inside Sales Outreach. Step 1 of the onboarding checklist links to it. Without it, P02 sends won't fire (CASL §6(2) requirement).
+Settings → Account → Business mailing address card. It's a global setting, not buried inside Sales Outreach. Step 1 of the onboarding checklist links to it. Without it you can't approve a sequence and nothing sends (CASL §6(2) requirement).
 
 ## Anything else
 

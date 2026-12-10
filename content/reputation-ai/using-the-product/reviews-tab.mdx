@@ -1,6 +1,6 @@
 ---
 title: The Reviews tab
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-10
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -8,56 +8,123 @@ import { Pill } from '../../../components/Pill'
 
 # The Reviews tab.
 
-The Reviews tab is your inbox. Layout: review list on the left, draft pane on the right.
+The Reviews tab is your review queue. Open it from **Needs review** in the Reputation AI menu. Layout: review list on the left, the composer (the review plus its AI-drafted reply) on the right.
+
+On a phone the two panes are replaced by a one-review-at-a-time triage view. You can switch to the desktop view for the rest of the session.
+
+## Older reviews
+
+When Tenlo first syncs a listing, it reads the reviews you already have, not just new ones. Tenlo won't reply to old reviews on its own, so every review Tenlo sees for the first time is sorted before any reply is drafted:
+
+- **Already answered on Google.** A review that already has your reply on Google is recorded as answered. Tenlo never drafts or posts a reply over it, and it counts as answered in your reports and Trust Score.
+- **No reply, and more than 14 days old.** The review is held back. It isn't drafted, routed or alerted on, and it never auto-posts.
+- **Newer than 14 days.** The review goes through the normal pipeline: classified, drafted, and routed by your [routing rules](/reputation-ai/using-the-product/routing-rules).
+
+Held reviews appear in an **Older reviews** card at the top of the Reviews tab. It says how many there are, how many are 3 stars or lower, and the date of the oldest. Two buttons:
+
+- **Draft replies** drafts replies for up to 200 held reviews per click, lowest star rating first. Every draft goes to your approval queue under **Needs response**. None of them auto-post, even if your routing rules would normally auto-post them. A held review with legal language goes to the **Legal** queue instead, without the usual legal alert. If more than 200 are held, click again for the next batch.
+- **Dismiss** closes every held review without a reply, after you confirm. Dismissed reviews move to **Discarded** and stay in your history and CSV export.
+
+The card disappears once nothing is held.
+
+<Callout type="note" title="How far back the first sync reads">
+For Google, the first sync reads up to your 500 most recent reviews per location. For Facebook, Tenlo reads the most recent recommendations on your Page. After that, Tenlo checks for new reviews every hour.
+</Callout>
+
+If you reply to a review directly on Google while Tenlo still has it open, the next hourly check spots your reply and marks the review answered. Tenlo won't post its draft over yours. If you try to approve it anyway, Tenlo refuses and tells you the review was already answered on Google.
+
+Facebook doesn't share page replies with Tenlo, so Tenlo can't tell whether you've already answered a Facebook recommendation. Older Facebook recommendations are held in the same card all the same.
 
 ## Sample mode
 
-The Reviews tab has a **Sample mode** toggle that loads demo reviews so you can see how classification, drafting and routing work before any real reviews arrive. It is read-only — sample reviews never post anywhere. Turn it off to return to your live queue.
+Before any real reviews arrive, the empty queue offers **Show sample**. It loads demo reviews so you can see how classification, drafting and routing work. A **Sample mode** banner stays at the top while it's on. Sample reviews never post anywhere. Click **Exit sample →** to return to your live queue.
 
 ## Filter pills
 
-Narrow the list to what needs attention. You can also filter by platform (Google / Facebook) using the chip strip above the list — only platforms that have delivered reviews appear.
+Narrow the list to what needs attention. When Facebook has delivered reviews, a second row of chips filters by platform (**All platforms**, **Google**, **Facebook**).
 
 | Pill | Shows |
 |---|---|
-| All | Every review |
-| Urgent | 1–3★ reviews or legal-flagged items |
-| Legal | Reviews flagged for legal language — held from the AI |
-| Needs response | In the human queue, not yet acted on |
-| Responded | Approved and posted (or scheduled to post) |
-| Discarded | Closed without a reply |
+| All | Every review in the queue |
+| Urgent | Reviews classified as negative, plus legal-flagged reviews |
+| Legal | Reviews flagged for legal language, held from the AI |
+| Needs response | A draft is ready and waiting for your approval |
+| Responded | Approved, auto-posted, or already answered on Google outside Tenlo |
+| Discarded | Closed without a reply (including skipped and dismissed reviews) |
+
+Reviews held in the **Older reviews** card aren't in these lists until you draft or dismiss them.
 
 ## Review cards
 
-Each card shows: reviewer name, star rating, sentiment badge, a 2-line preview of the review, and time-ago.
+Each card shows the reviewer's name, a status badge, the star rating, a preview of the review, the platform and how long ago it arrived.
 
-**Status colours:**
-
-| Colour | Meaning |
+| Badge | Meaning |
 |---|---|
-| Green | Auto-posted — handled, on the platform |
-| Red | Urgent — 1–3★ or legal flag |
-| Gold | Pending your approval |
-| Teal | Mixed / neutral sentiment |
+| <Pill v="legal">Legal</Pill> | Legal language found. No AI draft until you deal with it |
+| <Pill v="urgent">Rejected by Google</Pill> | Google turned down the reply you sent. It isn't public. See below |
+| <Pill v="urgent">Urgent</Pill> | Classified as negative |
+| <Pill v="draft">Awaiting Google</Pill> | Reply sent to Google, which hasn't finished moderating it |
+| <Pill v="replied">Approved by Google</Pill> | Google approved the reply. It's public |
+| <Pill v="draft">Google status unknown</Pill> | Reply sent, but Google hasn't said whether it was approved |
+| <Pill v="replied">Auto-posted</Pill> | Posted automatically under your routing rules |
+| <Pill v="replied">Responded</Pill> | You approved the reply |
+| <Pill v="draft">Mixed</Pill> | Mixed sentiment |
+| <Pill v="draft">Pending</Pill> | Waiting on a draft or on you |
 
-## Draft pane actions
+## The composer
 
-Click a review to open the full text and the AI-drafted reply, then choose:
+Click a review to open the full text and the AI-drafted reply.
 
-- **Approve & post** (Google) — accept the draft and post the reply to Google.
-- **Approve & copy** (Facebook) — accept the draft and copy it to your clipboard. Tenlo never posts to Facebook; paste the reply into Facebook yourself.
-- **Edit** — make manual edits to the AI-generated text, then **Save changes**.
-- **Cancel** — cancel changes you have made to the draft.
-- **Discard** — close the review without sending a reply. It stays in the list under Discarded for audit trail.
+- **Facets detected** lists what the reviewer talked about, and what they didn't. Hover a facet, or a sentence in the draft, to see which part of the review it answers.
+- **Tone** (warm, neutral, formal) and **length** (brief, standard, detailed) set the style of the draft. Click **⟳ regenerate** for a fresh draft.
 
-The system tracks whether each reply was human-edited or untouched — this feeds the brand-voice analyser.
+Then choose:
+
+- **Approve & post** (Google): accept the draft and send it to Google.
+- **Approve & copy** (Facebook): accept the draft and copy it to your clipboard. Tenlo never posts to Facebook; paste the reply into Facebook yourself.
+- **Edit**: change the text, then **Save changes** (or **Cancel** to undo your changes).
+- **Skip**: move on without replying. The review goes under **Discarded**.
+- **Discard**: close the review without sending a reply. It stays under **Discarded** for the audit trail.
+- **Add to recovery** *(Pro)*: open a [service recovery](/reputation-ai/using-the-product/recovery) task for this customer without leaving the queue.
+
+Tenlo tracks whether each reply was edited by a person or approved untouched. Edited replies feed the brand-voice analyser.
+
+**Export CSV**, above the list, downloads your reviews and replies, including held and discarded ones.
+
+### Keyboard shortcuts
+
+On desktop: <kbd>j</kbd>/<kbd>k</kbd> to move through the list, <kbd>Enter</kbd> to post, <kbd>e</kbd> to edit, <kbd>⌘⌫</kbd> to skip, <kbd>q</kbd> to go back.
+
+## After you approve a Google reply
+
+A Google reply isn't public the moment you approve it. Google moderates every owner reply first, so Tenlo shows what Google has said rather than assuming:
+
+| Status | Means |
+|---|---|
+| **Awaiting Google** | Sent. Not public until Google finishes moderating it |
+| **Approved by Google** | Google approved it. This is the only status that means it's live |
+| **Rejected by Google** | Google rejected it, so it isn't public |
+| **Google status unknown** | Sent, but Google hasn't confirmed either way. Replies sent before Tenlo tracked moderation show this too |
+
+Tenlo checks a new reply hourly for the first day, then every 6 hours for a week, then daily for up to 30 days. The hourly review check also catches a later change of mind on Google's part.
+
+### When Google rejects a reply
+
+A rejected reply shows the **Rejected by Google** badge in the queue and appears in your Inbox as a **Rejected reply**. Tenlo also sends a **Google rejected a review reply** alert, once per reply you send (see [Notifications](/reputation-ai/using-the-product/notifications)).
+
+Open the review and the composer shows a **Rejected by Google** panel with Google's reason in plain words. What you do depends on the reason:
+
+- **A problem with the wording** (for example, promotional content, personal information, or off-topic). Edit the reply in the panel, or click **Suggest a revision** to have Tenlo draft a new one. Nothing goes to Google until you click **Save & resubmit**. Tenlo won't resubmit the exact text Google rejected; change it first.
+- **A problem with your Business Profile** (for example, the profile is suspended or needs verification). Rewording won't help. Fix the issue in Google, then click **Save & resubmit**.
+
+Tenlo never resubmits a rejected reply on its own.
 
 ## Legal-flagged reviews
 
-Reviews containing legal language (words like "lawyer", "sue", "fraud", "scam", "lawsuit", "court", "damages", "false advertising") are held automatically. No AI draft is generated. The detail pane shows a **Legal escalation** banner with two options:
+Reviews containing legal language are held automatically. Words like "lawyer", "attorney", "sue", "lawsuit", "legal action", "court", "fraud", "scam", "damages", "compensation", "misleading", "deceptive" and "false advertising" trigger it. Words match whole, so "issue" doesn't trip "sue" and "courteous" doesn't trip "court". No AI draft is generated. The composer shows a **Legal escalation** banner with two options:
 
-- **Dismiss escalation** — clear the flag, reset status, let the AI draft a normal reply.
-- **Reject review** — close it without sending a reply and handle the matter directly.
+- **Dismiss escalation**: clear the flag, reset the status, and let the AI draft a normal reply.
+- **Reject review**: close it without sending a reply and handle the matter directly.
 
 <Callout type="warn" title="Do not use AI to respond to legal-flag reviews">
 When a review is in legal escalation, handle the matter directly with legal counsel. Do not dismiss the escalation and approve an AI reply without first consulting your lawyer.
