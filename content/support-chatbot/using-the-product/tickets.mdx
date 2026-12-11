@@ -1,6 +1,6 @@
 ---
 title: Support tickets
-lastUpdated: 2026-12-10
+lastUpdated: 2026-12-11
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -68,6 +68,27 @@ The timeline shows the conversation and every change in order: who assigned, esc
 On a Shadow-mode email, the AI's draft appears as **Suggested reply (not sent)**. Click **Use this reply** to put it in the reply box, edit it, and send it yourself. When an email quotes an earlier thread, the quoted part is folded under **Earlier in this email thread**.
 
 Under each chatbot reply you still have the confidence score, the visitor's rating and **Answer was wrong**.
+
+## Merge a ticket into another
+
+When the same person writes again in a new email thread, a second ticket can open for the same problem. Merge the newer one into the ticket you're already working so the whole story sits in one place.
+
+1. Open the duplicate ticket and click **Merge into another ticket**.
+2. Under **Same person**, pick one of that person's other tickets. Or type a reference such as `T-1a2b3c` under **Or find by ref** and click **Find**.
+3. Click **Merge**.
+
+What happens:
+
+- The messages from the duplicate move into the ticket you picked, and the timeline notes the merge.
+- The duplicate leaves the Conversations list. If you open its link, you land on the ticket it was merged into.
+- A ticket that was **Resolved** or **Waiting on user** reopens, since the person has written again.
+- Nobody is emailed. The person who wrote in doesn't see the merge.
+
+If the two tickets are from different email addresses, you'll see a warning that replies keep going to the address on the ticket you picked. Click **Merge anyway** to continue, or **Cancel** to choose a different ticket.
+
+Changed your mind? On the ticket that received the merge, click **Unmerge** next to the merge in the timeline. The messages that came from the duplicate move back and it returns to the list. Emails that arrived after the merge stay on the ticket they arrived on.
+
+Only tickets that started as an email, or that your team logged by hand, can be merged away. A ticket that began as a chat on your site can't be, though it can receive one. Test chats can't be merged.
 
 ## Replying by email instead
 
