@@ -1,6 +1,6 @@
 ---
 title: Handoff to a human
-lastUpdated: 2026-12-10
+lastUpdated: 2026-12-12
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -15,6 +15,8 @@ A handoff fires when:
 
 1. The visitor's confidence score is **below your threshold** (the most common path), OR
 2. The visitor's message contains a **trigger phrase** you've configured — e.g. *"speak to human"*, *"cancel my account"*. See [Trigger phrases](/support-chatbot/using-the-product/trigger-phrases).
+3. The visitor asks for a person in their own words, even a single word such as *"connect"*, *"contact"* or *"human"*, or says they can't see the form.
+4. The bot's own reply tells the visitor to use the form. The form always appears when the bot mentions it.
 
 The bot says:
 
@@ -27,6 +29,10 @@ The bot says:
 1. The conversation is marked **Handed off** and becomes a [support ticket](/support-chatbot/using-the-product/tickets), so it shows under **Open tickets** in Conversations and under **Support** in your Inbox
 2. A **Handoff** alert goes to the people and channels on the Handoff row of the Notifications card (Settings → Support Chatbot → Notifications). See [Notifications](/support-chatbot/using-the-product/notifications)
 3. The visitor is told someone will be in touch only if the alert actually went out. If it couldn't be sent, they're told so instead of being promised a reply
+
+## Asking again after a handoff
+
+A conversation is handed off once. If the visitor asks for a person again in the same chat, the form doesn't come back. The bot replies that the team already has the conversation, gives its request reference (for example *T-3f9a2c*), and says the team will follow up. Anything the visitor types after that is added to the same ticket.
 
 ## When the visitor doesn't hand off
 
