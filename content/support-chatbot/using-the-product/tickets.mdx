@@ -1,98 +1,130 @@
 ---
-title: Support tickets
-lastUpdated: 2026-12-11
+title: Tickets
+lastUpdated: 2026-12-14
 ---
 
 import { Callout } from '../../../components/Callout'
 
-# Support tickets.
+# Tickets.
 
-When a conversation needs a person, it becomes a **ticket**: it gets a status, an owner, internal notes, a history, and a reference like `T-3f9a2c`. The ticket is the conversation itself, so you work it in **Support Chatbot → Conversations**, next to the transcript.
+**Support Chatbot → Tickets** is your team's work queue: every question that needs a person. The chatbot opens a ticket when it can't answer or a visitor asks for a human, and you can log one yourself from a call or an email. Each ticket has a number like `T-1042`, a status, an owner, a priority and a reply-by time.
+
+Chats the bot handled on its own stay in [Chat history](/support-chatbot/using-the-product/conversations).
 
 ## When a ticket opens
 
 A ticket opens by itself when:
 
 - **A visitor hands off** to your team, whatever the reason (the handoff form, a trigger phrase, a plain request for a person).
-- **The bot couldn't answer** a real question and the chat has been quiet for 15 minutes. This happens even if nobody is set to receive the Couldn't answer alert.
+- **The bot couldn't answer** a real question, the chat has been quiet for 15 minutes, and the visitor left an email address. Without an email there is nobody to reply to, so the chat shows in Chat history as **Needs a look · no ticket** instead.
 - **An email arrives on a mailbox in Shadow mode.** Every one opens a ticket with the AI's suggested reply on it. See [Email channel](/support-chatbot/using-the-product/email-channel).
 - **An email is handed to your team** (the sender asked for a person, a billing or account question, a complaint, a sender that couldn't be verified, and so on).
 - **Someone on your team replies to, or forwards, a customer email** from an address listed as staff on the Support desk card.
 
 You can also open one yourself:
 
-- **Make ticket**: on any conversation that isn't a ticket yet. A ticket made this way is internal: the person who wrote in never sees it in their request list.
-- **New ticket**: the button at the top of Conversations (and in the Inbox Support view). For a request that reached you some other way. Fill in **Their name**, **Their email** (optional, but without it you can log notes and can't reply from Tenlo), **How did it reach you?** (Text message, Phone call, Email, Somewhere else), **What is the problem?** and **Assign to**.
+- **New ticket**, at the top of Tickets: for a request that reached you some other way. Fill in **Customer name** and **Customer email** (optional, but without an email you can add notes and can't reply from Tenlo), **How did it reach you?** (Phone call, Text message, Email, In person, Somewhere else), **What is the problem?**, **Assign to**, **Priority** and **Type**. Assigned to **Me** (the default), it opens as **Open**. Left **Unassigned**, it opens as **New** for someone to take.
+- **Make ticket**, on a chat in Chat history. A ticket made this way is internal: the person who wrote in never sees it in their request list.
 
 Chats marked as a test never become tickets.
 
-## Support tickets and leads
+## The queue
 
-Each ticket has a **Type**: **Support ticket** or **Lead**.
+Four cards across the top count what needs you. Click one to filter the list to it, and again to clear it.
 
-- An email the chatbot reads as a **sales enquiry** (pricing, a discount, a partnership) opens as a **Lead**. Everything else opens as a support ticket.
-- A lead has no 24-hour reply target, never counts as overdue, and the sender gets no status emails. It's listed under the **Leads** filter and the **Leads** tile on Overview, never inside the support counts.
-- Change the Type on the ticket if the chatbot got it wrong.
+| Card | What it counts |
+|---|---|
+| **Overdue** | New or open tickets past their reply-by time |
+| **Unassigned** | Open tickets nobody owns yet |
+| **Mine, waiting on me** | New or open tickets assigned to you |
+| **Sales lead** | Open sales enquiries, kept apart from support |
+
+Below them, the status tabs: **All active**, **New**, **Open**, **Waiting on customer** and **Resolved** (the last 30 days), each with its count. Then the filters: **Search** (a ticket number, a name, an email or words in the chat), **Owner** (Anyone, Me, Unassigned), **Priority**, **Type** and **Sort** (Reply due, soonest first, which is the default; Last updated; Newest).
+
+Each row shows the ticket number and subject, why it opened, the customer and how they reached you, the status, priority, owner and when a reply is due. **Take it** on an unowned ticket assigns it to you.
+
+Your filters stay in the address bar, so a reload or a shared link shows the same list. The **Tickets** item in the menu shows how many tickets are active.
 
 ## Statuses
 
-| Status | What it means | How it gets there |
-|---|---|---|
-| **Open** | Waiting on your team | A new ticket; the person writes again; you hand an escalated ticket back; you reopen it |
-| **Waiting on user** | You replied and are waiting for them | Sending a reply from Tenlo, or a staff Reply All by email |
-| **Escalated** | With your escalation contact | The escalate button |
-| **Resolved** | Finished | You choose Resolved |
+New → Open → Waiting on customer → Resolved. A customer reply reopens it.
 
-You set **Open** and **Resolved** from the Status menu. The other two follow from what happens on the ticket. If the person writes again on a ticket that's waiting on them or resolved, it goes back to **Open**. An escalated ticket stays escalated until it's handed back.
+| Status | What it means |
+|---|---|
+| **New** | Opened and nobody owns it yet. Taking or assigning it makes it Open. |
+| **Open** | Someone on your team is working it |
+| **Waiting on customer** | You've replied and are waiting for them. The reply-by clock is paused. |
+| **Resolved** | Finished |
 
-When you resolve a ticket that started as a handoff, Tenlo asks **Did this fix it?** Your Yes or No is what counts as resolved or not resolved in [Outcomes](/support-chatbot/using-the-product/outcomes).
+If the person writes again on a ticket that's waiting on them or resolved, it goes back to **Open** with a new reply-by time. A ticket sent to your escalation contact shows **With** and the contact's name, under the **Open** tab, until it's handed back.
 
-### Overdue
+### Reply due
 
-A support ticket with no reply 24 hours after it opened is marked **Overdue**, counted on the Overview **Overdue** tile, and flagged as urgent in the Inbox with a **Respond by** time. A first reply from your team clears it.
+A support ticket has 24 hours from when it opened, or from the customer's latest message, for your team to reply. The **Reply due** column says **in 3h**, **Tomorrow**, or **Overdue 2h** once the time has passed. It says **Paused** while the ticket waits on the customer. Sales leads have no reply target and are never overdue.
 
 ## Working a ticket
 
-Open the ticket in Conversations. Across the top:
+Click a ticket's subject to open it.
 
-- **Status**, **Type** and **Assigned to**. Assigning a ticket to a teammate emails them (assigning it to yourself doesn't).
-- **The escalate button** (labelled **Escalate** unless you've named it on the Support desk card). It asks **What should the escalation contact know?**, then emails your escalation contact a summary with the recent conversation and a link. Only shown once an escalation email is set. To send it back, set the status to Open and add the required note; the assignee gets an email.
+**Across the top:** the subject (click **Rename** to change it), the status, **Reply overdue by…** when it's late, the priority, and how the ticket opened, for example *Opened automatically when the chatbot handed off*. The buttons are **Waiting on customer** and **Resolve**, or **Reopen** on a resolved ticket.
 
-Below that, **User and GitHub issue** holds who wrote in (name and email) and, if you use one, the linked GitHub issue (`#123` or `owner/repo#123`).
+When you resolve a ticket that started as a handoff, Tenlo asks **Did this fix it?** Your answer is what counts as resolved or not resolved in [Outcomes](/support-chatbot/using-the-product/outcomes).
 
-The timeline shows the conversation and every change in order: who assigned, escalated, replied or added a note. Under it:
+**The conversation** shows every message and every change in order: when the chat started, when the ticket opened, who took it, replies, notes and status changes. A chatbot reply below your confidence threshold is shown in amber, with its score.
 
-- **Reply to the user**: emailed to the person from your support mailbox. You need a connected [email mailbox](/support-chatbot/using-the-product/email-channel) and an email address for the user. Once your team replies, the AI stays out of that thread.
+**The reply box** has two tabs:
+
+- **Reply to** (the customer's name): emailed to them from your support mailbox. **Send** emails it and keeps the ticket open. **Send and wait for reply** emails it and moves the ticket to **Waiting on customer**, pausing the reply-by clock. If they answer, it comes back to Open. **Insert saved answer** adds one of your FAQ answers to the reply. You need a connected [email mailbox](/support-chatbot/using-the-product/email-channel) and an email address for the customer. Without them, the tab says why it can't send. Once your team replies, the AI stays out of that thread.
 - **Internal note**: only your team sees it. It's never sent.
 
-On a Shadow-mode email, the AI's draft appears as **Suggested reply (not sent)**. Click **Use this reply** to put it in the reply box, edit it, and send it yourself. When an email quotes an earlier thread, the quoted part is folded under **Earlier in this email thread**.
+On a Shadow-mode email, the reply box starts with the AI's draft, marked **Draft suggested by Tenlo AI**. Edit it and send it yourself.
 
-Under each chatbot reply you still have the confidence score, the visitor's rating and **Answer was wrong**.
+**The side panel:**
+
+- **Status**, as steps.
+- **Owner**: **Take it** or **Change**. Assigning a ticket to a teammate emails them (assigning it to yourself doesn't).
+- **Priority** (Low, Normal, High) and **Type** (Support, Sales lead). Both save as soon as you click.
+- **Reply due** and **Came in through**.
+- **Customer**: name, email, and whether they've written before. **Edit details** changes them; **Open this chat in Chat history** shows the original chat.
+- **Teach the chatbot**, when the bot couldn't answer: **Save reply as a knowledge fix** sends the question and your reply to [Knowledge fixes](/support-chatbot/using-the-product/knowledge-fixes-and-tests). Nothing reaches the chatbot until you approve it there.
+- **More**: the escalate button, **Merge into another ticket** and the linked GitHub issue.
+
+### Escalating
+
+The escalate button is labelled **Escalate** unless you've named it on the Support desk card, and only shows once an escalation email is set. It asks what the contact should know, then emails them a summary with the recent conversation and a link. To bring the ticket back, click **Hand back** and add the required note.
+
+## Support tickets and sales leads
+
+Each ticket has a **Type**: **Support** or **Sales lead**.
+
+- An email the chatbot reads as a sales enquiry (pricing, a discount, a partnership) opens as a **Sales lead**. Everything else opens as Support.
+- A sales lead has no reply-by time, is never overdue, and the sender gets no status emails. It's counted on the **Sales lead** card, never in the support counts.
+- Change the Type on the ticket if the chatbot got it wrong.
 
 ## Merge a ticket into another
 
 When the same person writes again in a new email thread, a second ticket can open for the same problem. Merge the newer one into the ticket you're already working so the whole story sits in one place.
 
-1. Open the duplicate ticket and click **Merge into another ticket**.
-2. Under **Same person**, pick one of that person's other tickets. Or type a reference such as `T-1a2b3c` under **Or find by ref** and click **Find**.
+1. Open the duplicate ticket, open **More** and click **Merge into another ticket**.
+2. Under **Same person**, pick one of that person's other tickets. Or type a ticket number under **Or find by ref** and click **Find**.
 3. Click **Merge**.
 
 What happens:
 
-- The messages from the duplicate move into the ticket you picked, and the timeline notes the merge.
-- The duplicate leaves the Conversations list. If you open its link, you land on the ticket it was merged into.
-- A ticket that was **Resolved** or **Waiting on user** reopens, since the person has written again.
+- The messages from the duplicate move into the ticket you picked, and the conversation notes the merge.
+- The duplicate leaves the queue. If you open its link, you land on the ticket it was merged into.
+- A ticket that was **Resolved** or **Waiting on customer** reopens, since the person has written again.
 - Nobody is emailed. The person who wrote in doesn't see the merge.
 
 If the two tickets are from different email addresses, you'll see a warning that replies keep going to the address on the ticket you picked. Click **Merge anyway** to continue, or **Cancel** to choose a different ticket.
 
-Changed your mind? On the ticket that received the merge, click **Unmerge** next to the merge in the timeline. The messages that came from the duplicate move back and it returns to the list. Emails that arrived after the merge stay on the ticket they arrived on.
+Changed your mind? On the ticket that received the merge, click **Unmerge** next to the merge in the conversation. The messages that came from the duplicate move back and it returns to the queue. Emails that arrived after the merge stay on the ticket they arrived on.
 
 Only tickets that started as an email, or that your team logged by hand, can be merged away. A ticket that began as a chat on your site can't be, though it can receive one. Test chats can't be merged.
 
 ## Replying by email instead
 
-Ticket alert emails carry the reference in the subject, for example `New support handoff from Sam: Acme Support [T-3f9a2c]`. If your support mailbox is connected and the address you reply from is listed as staff, a **Reply All** to the customer is recorded on the ticket as a staff reply. When the customer writes again on a ticket someone holds, the assignee (or, if nobody has it, the Handoff alert list) gets a **Ticket update** email.
+Ticket alert emails carry a reference in the subject, for example `New support handoff from Sam: Acme Support [T-3f9a2c]`, and a link to the ticket. If your support mailbox is connected and the address you reply from is listed as staff, a **Reply All** to the customer is recorded on the ticket as a staff reply and the ticket moves to **Waiting on customer**. When the customer writes again on a ticket someone holds, the owner (or, if nobody has it, the Handoff alert list) gets a **Ticket update** email.
 
 ## The Support desk card
 
@@ -110,11 +142,11 @@ Ticket alert emails carry the reference in the subject, for example `New support
 
 ## What the person who wrote in sees
 
-People never see internal notes, who the ticket is assigned to, the escalation, the GitHub issue or an AI draft. They see one of five states:
+People never see internal notes, who owns the ticket, its priority, the escalation, the GitHub issue or an AI draft. They see one of five states:
 
 | They see | When |
 |---|---|
-| **Received** | The ticket is open and nobody has replied yet |
+| **Received** | The ticket is new or open and nobody has replied yet |
 | **In progress** | Your team has replied and the ticket is open again |
 | **Reply sent** | You replied and are waiting on them |
 | **With our technical team** | The ticket is escalated |
@@ -123,18 +155,20 @@ People never see internal notes, who the ticket is assigned to, the escalation, 
 Two ways to see it:
 
 - **Ask the chatbot.** If your site tells the widget who is signed in (a signed identity set up with Tenlo), a signed-in person can ask the chatbot *"what's happening with my request?"* and get the status of their own tickets. Without that, or with no ticket, the chat works as usual.
-- **Status emails.** With **Email people when their request changes status** on, Tenlo emails them from your support mailbox when the request is received, when it goes to your technical team, and when it's resolved. Each is sent once. They go only to an address Tenlo can trust: a signed-in person's address, an email sender that passed sender checks, or the address your team entered on a New ticket. An email typed into the chat's handoff form isn't enough. Leads never get them. A reply to a status email reaches your team, never the AI.
+- **Status emails.** With **Email people when their request changes status** on, Tenlo emails them from your support mailbox when the request is received, when it goes to your technical team, and when it's resolved. Each is sent once. They go only to an address Tenlo can trust: a signed-in person's address, an email sender that passed sender checks, or the address your team entered on a New ticket. An email typed into the chat's handoff form isn't enough. Sales leads never get them. A reply to a status email reaches your team, never the AI.
 
 <Callout type="note" title="Status emails need a mailbox">
 Status emails come from your support mailbox, so connect one under [Email channel](/support-chatbot/using-the-product/email-channel) before switching them on.
 </Callout>
 
-## Tickets in the Inbox
+## Tickets in the Inbox and on Overview
 
-The [Inbox](/support-chatbot/using-the-product/dashboard#the-inbox) lists every open ticket, however old, under **Support**, with **Assigned to me** and **Unassigned** below it. Each row shows the reference, status, who has it, **Respond by**, **New activity** and any GitHub issue, with **Assign to me** and **Resolve**. Tickets can't be snoozed or dismissed: resolving is how they leave.
+The [Inbox](/support-chatbot/using-the-product/dashboard#the-inbox) lists every open ticket, however old, under **Support**, with **Assigned to me** and **Unassigned** below it, and **Respond by** set to the ticket's reply-by time. Clicking a ticket opens it in Tickets. Tickets can't be snoozed or dismissed: resolving is how they leave.
+
+On the Overview, the **Needs your attention** tiles use the same counts as the queue's cards and open the queue on that card.
 
 ## Finding a ticket later
 
-In Conversations, the ticket filters (**Open tickets**, **Assigned to me**, **Unassigned**, **Leads**) appear once you have a ticket, each with its count. To find a finished one, search by name, email or something said, and set **Dates mean** to **Resolved on**. A resolved ticket shows when it was resolved and by whom.
+Use **Search** in Tickets with the **Resolved** tab for anything closed in the last 30 days. For older tickets, search [Chat history](/support-chatbot/using-the-product/conversations): a chat that became a ticket shows its number and status, and links to it.
 
 Ticket figures over time (opened, first response, time to close) are on [Outcomes](/support-chatbot/using-the-product/outcomes#tickets).

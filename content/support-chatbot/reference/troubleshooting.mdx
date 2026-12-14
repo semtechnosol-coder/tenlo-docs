@@ -27,7 +27,7 @@ The most common symptoms, with the fixes that resolve them on the first try.
 ## “The bot is handing off too often”
 
 - Check your confidence threshold — try lowering from `0.60` to `0.55`
-- Look at the questions visitors are asking (Conversations tab) — write FAQs for the patterns you see
+- Look at the questions visitors are asking (Chat history) — write FAQs for the patterns you see
 - Consider adding paraphrase FAQs (multiple FAQs covering the same topic with different wording)
 
 ## “The bot is handing off too rarely (and giving bad answers)”
@@ -41,7 +41,7 @@ The most common symptoms, with the fixes that resolve them on the first try.
 - Check Settings → Support Chatbot → Notifications: the Handoff row has Email ticked and the address is correctly spelled
 - Check spam/junk folder for emails from `alerts@notify.tenloai.com`
 - Add `alerts@notify.tenloai.com` to your safe-senders list
-- Verify a test handoff: open your hosted chat page (**Overview → Install and share → Hosted chat page → Open**), ask something the bot can't answer, and fill in the handoff form. Afterwards, mark that chat **This was a test** in Conversations so it isn't counted
+- Verify a test handoff: open your hosted chat page (**Overview → Install and share → Hosted chat page → Open**), ask something the bot can't answer, and fill in the handoff form. Afterwards, open that chat in Chat history, click **Mark as test** and resolve its ticket, so it isn't counted
 - If using Slack/Teams notifications: send a test ping from Settings → Notifications
 
 ## “Scanned PDF was only partially ingested”
@@ -81,7 +81,7 @@ The URL extractor uses Mozilla Readability, which targets the *main content* of 
 
 ## “The chatbot didn't reply to an email”
 
-Open the thread in Conversations. Common reasons:
+Open the thread in Chat history. Common reasons:
 
 - The mailbox is in **Shadow** mode: the reply is stored as a draft on the ticket and never sent. See [Email channel](/support-chatbot/using-the-product/email-channel#modes).
 - The email was handed to your team: the sender asked for a person, it was about billing, an account or a complaint, the knowledge base had no answer, or the sender couldn't be verified. It's a ticket.
