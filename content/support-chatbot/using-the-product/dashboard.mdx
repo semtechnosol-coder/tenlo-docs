@@ -16,16 +16,20 @@ The page remembers where you are in its address, so a tab, a filter or an open c
 | Block | What it shows |
 |---|---|
 | Onboarding checklist | 8 setup steps; complete them in order |
-| **Needs your attention** | Tiles for **Assigned to me**, **Unassigned**, **Overdue** (no reply after 24 hours), **Leads** (sales enquiries, not support) and **Knowledge fixes**. Click one to open that list. When nothing is waiting it says *Nothing is waiting on you.* |
+| **Needs your attention** | Tiles for **Mine, waiting on me**, **Unassigned**, **Overdue** (past the reply-by time), **Sales leads** and **Knowledge fixes**. Each ticket tile opens the Tickets queue on that card. When nothing is waiting it says *Nothing is waiting on you.* |
 | **Last 30 days** | A **Chat** row (website chat and your hosted chat page): Conversations, Answered by the chatbot, Handed to your team, Not answered. If you have a support mailbox and it received email, an **Email** row: Threads (and how many have no reply yet), Replied by the chatbot, Handed to your team, and First reply (median time to your team's first reply). Test chats are never counted. Links to the full Outcomes report. |
 | **Test your chatbot** | Ask questions the way a visitor would, using the same knowledge base and rules. These chats are marked as tests and never counted. **Clear conversation** starts over. |
 | **Install and share** | **Widget installation**: your `<script>` snippet with a copy button, step-by-step instructions per platform, and **Test installation**, which turns to *Live on your site* once the widget has loaded on your domain. **Hosted chat page**: the link to your standalone chat page, with **Open**. This block stays open until your first conversation. |
 
 "Answered by the chatbot" means the chatbot's reply wasn't a fallback. It isn't proof the visitor's problem was solved. See [Outcomes](/support-chatbot/using-the-product/outcomes) for that.
 
-## Conversations tab
+## Tickets tab
 
-Every chat and email thread, with search, date filters and filter pills, and the ticket tools for anything that needs a person. See [The Conversations inbox](/support-chatbot/using-the-product/conversations) and [Support tickets](/support-chatbot/using-the-product/tickets).
+Your team's work queue: every question that needs a person, with counts for overdue, unassigned and your own tickets, status tabs, filters, and each ticket's conversation, reply box and details. The menu item shows how many tickets are active. See [Tickets](/support-chatbot/using-the-product/tickets).
+
+## Chat history tab
+
+Every chat and email thread the bot handled, so you can check its answers, with search, an outcome filter and a date range. Chats the bot didn't answer and nobody followed up are marked **Needs a look**. See [Chat history](/support-chatbot/using-the-product/conversations).
 
 ## Knowledge fixes tab
 
@@ -61,7 +65,7 @@ Shows where your knowledge base is falling short. Visitor questions the bot coul
 | General | Name, greeting, brand voice, confidence threshold, advanced retrieval |
 | Appearance | Widget colour, bubble icon, chat avatar, header subtitle, "Powered by" line, with a preview. See [Theming & branding](/support-chatbot/using-the-product/theming). |
 | Notifications | Who gets Handoff, Couldn't answer and Answered alerts, by email, Slack or Teams |
-| Support desk | Staff addresses, escalation contact, GitHub repo and status emails for tickets. See [Support tickets](/support-chatbot/using-the-product/tickets#the-support-desk-card). |
+| Support desk | Staff addresses, escalation contact, GitHub repo and status emails for tickets. See [Tickets](/support-chatbot/using-the-product/tickets#the-support-desk-card). |
 | Handoff Rules | Trigger phrases |
 | Email channel | Support mailboxes the chatbot answers. See [Email channel](/support-chatbot/using-the-product/email-channel). |
 
@@ -73,8 +77,8 @@ The chatbot has fewer settings than you'd expect because it's grounded entirely 
 
 After you log in, Tenlo opens your **Inbox**, which gathers work from every product you use. For the Support Chatbot it lists:
 
-- **Chatbot handoffs**: conversations from the last 7 days that were handed off or that the bot couldn't answer, and that aren't tickets.
-- **Support**: every open support ticket, however old, with **Assigned to me** and **Unassigned** views and a **New ticket** button.
+- **Chatbot handoffs**: chats from the last 7 days that were handed off or that the bot couldn't answer, and that aren't tickets.
+- **Support**: every open support ticket, however old, with **Assigned to me** and **Unassigned** views and a **New ticket** button. A ticket opens in **Tickets**.
 - **Sales**: leads, including emails the chatbot read as sales enquiries.
 
 **Urgent** collects what needs attention first, such as overdue tickets, **Snoozed** what you've hidden for 24 hours, and **Done** what you finished in the last 30 days, with **Put back** to undo. On a row: **Assign to me**, **Resolve**, **Snooze 24h** and **Done** (tickets are resolved, not snoozed or marked done). Keyboard: <kbd>j</kbd>/<kbd>k</kbd> to move, <kbd>↵</kbd> to open, <kbd>s</kbd> snooze, <kbd>u</kbd> unsnooze, <kbd>d</kbd> done.
