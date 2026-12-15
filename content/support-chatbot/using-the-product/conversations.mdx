@@ -1,6 +1,6 @@
 ---
 title: Chat history
-lastUpdated: 2026-12-14
+lastUpdated: 2026-12-15
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -12,7 +12,7 @@ import { Callout } from '../../../components/Callout'
 ## Finding a chat
 
 - **Search**: words in the chat, a name or an email address. Search covers your whole history, not just the page you're on.
-- **Outcome**: **All**, **Answered**, **Not answered** or **Handed off**.
+- **Outcome**: **All**, **Answered**, **Not answered** or **Handed off**. **Answered** includes the chats marked **Partly answered**.
 - **When**: **Last 30 days** (the default), **Last 7 days**, **Any time**, or **Custom range** with a from and to date.
 - **Show test chats**: off by default. Tick it to include chats from the dashboard tester and any you marked as a test.
 - **Load more**: the list shows 25 chats at a time.
@@ -27,7 +27,7 @@ Email that nobody needs to answer is kept apart. When there is some, **Also kept
 Ignored threads and test chats are left out of every other list and every count.
 
 <Callout type="note" title="Answered isn't the same as resolved">
-"Answered" only means the bot's last reply wasn't a fallback. It doesn't tell you whether the visitor got what they needed. For that, see [Outcomes](/support-chatbot/using-the-product/outcomes).
+"Answered" only means the bot's last reply wasn't a fallback. It doesn't tell you whether the visitor got what they needed. A chat where a reply covered only part of the question shows **Partly answered** instead. For that, see [Outcomes](/support-chatbot/using-the-product/outcomes).
 </Callout>
 
 ## The list
@@ -36,8 +36,8 @@ Each row shows:
 
 - **The visitor's first question**, as the title
 - Who it was (or *Anonymous visitor*), where it came from (website widget, hosted chat page, email) and the date
-- **Answered**, **Not answered** or **Handed off**
-- **Ticket T-1042 · Open** (with the ticket's status) when the chat became a ticket, or **Needs a look · no ticket** when the bot didn't answer, there's no ticket and nobody has reviewed it
+- **Answered**, **Partly answered**, **Not answered** or **Handed off**. **Partly answered** means at least one reply scored below your confidence threshold, so part of what the visitor asked may have gone unanswered.
+- **Ticket T-1042 · Open** (with the ticket's status) when the chat became a ticket, or **Needs a look · no ticket** when the bot didn't answer or only partly answered, there's no ticket and nobody has reviewed it
 - **Test**, **Ignored** or **Non-subscriber** where they apply
 
 ## Reading a chat
@@ -47,6 +47,7 @@ Click a row to read the whole chat. At the top: the visitor's name, where the ch
 - **Copy link**: a link to this chat that keeps working however old it gets.
 - **Mark as test**: moves the chat to the test chats and leaves it out of Outcomes, Coverage, the Overview figures, the monthly report and its ROI, the Inbox and knowledge-fix suggestions. **Undo** puts it back. Chats from **Test your chatbot** on the Overview are marked as tests automatically.
 - **Save as test**: saves the visitor's messages as a [saved test](/support-chatbot/using-the-product/knowledge-fixes-and-tests#saved-tests), with contact details removed.
+- **Make ticket**: on a chat that isn't a ticket yet, turns it into a ticket assigned to you and opens it, so you can follow up with the visitor, for example to correct an answer. On a chat that needs a look, the button is in the banner instead (see below).
 - **Ignore emails like this** (email threads): adds the sender's address or domain to the mailbox's Ignored emails list. See [Email channel](/support-chatbot/using-the-product/email-channel#ignored-emails).
 
 If the chat became a ticket, a line shows its number and status with **Open ticket**. Replies, notes and status changes happen on the ticket.
@@ -63,7 +64,7 @@ On a handed-off chat that isn't a ticket, **How did this handoff end?** lets you
 
 ## Chats that need a look
 
-When the bot didn't answer and nobody has followed up, the chat opens with a banner: **The bot didn't answer this, and nobody has followed up.**
+When the bot didn't answer, or only partly answered, and nobody has followed up, the chat opens with a banner: **The bot didn't answer this, and nobody has followed up.** or **The bot only partly answered this, and nobody has followed up.**
 
 - **The visitor left an email:** **Make ticket** turns the chat into a ticket assigned to you and opens it, so you can reply. **Add answer to KB** takes you to your knowledge base.
 - **No email:** you can't reply, so the best fix is to teach the bot the answer. **Add answer to knowledge base** takes you there. **Make a ticket anyway** still opens a ticket, for a note or a call.
