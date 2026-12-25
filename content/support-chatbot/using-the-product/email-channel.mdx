@@ -1,6 +1,6 @@
 ---
 title: Email channel
-lastUpdated: 2026-12-10
+lastUpdated: 2026-12-25
 ---
 
 import { Callout } from '../../../components/Callout'
@@ -41,7 +41,7 @@ Before answering, the chatbot sorts each email:
 
 - **Never answered, no conversation opened**: automatic replies (out-of-office), bounces, mailing lists and newsletters, automatic DMARC and TLS reports, Tenlo's own alert emails, and anything matching your **Ignored emails** list (below).
 - **Never answered**: senders on your do-not-contact list. An email asking to stop is honoured.
-- **Handed to your team**: the sender asked for a person, a billing or account question, a complaint, a request the chatbot isn't sure about, a question the knowledge base can't answer, or a sender whose email couldn't be verified as genuine. A sales enquiry is handed over as a **Lead**.
+- **Handed to your team**: the sender asked for a person, a billing or account question, a complaint, a request the chatbot isn't sure about, a question the knowledge base can't answer, a sender whose email couldn't be verified as genuine, or, if you turned it on, a support question from someone who [isn't on your list](#answer-support-questions-only-for-people-on-the-list). A sales enquiry is handed over as a **Lead**.
 - **Answered**: a support question the knowledge base covers.
 
 Emails from your own team are never treated as customer email. Once your team has replied on a thread, or it has been handed over, the AI stays out of it.
@@ -67,6 +67,14 @@ Threads made up only of skipped email move out of the main Chat history list to 
 ## Answer subscribers only
 
 Off by default. When on, the chatbot only answers people on the mailbox's list of addresses. Anyone else gets no reply and no alert, and their email is kept under **Non-subscriber** in Chat history for 90 days. Use **Edit the list** to paste addresses, one per line, up to 5,000. Matching is on the exact address.
+
+## Answer support questions only for people on the list
+
+Off by default, and uses the same list of addresses. When on, the chatbot answers a support question only if the sender is on the list. A support question from anyone else goes to your team as a ticket, with no AI reply. Everything else is handled as usual: a sales enquiry still reaches you as a **Lead**.
+
+Choose this one if you want to hear from people who aren't customers yet. Choose **Answer subscribers only** if you don't: that one sends no ticket and no alert. While **Answer subscribers only** is on, this switch is hidden, because nobody else is answered anyway.
+
+If the list is empty, every support question goes to your team.
 
 ## Sending with your own key
 
