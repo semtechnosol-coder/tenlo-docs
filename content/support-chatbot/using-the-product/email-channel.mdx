@@ -26,7 +26,7 @@ Each mailbox shows when it **last received** an email. **Remove** deletes the ma
 | Mode | What happens |
 |---|---|
 | **Off** | Emails are received but nothing is drafted or sent. |
-| **Shadow (drafts only, nothing sent)** | The chatbot writes the reply it would send and stores it, and every email opens a ticket with that draft as a **Suggested reply (not sent)**. Your team answers from the ticket. Nobody is emailed by the AI. |
+| **Shadow (drafts only, nothing sent)** | The chatbot writes the reply it would send and stores it on a ticket as a **Suggested reply (not sent)**. An email it would hand to your team opens a ticket too. Your team answers from the ticket. Nobody is emailed by the AI. |
 | **Live (AI replies)** | The chatbot replies by itself to the emails it can answer, and hands the rest to your team. |
 
 Start in Shadow and compare the drafts with what your team would have said. **Live mode is switched on by Tenlo** once your forwarding and domain are verified; ask [support@tenloai.com](mailto:support@tenloai.com) when you're ready.
@@ -40,15 +40,15 @@ A Shadow draft was never sent, so it doesn't count as answered by the chatbot in
 Before answering, the chatbot sorts each email:
 
 - **Never answered, no conversation opened**: automatic replies (out-of-office), bounces, mailing lists and newsletters, automatic DMARC and TLS reports, Tenlo's own alert emails, and anything matching your **Ignored emails** list (below).
-- **Never answered**: senders on your do-not-contact list. An email asking to stop is honoured.
-- **Handed to your team**: the sender asked for a person, a billing or account question, a complaint, a request the chatbot isn't sure about, a question the knowledge base can't answer, a sender whose email couldn't be verified as genuine, or, if you turned it on, a support question from someone who [isn't on your list](#answer-support-questions-only-for-people-on-the-list). A sales enquiry is handed over as a **Lead**.
-- **Answered**: a support question the knowledge base covers.
+- **Never answered**: senders on your do-not-contact list, a sales pitch aimed at your business, and a plain thank-you. An email asking to stop is honoured.
+- **Handed to your team**: the sender asked for a person, a billing or account question, a complaint, a report that something isn't working, a request for your team to do something (resend a link, book a meeting), a request the chatbot isn't sure about, a question the knowledge base can't answer, a sender whose email couldn't be verified as genuine, or, if you turned it on, a support question from someone who [isn't on your list](#answer-support-questions-only-for-people-on-the-list). A sales enquiry is handed over as a **Lead**.
+- **Partly answered, then handed to your team**: when the chatbot can answer only part of an email, nothing is sent. Your team gets a ticket with the draft on it as a **Suggested reply (not sent)**, in Live mode too.
+- **Written to a teammate, so handed to your team**: when someone asks a question in reply to a message a person on your team wrote, that person should answer. The ticket has the chatbot's draft on it when it could write one.
+- **Answered**: a support question the knowledge base covers in full.
 
 Emails from your own team are never treated as customer email. Once your team has replied on a thread, or it has been handed over, the AI stays out of it.
 
 When someone copied on a handed-over thread replies, their email joins the same thread with a note naming the sender. On a thread the chatbot is still answering, their reply opens its own conversation, so nobody sees an earlier conversation they weren't part of.
-
-Long replies that would be cut off end on a complete sentence, followed by *Reply to this email if you would like more detail on any part.*
 
 ## Ignored emails
 
