@@ -7,5 +7,6 @@ export default {
   'sales-assistant': 'Sales Assistant',
   'support-chatbot': 'Support Chatbot',
   'sales-outreach': 'Sales Outreach',
+  website: 'Website',
   billing: 'Billing & plans',
 }
